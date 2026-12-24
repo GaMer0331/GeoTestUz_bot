@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>GeoTestUz | Mini App</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    :root {
+      --bg: #0b1220;
+      --card: #142033;
+      --card-2: #1b2b44;
+      --border: #2a3f5f;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #3b82f6;
+      --gold: #f59e0b;
+      --green: #10b981;
+      --red: #ef4444;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); padding-bottom: 84px; }
+
+    .topbar {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(11, 18, 32, 0.92); backdrop-filter: blur(10px);
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 12px 16px; border-bottom: 1px solid var(--border);
+    }
+    .brand { font-weight: 800; font-size: 17px; letter-spacing: 0.2px; }
+    .brand span { color: var(--accent); }
+    .badges { display: flex; gap: 8px; }
+    .badge {
+      font-size: 12px; font-weight: 700; padding: 5px 10px; border-radius: 999px;
+      border: 1px solid var(--border); background: var(--card);
+    }
+    .badge.coin { color: #fbbf24; border-color: rgba(245,158,11,.4); }
+    .badge.limit { color: #60a5fa; border-color: rgba(59,130,246,.4); }
+
+    .wrap { max-width: 540px; margin: 0 auto; padding: 14px; }
+    .page { display: none; }
+    .page.active { display: block; }
+
+    .status {
+      font-size: 12px; color: var(--muted); background: var(--card);
+      border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px;
+      margin-bottom: 12px; display: none;
+    }
+    .status.show { display: block; }
+
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+      padding: 14px; margin-bottom: 10px; display: flex; justify-content: space-between;
+      align-items: center; gap: 12px; cursor: pointer; transition: 0.15s;
+    }
+    .card:active { transform: scale(0.985); background: var(--card-2); }
+    .card-title { font-size: 15px; font-weight: 700; margin-bottom: 3px; }
+    .card-desc { font-size: 12px; color: var(--muted); }
+    .pill {
+      font-size: 11px; font-weight: 800; padding: 5px 10px; border-radius: 999px; white-space: nowrap;
+      background: rgba(16,185,129,.16); color: #34d399;
+    }
+    .pill.paid { background: rgba(245,158,11,.18); color: #fbbf24; }
+
+    .box {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 16px; padding: 16px; margin-bottom: 12px;
+    }
+    .q-head { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); }
+    .q-text { font-size: 17px; font-weight: 700; margin: 12px 0 14px; line-height: 1.4; }
+    .opt {
+      width: 100%; text-align: left; padding: 12px 14px; margin-bottom: 9px;
+      border-radius: 12px; border: 1px solid var(--border); background: var(--bg);
+      color: var(--text); font-size: 14px; cursor: pointer;
+    }
+    .opt.ok { border-color: var(--green); background: rgba(16,185,129,.2); }
+    .opt.no { border-color: var(--red); background: rgba(239,68,68,.2); }
+
+    .btn {
+      width: 100%; border: none; border-radius: 12px; padding: 12px;
+      font-size: 14px; font-weight: 800; cursor: pointer; background: var(--accent); color: #fff;
+    }
+    .btn.gold { background: var(--gold); color: #0b1220; }
+    .btn.ghost { background: transparent; border: 1px solid var(--border); color: var(--text); margin-top: 8px; }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    .row {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 11px 12px; border-radius: 12px; background: var(--bg);
+      border: 1px solid var(--border); margin-bottom: 8px; font-size: 14px;
+    }
+
+    .nav {
+      position: fixed; bottom: 0; left: 0; right: 0; height: 68px;
+      background: #080d18; border-top: 1px solid var(--border);
+      display: flex; justify-content: space-around; align-items: center;
+    }
+    .nav button {
+      background: none; border: none; color: var(--muted);
+      display: flex; flex-direction: column; align-items: center; gap: 3px;
+      font-size: 11px; font-weight: 700; cursor: pointer;
+    }
+    .nav button.active { color: var(--accent); }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="brand">🌍 Geo<span>TestUz</span></div>
+    <div class="badges">
+      <div class="badge coin">🪙 <span id="u-coins">0</span></div>
+      <div class="badge limit">🎫 <span id="u-limit">0</span></div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div id="status" class="status"></div>
+
+    <!-- BOSH SAHIFA -->
+    <div id="p-home" class="page active">
+      <div id="test-list"></div>
+    </div>
+
+    <!-- TEST -->
+    <div id="p-quiz" class="page">
+      <div class="box">
+        <div class="q-head">
+          <span id="q-title">Geografiya</span>
+          <span id="q-prog">1 / 2</span>
+        </div>
+        <div class="q-text" id="q-text"></div>
+        <div id="q-opts"></div>
+        <button class="btn" id="q-next" style="display:none; margin-top:6px;" onclick="nextQuestion()">Keyingi</button>
+        <button class="btn ghost" onclick="openTab('home')">Chiqish</button>
+      </div>
+    </div>
+
+    <!-- TO'LOV -->
+    <div id="p-pay" class="page">
+      <div class="box">
+        <h3>💎 Kichik paket</h3>
+        <p class="card-desc" style="margin:6px 0 12px;">+100 tanga va +10 limit (MVP test to‘lovi)</p>
+        <button class="btn gold" onclick="buyPack('small', this)">15 000 so‘m (Sinov)</button>
+      </div>
+      <div class="box">
+        <h3>🔥 Katta paket</h3>
+        <p class="card-desc" style="margin:6px 0 12px;">+300 tanga va +30 limit (MVP test to‘lovi)</p>
+        <button class="btn" onclick="buyPack('big', this)">35 000 so‘m (Sinov)</button>
+      </div>
+    </div>
+
+    <!-- REYTING -->
+    <div id="p-rating" class="page">
+      <div class="box">
+        <h3 style="margin-bottom:10px;">🏆 Reyting</h3>
+        <div id="rating-list"></div>
+      </div>
+    </div>
+
+    <!-- PROFIL -->
+    <div id="p-profile" class="page">
+      <div class="box">
+        <h3 id="pr-name">Foydalanuvchi</h3>
+        <p class="card-desc" style="margin:4px 0 12px;">ID: <span id="pr-id">-</span></p>
+        <div class="row"><span>To‘g‘ri javoblar</span><strong id="pr-correct">0</strong></div>
+        <div class="row"><span>Jami savollar</span><strong id="pr-total">0</strong></div>
+        <div class="row"><span>Tanga</span><strong id="pr-coins">0</strong></div>
+        <div class="row"><span>Limit</span><strong id="pr-limit">0</strong></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="nav">
+    <button class="active" onclick="openTab('home', this)"><span>🏠</span>Bosh</button>
+    <button onclick="openTab('pay', this)"><span>💳</span>To‘lov</button>
+    <button onclick="openTab('rating', this)"><span>📊</span>Reyting</button>
+    <button onclick="openTab('profile', this)"><span>👤</span>Profil</button>
+  </div>
+
+  <script>
+    // O'ZINGIZNING PYTHONANYWHERE MANZILINI YOZING (oxirida / bo'lmasin)
+    const API_BASE = "https://USERNAME.pythonanywhere.com";
+
+    const tg = window.Telegram?.WebApp;
+    if (tg) { tg.ready(); tg.expand(); }
+
+    const tgUser = tg?.initDataUnsafe?.user || { id: "demo_user", first_name: "Demo Foydalanuvchi" };
+    let testsData = {};
+    let user = { user_id: String(tgUser.id), name: tgUser.first_name, coins: 0, limit: 0, correct_total: 0, answered_total: 0 };
+    let activeTest = null, qIdx = 0, correctCnt = 0;
+
+    function setStatus(msg) {
+      const el = document.getElementById("status");
+      if (!msg) { el.classList.remove("show"); el.textContent = ""; return; }
+      el.textContent = msg;
+      el.classList.add("show");
+    }
+
+    function renderUser() {
+      document.getElementById("u-coins").textContent = user.coins;
+      document.getElementById("u-limit").textContent = user.limit;
+      document.getElementById("pr-name").textContent = user.name;
+      document.getElementById("pr-id").textContent = user.user_id;
+      document.getElementById("pr-correct").textContent = user.correct_total;
+      document.getElementById("pr-total").textContent = user.answered_total;
+      document.getElementById("pr-coins").textContent = user.coins;
+      document.getElementById("pr-limit").textContent = user.limit;
+    }
+
+    async function loadQuestions() {
+      const res = await fetch("./questions.json", { cache: "no-store" });
+      testsData = await res.json();
+      const list = document.getElementById("test-list");
+      list.innerHTML = Object.entries(testsData).map(([id, t]) => `
+        <div class="card" onclick="startTest('${id}')">
+          <div>
+            <div class="card-title">${t.title}</div>
+            <div class="card-desc">${t.desc} • ${t.questions.length} savol</div>
+          </div>
+          <span class="pill ${t.is_free ? '' : 'paid'}">${t.is_free ? 'Bepul' : t.cost + ' tanga'}</span>
+        </div>
+      `).join("");
+    }
+
+    async function initBackendUser() {
+      try {
+        const res = await fetch(`${API_BASE}/api/init`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ user_id: tgUser.id, name: tgUser.first_name, init_data: tg?.initData || "" })
+        });
+        if (!res.ok) throw new Error("API javob bermadi");
+        const data = await res.json();
+        user = data.user;
+        setStatus("");
+      } catch (e) {
+        setStatus("Serverga ulanib bo‘lmadi (API_BASE / CORS tekshiring). Vaqtincha lokal ko‘rinish.");
+      }
+      renderUser();
+    }
+
+    function startTest(id) {
+      const t = testsData[id];
+      if (!t) return;
+      if (!t.is_free && (user.coins < t.cost || user.limit <= 0)) {
+        alert("Tanga yoki limit yetarli emas! To‘lov bo‘limidan to‘ldiring.");
+        openTab("pay");
+        return;
+      }
+      activeTest = { id, ...t };
+      qIdx = 0;
+      correctCnt = 0;
+      openTab("quiz");
+      showQuestion();
+    }
+
+    function showQuestion() {
+      const item = activeTest.questions[qIdx];
+      document.getElementById("q-title").textContent = activeTest.title;
+      document.getElementById("q-prog").textContent = `${qIdx + 1} / ${activeTest.questions.length}`;
+      document.getElementById("q-text").textContent = item.q;
+      document.getElementById("q-next").style.display = "none";
+
+      document.getElementById("q-opts").innerHTML = item.options.map((opt, i) =>
+        `<button class="opt" onclick="pickAnswer(this, ${i})">${opt}</button>`
+      ).join("");
+    }
+
+    function pickAnswer(btn, idx) {
+      const ans = activeTest.questions[qIdx].ans;
+      document.querySelectorAll(".opt").forEach((b, i) => {
+        b.disabled = true;
+        if (i === ans) b.classList.add("ok");
+      });
+      if (idx === ans) correctCnt++;
+      else btn.classList.add("no");
+
+      const nextBtn = document.getElementById("q-next");
+      nextBtn.style.display = "block";
+      nextBtn.textContent = (qIdx + 1 === activeTest.questions.length) ? "Yakunlash" : "Keyingi";
+    }
+
+    async function nextQuestion() {
+      qIdx++;
+      if (qIdx < activeTest.questions.length) return showQuestion();
+
+      try {
+        const res = await fetch(`${API_BASE}/api/submit`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            user_id: user.user_id,
+            correct: correctCnt,
+            total: activeTest.questions.length,
+            cost: activeTest.is_free ? 0 : activeTest.cost
+          })
+        });
+        const data = await res.json();
+        if (data.user) user = data.user;
+        renderUser();
+        alert(`Yakunlandi! ${correctCnt}/${activeTest.questions.length}. Mukofot: +${data.reward ?? 0} tanga`);
+      } catch (e) {
+        alert(`Yakunlandi! ${correctCnt}/${activeTest.questions.length} (serverga yuborilmadi)`);
+      }
+      openTab("home");
+    }
+
+    async function buyPack(pack, btn) {
+      btn.disabled = true;
+      try {
+        const res = await fetch(`${API_BASE}/api/pay`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ user_id: user.user_id, pack })
+        });
+        const data = await res.json();
+        if (data.user) user = data.user;
+        renderUser();
+        alert(data.message || "Balans yangilandi!");
+      } catch (e) {
+        alert("To‘lov so‘rovida xatolik!");
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    async function loadRating() {
+      const box = document.getElementById("rating-list");
+      try {
+        const res = await fetch(`${API_BASE}/api/leaderboard`);
+        const data = await res.json();
+        const rows = data.leaderboard || [];
+        box.innerHTML = rows.length
+          ? rows.map((u, i) => `<div class="row"><span>#${i + 1} <strong>${u.name}</strong></span><span>✅ ${u.correct_total} • 🪙 ${u.coins}</span></div>`).join("")
+          : `<div class="card-desc">Hali natijalar yo‘q.</div>`;
+      } catch (e) {
+        box.innerHTML = `<div class="card-desc">Reytingni yuklab bo‘lmadi.</div>`;
+      }
+    }
+
+    function openTab(name, el) {
+      document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+      document.getElementById(`p-${name}`).classList.add("active");
+      if (el) {
+        document.querySelectorAll(".nav button").forEach(b => b.classList.remove("active"));
+        el.classList.add("active");
+      }
+      if (name === "rating") loadRating();
+      if (name === "profile") renderUser();
+    }
+
+    (async () => {
+      await loadQuestions();
+      await initBackendUser();
+    })();
+  </script>
+</body>
+</html>

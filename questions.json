@@ -1,0 +1,51 @@
+{
+  "materiklar": {
+    "title": "Materiklar va okeanlar",
+    "desc": "Dunyodagi eng katta materiklar va okeanlar",
+    "is_free": true,
+    "cost": 0,
+    "questions": [
+      {
+        "q": "Yer yuzidagi eng katta materik qaysi?",
+        "options": ["Afrika", "Yevrosiyo", "Shimoliy Amerika", "Antarktida"],
+        "ans": 1
+      },
+      {
+        "q": "Eng chuqur Mariana botig'i qaysi okeanda joylashgan?",
+        "options": ["Atlantika", "Hind", "Tinch okeani", "Shimoliy Muz"],
+        "ans": 2
+      }
+    ]
+  },
+  "ozbekiston": {
+    "title": "O'zbekiston geografiyasi",
+    "desc": "Chegaradosh davlatlar, cho'qqilar va markazlar",
+    "is_free": true,
+    "cost": 0,
+    "questions": [
+      {
+        "q": "O'zbekiston nechta davlat bilan chegaradosh?",
+        "options": ["4 ta", "5 ta", "6 ta", "7 ta"],
+        "ans": 1
+      },
+      {
+        "q": "Qashqadaryo viloyatining markazi qaysi shahar?",
+        "options": ["Shahrisabz", "Kitob", "Qarshi", "G'uzor"],
+        "ans": 2
+      }
+    ]
+  },
+  "olimpiada": {
+    "title": "Olimpiada & Iqlim",
+    "desc": "Murakkabroq savollar (limit va tanga talab qiladi)",
+    "is_free": false,
+    "cost": 10,
+    "questions": [
+      {
+        "q": "Grinvich nolinchi meridiani qaysi shahardan o'tadi?",
+        "options": ["Parij", "London", "Madrid", "Lisabon"],
+        "ans": 1
+      }
+    ]
+  }
+}

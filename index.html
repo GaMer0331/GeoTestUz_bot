@@ -908,7 +908,7 @@
           <p>Do‘stingiz yoki tasodifiy raqib bilan tezkor geografiya savollari orqali bilimingizni sinang va tangalar yutib oling!</p>
           <div class="btn-row">
             <button class="btn-grad-orange" onclick="openTab('duel'); startDuelSearch();">⚡ Raqib izlash</button>
-            <button class="btn-grad-purple" onclick="inviteFriend()">👥 Do‘st bilan</button>
+            <button class="btn-grad-purple" onclick="openTab('duel'); createFriendDuel();">👥 Do‘st bilan</button>
           </div>
         </div>
 
@@ -978,14 +978,46 @@
       <section id="p-duel" class="page">
         <div class="box" id="duel-lobby">
           <h2 style="margin-bottom:8px;">⚔️ Bilimlar Jangi (1 vs 1)</h2>
-          <p class="topic-desc" style="margin-bottom:16px;">Tasodifiy raqib bilan 3 ta tezkor geografiya savolida kuch sinashing. G‘alabaga +15 tanga!</p>
-          <button class="btn" onclick="startDuelSearch()">⚡ Raqib izlashni boshlash</button>
+          <p class="topic-desc" style="margin-bottom:16px;">Tasodifiy raqib yoki do‘stingiz bilan 3 ta tezkor geografiya savolida kuch sinashing. G‘alabaga +15 tanga!</p>
+          <div class="btn-row">
+            <button class="btn" style="flex:1;" onclick="startDuelSearch()">⚡ Raqib izlash</button>
+            <button class="btn gold" style="flex:1;" onclick="createFriendDuel()">👥 Do‘st bilan o‘ynash</button>
+          </div>
         </div>
 
         <div class="box" id="duel-searching" style="display:none; text-align:center;">
-          <h3>Raqib qidirilmoqda...</h3>
+          <h3>Raqib qidirilmoqda... (<span id="duel-wait-sec">0</span>s)</h3>
           <div class="spinner"></div>
-          <p class="topic-desc">Geografiya bo‘yicha munosib raqib tanlanmoqda</p>
+          <p class="topic-desc" style="margin-bottom:14px;">Haqiqiy raqib kutilmoqda. Qidiruv to‘xtamaydi...</p>
+          <button class="btn gold" id="duel-bot-btn" style="display:none;margin-bottom:8px;" onclick="startBotDuel()">🤖 Bot bilan davom etish</button>
+          <button class="btn ghost" onclick="cancelDuelSearch()">Bekor qilish</button>
+        </div>
+
+        <div class="box" id="duel-room" style="display:none;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+            <h3>👥 Do‘stlar dueli</h3>
+            <span class="topic-badge free" id="room-code-badge">Xona: -</span>
+          </div>
+          <div id="room-invite-box" style="background:var(--bg-subtle);padding:12px;border-radius:14px;margin-bottom:14px;">
+            <div class="topic-desc" style="margin-bottom:8px;">🔗 Qisqa taklif havolasi: <strong id="room-link-mask">geotestuz/?duel=...</strong></div>
+            <div class="btn-row">
+              <button class="btn" style="flex:1;padding:10px;font-size:12px;" onclick="copyDuelLink()">📋 Linkni nusxalash</button>
+              <button class="btn-grad-purple" style="flex:1;padding:10px;font-size:12px;" onclick="shareDuelLink()">✈️ Yuborish</button>
+            </div>
+          </div>
+          <div class="duel-scorebar" style="margin-bottom:14px;">
+            <div class="duel-player">
+              <strong id="wait-p1-name">O‘yinchi 1</strong>
+              <span class="topic-desc" id="wait-p1-status">Kutilmoqda ⏳</span>
+            </div>
+            <div class="duel-vs">VS</div>
+            <div class="duel-player right">
+              <strong id="wait-p2-name">Do‘st kutilmoqda...</strong>
+              <span class="topic-desc" id="wait-p2-status">-</span>
+            </div>
+          </div>
+          <button class="btn" id="duel-ready-btn" onclick="markDuelReady()">✅ Tayyorman</button>
+          <button class="btn ghost" onclick="cancelDuelSearch()">Chiqish</button>
         </div>
 
         <div class="box" id="duel-arena" style="display:none;">
@@ -1445,31 +1477,260 @@
     }
 
     // ==================== BILIMLAR JANGI (1 vs 1) ====================
-    function startDuelSearch() {
-      const pool = Object.values(testsData).flatMap((t) => t.questions || []);
+    let duelSearchTimer = null;
+    let duelPollTimer = null;
+    let duelWaitSeconds = 0;
+    let activeRoomId = null;
+    let duelIsBot = false;
+
+    function getAllPoolQuestions() {
+      return Object.values(testsData).flatMap((t) => t.questions || []);
+    }
+
+    function showDuelView(viewId) {
+      ["duel-lobby", "duel-searching", "duel-room", "duel-arena"].forEach((id) => {
+        document.getElementById(id).style.display = id === viewId ? "block" : "none";
+      });
+    }
+
+    function cancelDuelSearch() {
+      clearInterval(duelSearchTimer);
+      clearInterval(duelPollTimer);
+      activeRoomId = null;
+      showDuelView("duel-lobby");
+    }
+
+    async function startDuelSearch() {
+      const pool = getAllPoolQuestions();
       if (pool.length < 3) { showToast("Savollar yuklanmoqda..."); return; }
+      cancelDuelSearch();
+      duelWaitSeconds = 0;
+      document.getElementById("duel-wait-sec").textContent = "0";
+      document.getElementById("duel-bot-btn").style.display = "none";
+      showDuelView("duel-searching");
 
-      document.getElementById("duel-lobby").style.display = "none";
-      document.getElementById("duel-arena").style.display = "none";
-      document.getElementById("duel-searching").style.display = "block";
+      const qIndices = pool.map((_, i) => i).sort(() => Math.random() - 0.5).slice(0, 3);
 
-      const names = ["Azizbek (Toshkent)", "Madina (Samarqand)", "Sardor (Buxoro)", "Dilnoza (Farg‘ona)"];
-      const picked = [...pool].sort(() => Math.random() - 0.5).slice(0, 3);
+      duelSearchTimer = setInterval(() => {
+        duelWaitSeconds++;
+        document.getElementById("duel-wait-sec").textContent = duelWaitSeconds;
+        if (duelWaitSeconds >= 10) {
+          document.getElementById("duel-bot-btn").style.display = "block";
+        }
+      }, 1000);
+
+      const pollMatch = async () => {
+        try {
+          const res = await fetch(`${API_BASE}/api/duel/matchmake`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              user_id: user.user_id,
+              name: user.name,
+              init_data: tg?.initData || "",
+              q_indices: qIndices,
+            }),
+          });
+          const data = await res.json();
+          if (data.matched && data.room) {
+            clearInterval(duelSearchTimer);
+            clearInterval(duelPollTimer);
+            startRealRoomDuel(data.room);
+          }
+        } catch (_) {}
+      };
+
+      pollMatch();
+      duelPollTimer = setInterval(pollMatch, 2000);
+    }
+
+    function startBotDuel() {
+      const pool = getAllPoolQuestions();
+      clearInterval(duelSearchTimer);
+      clearInterval(duelPollTimer);
+      duelIsBot = true;
+      activeRoomId = null;
+      const names = ["Azizbek (Bot)", "Madina (Bot)", "Sardor (Bot)"];
       duelState = {
-        questions: picked,
+        questions: [...pool].sort(() => Math.random() - 0.5).slice(0, 3),
         idx: 0,
         myPts: 0,
         oppPts: 0,
         oppName: names[Math.floor(Math.random() * names.length)],
       };
+      showDuelView("duel-arena");
+      document.getElementById("duel-me-name").textContent = user.name;
+      document.getElementById("duel-opp-name").textContent = duelState.oppName;
+      renderDuelQuestion();
+    }
 
-      setTimeout(() => {
-        document.getElementById("duel-searching").style.display = "none";
-        document.getElementById("duel-arena").style.display = "block";
-        document.getElementById("duel-me-name").textContent = user.name;
-        document.getElementById("duel-opp-name").textContent = duelState.oppName;
-        renderDuelQuestion();
-      }, 1300);
+    function getShortDuelUrl(rid) {
+      return `https://gamer0331.github.io/GeoTestUz_bot/?duel=${encodeURIComponent(rid)}`;
+    }
+
+    async function createFriendDuel() {
+      const pool = getAllPoolQuestions();
+      if (pool.length < 3) { showToast("Savollar yuklanmoqda..."); return; }
+      cancelDuelSearch();
+      const qIndices = pool.map((_, i) => i).sort(() => Math.random() - 0.5).slice(0, 3);
+      try {
+        const res = await fetch(`${API_BASE}/api/duel/create`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            user_id: user.user_id,
+            name: user.name,
+            init_data: tg?.initData || "",
+            is_random: false,
+            q_indices: qIndices,
+          }),
+        });
+        const data = await res.json();
+        if (!data.room) throw new Error();
+        enterFriendRoom(data.room);
+      } catch {
+        showToast("Xona yaratishda xatolik! Serverni tekshiring.");
+      }
+    }
+
+    async function joinFriendDuel(rid) {
+      openTab("duel");
+      try {
+        const res = await fetch(`${API_BASE}/api/duel/join`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            user_id: user.user_id,
+            name: user.name,
+            init_data: tg?.initData || "",
+            room_id: rid,
+          }),
+        });
+        const data = await res.json();
+        if (!res.ok || !data.room) {
+          showToast(data.error || "Duel xonasi topilmadi");
+          return;
+        }
+        enterFriendRoom(data.room);
+      } catch {
+        showToast("Duelga qo‘shilishda xatolik!");
+      }
+    }
+
+    function enterFriendRoom(room) {
+      activeRoomId = room.id;
+      duelIsBot = false;
+      showDuelView("duel-room");
+      document.getElementById("room-code-badge").textContent = `Xona: ${room.id}`;
+      document.getElementById("room-link-mask").textContent = `geotestuz/?duel=${room.id}`;
+      document.getElementById("duel-ready-btn").disabled = false;
+      document.getElementById("duel-ready-btn").textContent = "✅ Tayyorman";
+      updateRoomWaitUI(room);
+
+      clearInterval(duelPollTimer);
+      duelPollTimer = setInterval(async () => {
+        try {
+          const res = await fetch(`${API_BASE}/api/duel/state?room_id=${encodeURIComponent(activeRoomId)}`);
+          const data = await res.json();
+          if (!data.room) return;
+          updateRoomWaitUI(data.room);
+          if (data.room.status === "active") {
+            clearInterval(duelPollTimer);
+            startRealRoomDuel(data.room);
+          }
+        } catch (_) {}
+      }, 1500);
+    }
+
+    function updateRoomWaitUI(room) {
+      const order = room.order || [];
+      const p1 = room.players[order[0]];
+      const p2 = order[1] ? room.players[order[1]] : null;
+      document.getElementById("wait-p1-name").textContent = p1 ? p1.name : "O‘yinchi 1";
+      document.getElementById("wait-p1-status").textContent = p1?.ready ? "Tayyor ✅" : "Kutilmoqda ⏳";
+      document.getElementById("wait-p2-name").textContent = p2 ? p2.name : "Do‘st kutilmoqda...";
+      document.getElementById("wait-p2-status").textContent = p2 ? (p2.ready ? "Tayyor ✅" : "Kutilmoqda ⏳") : "-";
+    }
+
+    async function markDuelReady() {
+      if (!activeRoomId) return;
+      const btn = document.getElementById("duel-ready-btn");
+      btn.disabled = true;
+      btn.textContent = "⏳ Raqib kutilmoqda...";
+      try {
+        const res = await fetch(`${API_BASE}/api/duel/ready`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            user_id: user.user_id,
+            init_data: tg?.initData || "",
+            room_id: activeRoomId,
+          }),
+        });
+        const data = await res.json();
+        if (data.room) {
+          updateRoomWaitUI(data.room);
+          if (data.room.status === "active") {
+            clearInterval(duelPollTimer);
+            startRealRoomDuel(data.room);
+          }
+        }
+      } catch {
+        btn.disabled = false;
+        btn.textContent = "✅ Tayyorman";
+      }
+    }
+
+    function copyDuelLink() {
+      if (!activeRoomId) return;
+      const url = getShortDuelUrl(activeRoomId);
+      navigator.clipboard?.writeText(url);
+      showToast("Qisqa duel havolasi nusxalandi!");
+    }
+
+    function shareDuelLink() {
+      if (!activeRoomId) return;
+      const url = getShortDuelUrl(activeRoomId);
+      const text = `⚔️ GeoTestUz Bilimlar jangiga qo‘shil! (Xona: ${activeRoomId})`;
+      if (tg?.openTelegramLink) {
+        tg.openTelegramLink(`https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent(text)}`);
+      } else {
+        copyDuelLink();
+      }
+    }
+
+    function startRealRoomDuel(room) {
+      const pool = getAllPoolQuestions();
+      const qs = (room.q_indices || [0, 1, 2]).map((i) => pool[i % pool.length]).filter(Boolean);
+      const oppId = (room.order || []).find((id) => id !== String(user.user_id));
+      const opp = oppId ? room.players[oppId] : null;
+      activeRoomId = room.id;
+      duelIsBot = false;
+      duelState = {
+        questions: qs,
+        idx: 0,
+        myPts: 0,
+        oppPts: opp?.score || 0,
+        oppName: opp?.name || "Raqib",
+      };
+      showDuelView("duel-arena");
+      document.getElementById("duel-me-name").textContent = user.name;
+      document.getElementById("duel-opp-name").textContent = duelState.oppName;
+      renderDuelQuestion();
+
+      clearInterval(duelPollTimer);
+      duelPollTimer = setInterval(async () => {
+        if (!activeRoomId) return;
+        try {
+          const res = await fetch(`${API_BASE}/api/duel/state?room_id=${encodeURIComponent(activeRoomId)}`);
+          const data = await res.json();
+          const rOpp = oppId ? data.room?.players?.[oppId] : null;
+          if (rOpp) {
+            duelState.oppPts = rOpp.score;
+            document.getElementById("duel-opp-pts").textContent = duelState.oppPts;
+          }
+        } catch (_) {}
+      }, 1500);
     }
 
     function renderDuelQuestion() {
@@ -1490,7 +1751,7 @@
       `).join("");
     }
 
-    function pickDuelAnswer(btn, idx) {
+    async function pickDuelAnswer(btn, idx) {
       const ans = duelState.questions[duelState.idx].ans;
       document.querySelectorAll("#duel-q-opts .opt").forEach((b, i) => {
         b.disabled = true;
@@ -1499,9 +1760,24 @@
       if (idx === ans) { duelState.myPts++; haptic("success"); }
       else { btn.classList.add("no"); haptic("error"); }
 
-      if (Math.random() < 0.55) duelState.oppPts++;
+      if (duelIsBot && Math.random() < 0.55) duelState.oppPts++;
       document.getElementById("duel-me-pts").textContent = duelState.myPts;
       document.getElementById("duel-opp-pts").textContent = duelState.oppPts;
+
+      const isLast = duelState.idx + 1 >= duelState.questions.length;
+      if (activeRoomId) {
+        fetch(`${API_BASE}/api/duel/answer`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            user_id: user.user_id,
+            init_data: tg?.initData || "",
+            room_id: activeRoomId,
+            score: duelState.myPts,
+            done: isLast,
+          }),
+        }).catch(() => {});
+      }
 
       setTimeout(async () => {
         duelState.idx++;
@@ -1514,12 +1790,13 @@
     }
 
     async function finishDuel() {
-      document.getElementById("duel-arena").style.display = "none";
-      document.getElementById("duel-lobby").style.display = "block";
+      clearInterval(duelPollTimer);
+      showDuelView("duel-lobby");
       const total = duelState.questions.length;
       const win = duelState.myPts > duelState.oppPts;
       const draw = duelState.myPts === duelState.oppPts;
       const title = win ? "Duelda g‘alaba! 🏆" : (draw ? "Durang! 🤝" : "Raqib ustun keldi ⚔️");
+      activeRoomId = null;
 
       try {
         const res = await fetch(`${API_BASE}/api/duel/finish`, {
@@ -1541,16 +1818,6 @@
         showResultModal(duelState.myPts, total, data.reward ?? (win ? 15 : 5), title, true);
       } catch {
         showResultModal(duelState.myPts, total, win ? 15 : 5, title, false);
-      }
-    }
-
-    function inviteFriend() {
-      const shareText = "🌍 GeoTestUz — Geografiya bo‘yicha Bilimlar jangiga qo‘shil!";
-      if (tg?.openTelegramLink) {
-        tg.openTelegramLink(`https://t.me/share/url?url=${encodeURIComponent(window.location.href)}&text=${encodeURIComponent(shareText)}`);
-      } else {
-        navigator.clipboard?.writeText(window.location.href);
-        showToast("Havola nusxalandi! Do‘stingizga yuboring.");
       }
     }
 
@@ -1679,6 +1946,10 @@
     (async () => {
       await loadQuestions();
       await initBackendUser();
+      const duelParam = urlParams.get("duel");
+      if (duelParam) {
+        joinFriendDuel(duelParam);
+      }
     })();
   </script>
 </body>

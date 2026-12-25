@@ -2,6 +2,9 @@
 <html lang="uz" data-theme="light">
 <head>
   <meta charset="UTF-8" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>GeoTestUz — Onlayn Geografiya Test Platformasi</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
@@ -847,6 +850,7 @@
     <div class="nav-actions">
       <div class="stat-pill coin" id="badge-coin">🪙 <span id="u-coins">0</span></div>
       <div class="stat-pill limit" id="badge-limit">🎫 <span id="u-limit">0</span></div>
+      <button class="icon-btn" onclick="openInBrowser()" title="Brauzerda davom etish">🌐</button>
       <button class="icon-btn" id="theme-btn" onclick="toggleTheme()" title="Mavzuni almashtirish">🌙</button>
     </div>
   </header>
@@ -862,6 +866,7 @@
       <button class="side-btn" data-tab="profile" onclick="openTab('profile')"><span>👤</span> Mening profilim</button>
       <button class="side-btn" data-tab="pay" onclick="openTab('pay')"><span>🏪</span> Tangalar do‘koni</button>
       <div class="side-divider"></div>
+      <button class="side-btn" onclick="openInBrowser()"><span>🌐</span> Brauzerda davom etish</button>
       <button class="side-btn" onclick="openTelegramBot()"><span>✈️</span> Telegram Botimiz</button>
     </aside>
 
@@ -887,7 +892,10 @@
               <div class="hero-stat-val">🎫 <span id="hero-limit">0</span> • ✅ <span id="hero-correct">0</span></div>
             </div>
           </div>
-          <button class="btn-white" onclick="openTab('tests')">▶ Test topshirishni boshlash</button>
+          <div class="btn-row">
+            <button class="btn-white" onclick="openTab('tests')">▶ Test topshirishni boshlash</button>
+            <button class="btn-white" style="background:rgba(255,255,255,0.16);color:#fff;border:1px solid rgba(255,255,255,0.28);" onclick="openInBrowser()">🌐 Brauzerda davom etish</button>
+          </div>
         </div>
 
         <div class="duel-banner">
@@ -1543,6 +1551,16 @@
       } else {
         navigator.clipboard?.writeText(window.location.href);
         showToast("Havola nusxalandi! Do‘stingizga yuboring.");
+      }
+    }
+
+    function openInBrowser() {
+      const base = window.location.origin + window.location.pathname;
+      const url = `${base}?user_id=${encodeURIComponent(user.user_id)}&name=${encodeURIComponent(user.name)}&v=2.1`;
+      if (tg?.openLink) {
+        tg.openLink(url);
+      } else {
+        window.open(url, "_blank");
       }
     }
 

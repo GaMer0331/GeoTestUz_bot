@@ -1,9 +1,12 @@
 {
   "materiklar": {
     "title": "Materiklar va okeanlar",
-    "desc": "Dunyodagi eng katta materiklar va okeanlar",
+    "desc": "Dunyodagi eng katta materiklar, okeanlar va botiqlar (namuna)",
+    "category": "Darsliklar",
+    "icon": "🌍",
     "is_free": true,
     "cost": 0,
+    "is_mock": false,
     "questions": [
       {
         "q": "Yer yuzidagi eng katta materik qaysi?",
@@ -11,39 +14,176 @@
         "ans": 1
       },
       {
-        "q": "Eng chuqur Mariana botig'i qaysi okeanda joylashgan?",
+        "q": "Eng chuqur Mariana botig‘i qaysi okeanda joylashgan?",
         "options": ["Atlantika", "Hind", "Tinch okeani", "Shimoliy Muz"],
         "ans": 2
+      },
+      {
+        "q": "Dunyodagi eng uzun daryolardan biri Nil qaysi materikda oqadi?",
+        "options": ["Janubiy Amerika", "Afrika", "Avstraliya", "Yevrosiyo"],
+        "ans": 1
       }
     ]
   },
   "ozbekiston": {
-    "title": "O'zbekiston geografiyasi",
-    "desc": "Chegaradosh davlatlar, cho'qqilar va markazlar",
+    "title": "O‘zbekiston geografiyasi",
+    "desc": "Chegaradosh davlatlar, viloyat markazlari va tabiiy hududlar",
+    "category": "Darsliklar",
+    "icon": "🇺🇿",
     "is_free": true,
     "cost": 0,
+    "is_mock": false,
     "questions": [
       {
-        "q": "O'zbekiston nechta davlat bilan chegaradosh?",
+        "q": "O‘zbekiston nechta davlat bilan chegaradosh?",
         "options": ["4 ta", "5 ta", "6 ta", "7 ta"],
         "ans": 1
       },
       {
-        "q": "Qashqadaryo viloyatining markazi qaysi shahar?",
-        "options": ["Shahrisabz", "Kitob", "Qarshi", "G'uzor"],
+        "q": "Qashqadaryo viloyatining ma’muriy markazi qaysi shahar?",
+        "options": ["Shahrisabz", "Kitob", "Qarshi", "G‘uzor"],
         "ans": 2
+      },
+      {
+        "q": "O‘zbekistonning eng baland cho‘qqisi qaysi?",
+        "options": ["Hazrati Sulton", "Chimyon", "Beshqir", "Bobotog‘"],
+        "ans": 0
+      }
+    ]
+  },
+  "atmosfera": {
+    "title": "Atmosfera va Iqlim",
+    "desc": "Havo qatlamlari, bosim va iqlim mintaqalari (namuna)",
+    "category": "Mavzulashtirilgan",
+    "icon": "🌤️",
+    "is_free": true,
+    "cost": 0,
+    "is_mock": false,
+    "questions": [
+      {
+        "q": "Atmosferaning yerga eng yaqin va ob-havo hodisalari ro‘y beradigan qatlami qaysi?",
+        "options": ["Stratosfera", "Troposfera", "Mezosfera", "Termosfera"],
+        "ans": 1
+      },
+      {
+        "q": "Ozon qatlami asosan atmosferaning qaysi qismida joylashgan?",
+        "options": ["Troposfera", "Stratosfera", "Ekzosfera", "Ionosfera"],
+        "ans": 1
       }
     ]
   },
   "olimpiada": {
-    "title": "Olimpiada & Iqlim",
-    "desc": "Murakkabroq savollar (limit va tanga talab qiladi)",
+    "title": "Olimpiada savollari (Namuna)",
+    "desc": "Murakkabroq geografik masalalar va koordinatalar",
+    "category": "Olimpiada",
+    "icon": "🏆",
     "is_free": false,
     "cost": 10,
+    "is_mock": false,
     "questions": [
       {
-        "q": "Grinvich nolinchi meridiani qaysi shahardan o'tadi?",
+        "q": "Grinvich nolinchi meridiani qaysi shahardan o‘tadi?",
         "options": ["Parij", "London", "Madrid", "Lisabon"],
+        "ans": 1
+      },
+      {
+        "q": "Ekvator chizig‘i qaysi materikni deyarli teng ikkiga bo‘ladi?",
+        "options": ["Yevrosiyo", "Avstraliya", "Afrika", "Shimoliy Amerika"],
+        "ans": 2
+      },
+      {
+        "q": "1 soatlik vaqt mintaqasi necha gradus uzunlikka teng?",
+        "options": ["10°", "15°", "20°", "30°"],
+        "ans": 1
+      }
+    ]
+  },
+  "aralash": {
+    "title": "Aralash test",
+    "desc": "Barcha geografiya mavzularidan aralash tezkor savollar",
+    "category": "Aralash test",
+    "icon": "🎲",
+    "is_free": false,
+    "cost": 5,
+    "is_mock": false,
+    "questions": [
+      {
+        "q": "Dunyodagi eng kichik materik qaysi?",
+        "options": ["Yevropa", "Antarktida", "Avstraliya", "Janubiy Amerika"],
+        "ans": 2
+      },
+      {
+        "q": "Orol dengizi qaysi ikki davlat hududida joylashgan?",
+        "options": ["O‘zbekiston va Turkmaniston", "O‘zbekiston va Qozog‘iston", "Qozog‘iston va Qirg‘iziston", "O‘zbekiston va Tojikiston"],
+        "ans": 1
+      },
+      {
+        "q": "Yer sharining necha foizini suvlik (Dunyo okeani) egallaydi?",
+        "options": ["Taxminan 51%", "Taxminan 61%", "Taxminan 71%", "Taxminan 81%"],
+        "ans": 2
+      }
+    ]
+  },
+  "attestatsiya_namuna": {
+    "title": "Rasmiy Attestatsiya MOCK (Namuna)",
+    "desc": "Vaqt chegarali sinov imtihoni (4 ta namuna savol)",
+    "category": "Attestatsiya",
+    "icon": "🎓",
+    "is_free": true,
+    "cost": 0,
+    "is_mock": true,
+    "duration_min": 5,
+    "questions": [
+      {
+        "q": "O‘zbekistondagi eng yirik suv ombori qaysi?",
+        "options": ["Chorvoq", "Tuyamo‘yin", "Andijon", "Qayroqqum"],
+        "ans": 1
+      },
+      {
+        "q": "Dunyo okeanining o‘rtacha sho‘rligi necha promille (‰) ni tashkil etadi?",
+        "options": ["15‰", "25‰", "35‰", "45‰"],
+        "ans": 2
+      },
+      {
+        "q": "Tinch va Atlantika okeanlarini qaysi bo‘g‘oz tutashtirib turadi?",
+        "options": ["Bering bo‘g‘ozi", "Magellan bo‘g‘ozi", "Gibraltar bo‘g‘ozi", "Malakka bo‘g‘ozi"],
+        "ans": 1
+      },
+      {
+        "q": "Qizilqum cho‘li asosan qaysi ikki daryo oralig‘ida joylashgan?",
+        "options": ["Amudaryo va Sirdaryo", "Zarafshon va Qashqadaryo", "Chirchiq va Ohangaron", "Surxondaryo va Sherobod"],
+        "ans": 0
+      }
+    ]
+  },
+  "pro_mock": {
+    "title": "Davlat Spetsifikatsiyasi PRO MOCK",
+    "desc": "Attestatsiyaga tayyorgarlik — PRO sinov varianti (namuna)",
+    "category": "Attestatsiya",
+    "icon": "👑",
+    "is_free": false,
+    "cost": 15,
+    "is_mock": true,
+    "duration_min": 10,
+    "questions": [
+      {
+        "q": "Geografik qobiqning eng muhim xususiyati qaysi?",
+        "options": ["Faqat litosferadan iboratligi", "Bir butunligi va modda-energiya almashinuvi", "O‘zgarmasligi", "Faqat quruqlikda mavjudligi"],
+        "ans": 1
+      },
+      {
+        "q": "Masshtabi 1:1 000 000 bo‘lgan xaritada 1 sm necha kilometrga teng?",
+        "options": ["1 km", "10 km", "100 km", "1000 km"],
+        "ans": 1
+      },
+      {
+        "q": "O‘zbekiston hududi qaysi iqlim mintaqasining chekka qismida joylashgan?",
+        "options": ["Ekvatorial", "Tropik", "Subtropik va mo‘tadil", "Subarktik"],
+        "ans": 2
+      },
+      {
+        "q": "Farg‘ona vodiysini Toshkent vohasi bilan bog‘lovchi dovon qaysi?",
+        "options": ["Taxtaqoracha", "Qamchiq", "Kamchik-ota", "G‘uzor"],
         "ans": 1
       }
     ]

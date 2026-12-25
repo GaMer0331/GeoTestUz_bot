@@ -1,73 +1,91 @@
 <!DOCTYPE html>
-<html lang="uz">
+<html lang="uz" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>GeoTestUz | Mini App</title>
+  <title>GeoTestUz — Onlayn Geografiya Test Platformasi</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #0b1220;
-      --bg-soft: #101a2e;
-      --card: #142033;
-      --card-2: #1b2b44;
-      --border: #2a3f5f;
-      --text: #f1f5f9;
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --primary-light: rgba(79, 70, 229, 0.12);
+      --secondary: #06b6d4;
+      --accent: #f59e0b;
+      --success: #10b981;
+      --success-light: rgba(16, 185, 129, 0.15);
+      --danger: #ef4444;
+      --danger-light: rgba(239, 68, 68, 0.15);
+
+      --bg-base: #f8fafc;
+      --bg-card: #ffffff;
+      --bg-subtle: #f1f5f9;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --text-2: #475569;
       --muted: #94a3b8;
-      --accent: #3b82f6;
-      --accent-glow: rgba(59, 130, 246, 0.35);
-      --gold: #f59e0b;
-      --green: #10b981;
-      --red: #ef4444;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 6px 18px rgba(15, 23, 42, 0.07);
+      --shadow-lg: 0 14px 30px rgba(15, 23, 42, 0.1);
+      --sidebar-w: 256px;
+      --header-h: 64px;
+    }
+
+    [data-theme="dark"] {
+      --bg-base: #0b0f19;
+      --bg-card: #131b2e;
+      --bg-subtle: #1a243d;
+      --border: #23304e;
+      --text: #f8fafc;
+      --text-2: #cbd5e1;
+      --muted: #64748b;
+      --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.3);
+      --shadow-md: 0 8px 20px rgba(0, 0, 0, 0.4);
+      --shadow-lg: 0 16px 32px rgba(0, 0, 0, 0.55);
     }
 
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
       -webkit-tap-highlight-color: transparent;
     }
 
     body {
-      background:
-        radial-gradient(circle at 15% -10%, rgba(59, 130, 246, 0.16), transparent 42%),
-        radial-gradient(circle at 90% 10%, rgba(16, 185, 129, 0.10), transparent 36%),
-        var(--bg);
+      background: var(--bg-base);
       color: var(--text);
-      padding-bottom: 92px;
       min-height: 100vh;
+      transition: background-color 0.25s ease, color 0.25s ease;
       overflow-x: hidden;
     }
 
     /* Keyframes */
     @keyframes pageIn {
-      from { opacity: 0; transform: translateY(12px) scale(0.99); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
-    }
-
-    @keyframes cardIn {
-      from { opacity: 0; transform: translateY(14px); }
+      from { opacity: 0; transform: translateY(12px); }
       to { opacity: 1; transform: translateY(0); }
     }
-
+    @keyframes cardIn {
+      from { opacity: 0; transform: translateY(14px) scale(0.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
     @keyframes questionIn {
       from { opacity: 0; transform: translateX(14px); }
       to { opacity: 1; transform: translateX(0); }
     }
-
     @keyframes popBadge {
       0% { transform: scale(1); }
       45% { transform: scale(1.16); }
       100% { transform: scale(1); }
     }
-
     @keyframes pulseOk {
-      0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.5); }
-      50% { transform: scale(1.015); box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
+      0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.45); }
+      55% { transform: scale(1.015); box-shadow: 0 0 0 9px rgba(16, 185, 129, 0); }
       100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
     }
-
     @keyframes shakeNo {
       0%, 100% { transform: translateX(0); }
       20% { transform: translateX(-6px); }
@@ -75,70 +93,156 @@
       60% { transform: translateX(-4px); }
       80% { transform: translateX(4px); }
     }
-
-    @keyframes shimmer {
-      0% { background-position: -200% 0; }
-      100% { background-position: 200% 0; }
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.8); }
     }
-
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
     @keyframes modalIn {
-      from { opacity: 0; transform: scale(0.9) translateY(14px); }
+      from { opacity: 0; transform: scale(0.92) translateY(14px); }
       to { opacity: 1; transform: scale(1) translateY(0); }
     }
 
-    @keyframes floatIcon {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-3px); }
-    }
-
-    /* Topbar */
-    .topbar {
+    /* Navbar */
+    .navbar {
       position: sticky;
       top: 0;
-      z-index: 20;
-      background: rgba(11, 18, 32, 0.86);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
+      z-index: 50;
+      height: var(--header-h);
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      padding: 12px 16px;
-      border-bottom: 1px solid rgba(42, 63, 95, 0.7);
+      justify-content: space-between;
+      padding: 0 18px;
+    }
+    [data-theme="dark"] .navbar {
+      background: rgba(19, 27, 46, 0.88);
     }
 
     .brand {
-      font-weight: 800;
-      font-size: 17px;
-      letter-spacing: 0.2px;
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 10px;
+      cursor: pointer;
+      font-weight: 800;
+      font-size: 18px;
+      letter-spacing: -0.3px;
+    }
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-size: 19px;
+      box-shadow: 0 6px 14px rgba(79, 70, 229, 0.28);
+    }
+    .brand span { color: var(--primary); }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
     }
 
-    .brand .globe {
-      display: inline-block;
-      animation: floatIcon 3.2s ease-in-out infinite;
-    }
-
-    .brand span.accent { color: var(--accent); }
-
-    .badges { display: flex; gap: 8px; }
-
-    .badge {
-      font-size: 12px;
-      font-weight: 700;
-      padding: 5px 11px;
+    .stat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 11px;
       border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      background: var(--bg-subtle);
       border: 1px solid var(--border);
-      background: var(--card);
-      transition: transform 0.2s ease, border-color 0.2s ease;
+      color: var(--text);
+    }
+    .stat-pill.coin { color: #d97706; background: rgba(245, 158, 11, 0.12); border-color: rgba(245, 158, 11, 0.3); }
+    .stat-pill.limit { color: var(--primary); background: var(--primary-light); border-color: rgba(79, 70, 229, 0.25); }
+    .stat-pill.pop { animation: popBadge 0.4s cubic-bezier(0.22, 1, 0.36, 1); }
+
+    .icon-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text);
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      font-size: 16px;
+      transition: transform 0.15s ease, background 0.2s ease;
+    }
+    .icon-btn:active { transform: scale(0.92); }
+
+    /* Shell Layout */
+    .shell {
+      display: flex;
+      min-height: calc(100vh - var(--header-h));
     }
 
-    .badge.pop { animation: popBadge 0.42s cubic-bezier(0.22, 1, 0.36, 1); }
-    .badge.coin { color: #fbbf24; border-color: rgba(245, 158, 11, 0.4); }
-    .badge.limit { color: #60a5fa; border-color: rgba(59, 130, 246, 0.4); }
+    .sidebar {
+      width: var(--sidebar-w);
+      flex-shrink: 0;
+      background: var(--bg-card);
+      border-right: 1px solid var(--border);
+      padding: 16px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      position: sticky;
+      top: var(--header-h);
+      height: calc(100vh - var(--header-h));
+      overflow-y: auto;
+    }
 
-    .wrap { max-width: 540px; margin: 0 auto; padding: 14px; }
+    .side-btn {
+      width: 100%;
+      border: none;
+      background: transparent;
+      color: var(--text-2);
+      padding: 11px 14px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.18s ease;
+    }
+    .side-btn:hover { background: var(--bg-subtle); color: var(--text); }
+    .side-btn.active {
+      background: linear-gradient(135deg, #4f46e5, #6366f1);
+      color: #fff;
+      box-shadow: 0 6px 16px rgba(79, 70, 229, 0.28);
+    }
+    .side-btn.mock-item { color: #d97706; font-weight: 700; }
+    .side-btn.mock-item.active { color: #fff; }
+    .side-btn.duel-item { color: #db2777; font-weight: 700; }
+    .side-btn.duel-item.active { color: #fff; }
+    .side-divider {
+      height: 1px;
+      background: var(--border);
+      margin: 10px 8px;
+    }
+
+    .main {
+      flex: 1;
+      padding: 20px 22px 96px;
+      max-width: 1140px;
+      margin: 0 auto;
+      width: 100%;
+    }
 
     .page { display: none; }
     .page.active {
@@ -146,175 +250,412 @@
       animation: pageIn 0.28s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .section-head {
+    .status-banner {
+      display: none;
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      color: var(--text);
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 13px;
+      margin-bottom: 14px;
+    }
+    .status-banner.show { display: block; animation: cardIn 0.25s ease; }
+
+    /* Home Hero (InfoTestUz style) */
+    .hero {
+      background: linear-gradient(135deg, #312e81 0%, #4338ca 48%, #1e1b4b 100%);
+      border-radius: 22px;
+      padding: 24px;
+      color: #fff;
+      box-shadow: 0 16px 34px rgba(49, 46, 129, 0.28);
+      margin-bottom: 16px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.14), transparent 70%);
+      top: -80px;
+      right: -60px;
+      pointer-events: none;
+    }
+    .hero-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 12px;
-      padding: 0 2px;
-    }
-
-    .section-title { font-size: 15px; font-weight: 800; color: var(--text); }
-    .section-sub { font-size: 12px; color: var(--muted); }
-
-    .status {
+      margin-bottom: 14px;
       font-size: 12px;
-      color: var(--muted);
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px 12px;
-      margin-bottom: 12px;
-      display: none;
     }
-    .status.show { display: block; animation: cardIn 0.25s ease; }
+    .hero-badge {
+      background: rgba(255, 255, 255, 0.16);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+    }
+    .hero h1 { font-size: 26px; font-weight: 800; margin-bottom: 6px; }
+    .hero p { font-size: 14px; color: rgba(255, 255, 255, 0.85); margin-bottom: 16px; line-height: 1.5; }
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .hero-stat-box {
+      background: rgba(255, 255, 255, 0.11);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 14px;
+      padding: 12px 14px;
+      backdrop-filter: blur(8px);
+    }
+    .hero-stat-label { font-size: 11px; color: rgba(255, 255, 255, 0.75); margin-bottom: 3px; }
+    .hero-stat-val { font-size: 18px; font-weight: 800; }
+    .btn-white {
+      background: #fff;
+      color: #312e81;
+      border: none;
+      border-radius: 12px;
+      padding: 11px 18px;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+      transition: transform 0.15s ease;
+    }
+    .btn-white:active { transform: scale(0.97); }
 
-    /* Cards */
-    .card {
-      background: linear-gradient(145deg, var(--card), rgba(27, 43, 68, 0.65));
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 15px;
+    /* Duel Banner */
+    .duel-banner {
+      background: linear-gradient(135deg, #fdf2f8 0%, #f5f3ff 100%);
+      border: 1px solid #f5d0fe;
+      border-radius: 20px;
+      padding: 20px;
+      margin-bottom: 16px;
+      color: #0f172a;
+      box-shadow: var(--shadow-sm);
+    }
+    [data-theme="dark"] .duel-banner {
+      background: linear-gradient(135deg, rgba(131, 24, 67, 0.28), rgba(76, 29, 149, 0.28));
+      border-color: rgba(217, 70, 239, 0.3);
+      color: var(--text);
+    }
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
       margin-bottom: 10px;
+      align-items: center;
+    }
+    .mini-tag {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .tag-pink { background: #fce7f3; color: #be185d; }
+    .tag-gold { background: #fef3c7; color: #b45309; }
+    .tag-green { background: #d1fae5; color: #047857; }
+    .duel-banner h2 { font-size: 20px; font-weight: 800; margin-bottom: 6px; }
+    .duel-banner p { font-size: 13px; color: var(--text-2); margin-bottom: 14px; line-height: 1.45; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn-grad-orange {
+      background: linear-gradient(135deg, #f97316, #ea580c);
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      padding: 10px 16px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+    .btn-grad-purple {
+      background: linear-gradient(135deg, #9333ea, #7c3aed);
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      padding: 10px 16px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+    .btn-grad-orange:active, .btn-grad-purple:active { transform: scale(0.96); }
+
+    /* Promo Banner Cards (PRO MOCK & Free MOCK) */
+    .promo-card {
+      border-radius: 20px;
+      padding: 20px 22px;
+      color: #fff;
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      box-shadow: var(--shadow-md);
+      transition: transform 0.18s ease;
+    }
+    .promo-card:hover { transform: translateY(-2px); }
+    .promo-blue { background: linear-gradient(135deg, #1d4ed8, #2563eb, #3b82f6); }
+    .promo-green { background: linear-gradient(135deg, #047857, #059669, #10b981); }
+    .promo-pill {
+      font-size: 10px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.2);
+      text-transform: uppercase;
+    }
+    .promo-pill.pro { background: #f59e0b; color: #1e1b4b; }
+    .live-badge {
+      background: #ef4444;
+      color: #fff;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .live-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #fff;
+      animation: pulseDot 1.4s infinite;
+    }
+    .promo-card h3 { font-size: 20px; font-weight: 800; margin: 6px 0; }
+    .promo-meta { font-size: 12px; color: rgba(255, 255, 255, 0.9); display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn-amber {
+      background: #f59e0b;
+      color: #1e1b4b;
+      border: none;
+      border-radius: 12px;
+      padding: 12px 18px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    /* Fanlar va Testlar (Search, Chips, Grid) */
+    .toolbar {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 12px;
-      cursor: pointer;
-      opacity: 0;
-      animation: cardIn 0.36s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-      animation-delay: calc(var(--i, 0) * 65ms);
-      transition: transform 0.16s ease, border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
     }
-
-    .card:hover {
-      border-color: rgba(59, 130, 246, 0.55);
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
+    .page-title { font-size: 20px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
+    .search-box {
+      position: relative;
+      flex: 1;
+      max-width: 280px;
+      min-width: 200px;
     }
-
-    .card:active {
-      transform: scale(0.975);
-      background: var(--card-2);
-    }
-
-    .card-title { font-size: 15px; font-weight: 700; margin-bottom: 4px; }
-    .card-desc { font-size: 12px; color: var(--muted); line-height: 1.4; }
-
-    .pill {
-      font-size: 11px;
-      font-weight: 800;
-      padding: 6px 11px;
-      border-radius: 999px;
-      white-space: nowrap;
-      background: rgba(16, 185, 129, 0.16);
-      color: #34d399;
-      border: 1px solid rgba(16, 185, 129, 0.25);
-    }
-
-    .pill.paid {
-      background: rgba(245, 158, 11, 0.18);
-      color: #fbbf24;
-      border-color: rgba(245, 158, 11, 0.3);
-    }
-
-    /* Box & Quiz */
-    .box {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 16px;
-      margin-bottom: 12px;
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.18);
-    }
-
-    .progress-track {
+    .search-box input {
       width: 100%;
-      height: 6px;
-      background: var(--bg);
+      padding: 9px 14px 9px 36px;
       border-radius: 999px;
-      overflow: hidden;
-      margin-bottom: 12px;
-      border: 1px solid rgba(42, 63, 95, 0.5);
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text);
+      font-size: 13px;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
-
-    .progress-fill {
-      height: 100%;
-      width: 0%;
-      border-radius: 999px;
-      background: linear-gradient(90deg, #3b82f6, #10b981);
-      transition: width 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+    .search-box input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-light);
     }
-
-    .q-head {
-      display: flex;
-      justify-content: space-between;
-      font-size: 12px;
-      font-weight: 600;
+    .search-box span {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 14px;
       color: var(--muted);
     }
 
-    .q-body {
-      animation: questionIn 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .chip {
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-2);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .chip:hover { border-color: var(--primary); color: var(--primary); }
+    .chip.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.25);
     }
 
-    .q-text {
-      font-size: 17px;
-      font-weight: 700;
-      margin: 12px 0 15px;
-      line-height: 1.45;
+    .grid-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 14px;
     }
+
+    .topic-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      box-shadow: var(--shadow-sm);
+      opacity: 0;
+      animation: cardIn 0.34s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      animation-delay: calc(var(--i, 0) * 50ms);
+      transition: transform 0.18s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .topic-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+      border-color: rgba(79, 70, 229, 0.45);
+    }
+    .topic-card:active { transform: scale(0.98); }
+    .topic-head { display: flex; justify-content: space-between; align-items: flex-start; }
+    .topic-ico {
+      width: 44px;
+      height: 44px;
+      border-radius: 13px;
+      background: var(--primary-light);
+      display: grid;
+      place-items: center;
+      font-size: 22px;
+    }
+    .topic-badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--bg-subtle);
+      color: var(--text-2);
+    }
+    .topic-badge.paid { background: rgba(245, 158, 11, 0.16); color: #d97706; }
+    .topic-badge.free { background: rgba(16, 185, 129, 0.15); color: #059669; }
+    .topic-title { font-size: 15px; font-weight: 800; margin-bottom: 4px; }
+    .topic-desc { font-size: 12px; color: var(--text-2); line-height: 1.4; }
+    .topic-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    /* Generic Box & Quiz */
+    .box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-sm);
+    }
+    .progress-track {
+      width: 100%;
+      height: 7px;
+      background: var(--bg-subtle);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary), var(--success));
+      border-radius: 999px;
+      transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .q-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-2);
+    }
+    .q-timer {
+      background: rgba(239, 68, 68, 0.12);
+      color: var(--danger);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 800;
+    }
+    .q-body { animation: questionIn 0.28s cubic-bezier(0.22, 1, 0.36, 1); }
+    .q-text { font-size: 17px; font-weight: 800; margin: 14px 0 16px; line-height: 1.45; }
 
     .opt {
       width: 100%;
       text-align: left;
-      padding: 13px 14px;
-      margin-bottom: 9px;
-      border-radius: 13px;
+      padding: 13px 15px;
+      margin-bottom: 10px;
+      border-radius: 14px;
       border: 1px solid var(--border);
-      background: var(--bg-soft);
+      background: var(--bg-base);
       color: var(--text);
       font-size: 14px;
-      font-weight: 500;
+      font-weight: 600;
       cursor: pointer;
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 11px;
       transition: transform 0.14s ease, border-color 0.2s ease, background 0.2s ease;
     }
-
-    .opt:not(:disabled):active { transform: scale(0.98); }
+    .opt:hover:not(:disabled) { border-color: var(--primary); }
+    .opt:active:not(:disabled) { transform: scale(0.985); }
     .opt:disabled { cursor: default; }
-
     .opt-key {
-      width: 24px;
-      height: 24px;
+      width: 26px;
+      height: 26px;
       border-radius: 8px;
-      background: var(--card-2);
-      color: var(--muted);
+      background: var(--bg-subtle);
+      color: var(--text-2);
       font-size: 12px;
       font-weight: 800;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
+      display: grid;
+      place-items: center;
       flex-shrink: 0;
-      transition: background 0.2s ease, color 0.2s ease;
     }
+    .opt.ok { border-color: var(--success); background: var(--success-light); animation: pulseOk 0.45s ease; }
+    .opt.ok .opt-key { background: var(--success); color: #fff; }
+    .opt.no { border-color: var(--danger); background: var(--danger-light); animation: shakeNo 0.36s ease; }
+    .opt.no .opt-key { background: var(--danger); color: #fff; }
 
-    .opt.ok {
-      border-color: var(--green);
-      background: rgba(16, 185, 129, 0.18);
-      animation: pulseOk 0.48s ease;
-    }
-    .opt.ok .opt-key { background: var(--green); color: #06281e; }
-
-    .opt.no {
-      border-color: var(--red);
-      background: rgba(239, 68, 68, 0.18);
-      animation: shakeNo 0.36s ease;
-    }
-    .opt.no .opt-key { background: var(--red); color: #fff; }
-
-    /* Buttons */
     .btn {
       width: 100%;
       border: none;
@@ -323,216 +664,174 @@
       font-size: 14px;
       font-weight: 800;
       cursor: pointer;
-      background: linear-gradient(135deg, #3b82f6, #2563eb);
+      background: linear-gradient(135deg, var(--primary), #6366f1);
       color: #fff;
-      box-shadow: 0 6px 16px rgba(37, 99, 235, 0.28);
-      transition: transform 0.15s ease, opacity 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: 0 6px 16px rgba(79, 70, 229, 0.24);
+      transition: transform 0.14s ease, opacity 0.2s ease;
     }
-
-    .btn:active:not(:disabled) { transform: scale(0.975); }
-    .btn.gold {
-      background: linear-gradient(135deg, #fbbf24, #f59e0b);
-      color: #0b1220;
-      box-shadow: 0 6px 16px rgba(245, 158, 11, 0.25);
-    }
-    .btn.ghost {
-      background: transparent;
-      border: 1px solid var(--border);
-      color: var(--text);
-      margin-top: 8px;
-      box-shadow: none;
-    }
+    .btn:active:not(:disabled) { transform: scale(0.98); }
+    .btn.gold { background: linear-gradient(135deg, #fbbf24, #f59e0b); color: #1e1b4b; box-shadow: 0 6px 16px rgba(245, 158, 11, 0.25); }
+    .btn.ghost { background: transparent; border: 1px solid var(--border); color: var(--text); box-shadow: none; margin-top: 8px; }
     .btn:disabled { opacity: 0.6; cursor: not-allowed; }
-    .btn.appear { animation: cardIn 0.24s ease; }
+
+    /* Duel Arena */
+    .duel-scorebar {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+      padding: 12px 16px;
+      background: var(--bg-subtle);
+      border-radius: 16px;
+    }
+    .duel-player { display: flex; flex-direction: column; gap: 3px; }
+    .duel-player.right { text-align: right; }
+    .duel-pts { font-size: 20px; font-weight: 800; color: var(--primary); }
+    .duel-vs { font-size: 12px; font-weight: 800; color: var(--muted); }
+    .spinner {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      border: 4px solid var(--border);
+      border-top-color: var(--primary);
+      animation: spin 0.85s linear infinite;
+      margin: 18px auto;
+    }
 
     /* Rows */
     .row {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 12px 13px;
-      border-radius: 12px;
-      background: var(--bg-soft);
+      padding: 12px 14px;
+      border-radius: 13px;
+      background: var(--bg-base);
       border: 1px solid var(--border);
       margin-bottom: 8px;
       font-size: 14px;
       opacity: 0;
-      animation: cardIn 0.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-      animation-delay: calc(var(--i, 0) * 45ms);
+      animation: cardIn 0.3s ease forwards;
+      animation-delay: calc(var(--i, 0) * 40ms);
     }
+    .row.me { border-color: var(--primary); background: var(--primary-light); }
 
-    .row.me {
-      border-color: rgba(59, 130, 246, 0.65);
-      background: rgba(59, 130, 246, 0.12);
-    }
-
-    /* Skeleton Loader */
-    .skeleton {
-      height: 68px;
-      border-radius: 16px;
-      margin-bottom: 10px;
-      background: linear-gradient(90deg, var(--card) 25%, var(--card-2) 50%, var(--card) 75%);
-      background-size: 200% 100%;
-      animation: shimmer 1.4s infinite linear;
-      border: 1px solid var(--border);
-    }
-
-    /* Bottom Nav */
-    .nav {
+    /* Mobile Bottom Nav */
+    .mobile-nav {
+      display: none;
       position: fixed;
       bottom: 0;
       left: 0;
       right: 0;
-      height: 70px;
-      background: rgba(8, 13, 24, 0.92);
+      height: 68px;
+      background: rgba(255, 255, 255, 0.94);
       backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border-top: 1px solid rgba(42, 63, 95, 0.75);
-      display: flex;
+      border-top: 1px solid var(--border);
       justify-content: space-around;
       align-items: center;
-      z-index: 25;
+      z-index: 60;
       padding-bottom: env(safe-area-inset-bottom, 0px);
     }
-
-    .nav button {
+    [data-theme="dark"] .mobile-nav { background: rgba(19, 27, 46, 0.94); }
+    .mobile-nav button {
       background: none;
       border: none;
       color: var(--muted);
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 3px;
-      font-size: 11px;
+      gap: 2px;
+      font-size: 10px;
       font-weight: 700;
       cursor: pointer;
-      padding: 6px 14px;
-      border-radius: 12px;
-      transition: color 0.2s ease, transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), background 0.2s ease;
+      padding: 6px 10px;
+      border-radius: 10px;
     }
+    .mobile-nav button .ico { font-size: 18px; }
+    .mobile-nav button.active { color: var(--primary); background: var(--primary-light); }
 
-    .nav button .ico {
-      font-size: 18px;
-      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .nav button.active {
-      color: var(--accent);
-      background: rgba(59, 130, 246, 0.12);
-    }
-
-    .nav button.active .ico {
-      transform: translateY(-2px) scale(1.12);
-    }
-
-    /* Toast Notification */
+    /* Toast & Modal */
     .toast {
       position: fixed;
-      top: 66px;
+      top: 74px;
       left: 50%;
-      transform: translateX(-50%) translateY(-16px);
-      background: var(--card-2);
-      color: var(--text);
-      border: 1px solid var(--border);
-      padding: 10px 16px;
+      transform: translateX(-50%) translateY(-14px);
+      background: var(--text);
+      color: var(--bg-base);
+      padding: 10px 18px;
       border-radius: 999px;
       font-size: 13px;
       font-weight: 700;
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
-      z-index: 50;
+      z-index: 90;
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.22s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: var(--shadow-lg);
       max-width: 90vw;
       text-align: center;
     }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-    .toast.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
-
-    /* Result Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(4, 8, 16, 0.72);
+      background: rgba(15, 23, 42, 0.65);
       backdrop-filter: blur(6px);
       display: none;
       align-items: center;
       justify-content: center;
       padding: 18px;
-      z-index: 60;
+      z-index: 80;
     }
-
     .modal-backdrop.show { display: flex; }
-
     .modal {
       width: 100%;
-      max-width: 360px;
-      background: var(--card);
+      max-width: 370px;
+      background: var(--bg-card);
       border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 22px 18px;
+      border-radius: 24px;
+      padding: 24px 20px;
       text-align: center;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
-      animation: modalIn 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: var(--shadow-lg);
+      animation: modalIn 0.3s cubic-bezier(0.22, 1, 0.36, 1);
     }
-
     .score-ring {
       width: 92px;
       height: 92px;
       margin: 0 auto 12px;
       position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      display: grid;
+      place-items: center;
     }
-
     .score-ring svg { transform: rotate(-90deg); width: 92px; height: 92px; }
     .score-ring circle { fill: none; stroke-width: 8; }
-    .score-ring .bg { stroke: var(--bg); }
+    .score-ring .bg { stroke: var(--bg-subtle); }
     .score-ring .fg {
-      stroke: var(--green);
+      stroke: var(--success);
       stroke-linecap: round;
       stroke-dasharray: 238.76;
       stroke-dashoffset: 238.76;
-      transition: stroke-dashoffset 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: stroke-dashoffset 0.8s cubic-bezier(0.22, 1, 0.36, 1);
     }
-
-    .score-ring .pct {
-      position: absolute;
-      font-size: 18px;
-      font-weight: 800;
-    }
-
-    .modal h3 { font-size: 18px; margin-bottom: 6px; }
-    .modal p { font-size: 13px; color: var(--muted); margin-bottom: 14px; line-height: 1.45; }
-
+    .score-ring .pct { position: absolute; font-size: 18px; font-weight: 800; }
     .reward-pill {
       display: inline-block;
       background: rgba(245, 158, 11, 0.16);
-      border: 1px solid rgba(245, 158, 11, 0.35);
-      color: #fbbf24;
+      color: #d97706;
       font-weight: 800;
       font-size: 13px;
       padding: 7px 14px;
       border-radius: 999px;
-      margin-bottom: 16px;
+      margin: 12px 0 16px;
     }
 
-    #confetti-canvas {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 70;
-    }
+    #confetti-canvas { position: fixed; inset: 0; pointer-events: none; z-index: 95; }
 
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        animation-duration: 0.01ms !important;
-        transition-duration: 0.01ms !important;
-      }
+    @media (max-width: 860px) {
+      .sidebar { display: none; }
+      .mobile-nav { display: flex; }
+      .main { padding: 14px 14px 92px; }
+      .hero h1 { font-size: 22px; }
     }
   </style>
 </head>
@@ -540,86 +839,236 @@
   <canvas id="confetti-canvas"></canvas>
   <div id="toast" class="toast"></div>
 
-  <div class="topbar">
-    <div class="brand"><span class="globe">🌍</span> Geo<span class="accent">TestUz</span></div>
-    <div class="badges">
-      <div class="badge coin" id="badge-coin">🪙 <span id="u-coins">0</span></div>
-      <div class="badge limit" id="badge-limit">🎫 <span id="u-limit">0</span></div>
+  <header class="navbar">
+    <div class="brand" onclick="openTab('home')">
+      <div class="brand-icon">🌍</div>
+      <div>Geo<span>TestUz</span></div>
     </div>
+    <div class="nav-actions">
+      <div class="stat-pill coin" id="badge-coin">🪙 <span id="u-coins">0</span></div>
+      <div class="stat-pill limit" id="badge-limit">🎫 <span id="u-limit">0</span></div>
+      <button class="icon-btn" id="theme-btn" onclick="toggleTheme()" title="Mavzuni almashtirish">🌙</button>
+    </div>
+  </header>
+
+  <div class="shell">
+    <!-- Desktop Sidebar (InfoTestUz style) -->
+    <aside class="sidebar">
+      <button class="side-btn active" data-tab="home" onclick="openTab('home')"><span>🏠</span> Bosh sahifa</button>
+      <button class="side-btn mock-item" data-tab="mock" onclick="openTab('mock')"><span>🏆</span> MOCK Imtihonlar</button>
+      <button class="side-btn" data-tab="tests" onclick="openTab('tests')"><span>🧩</span> Fanlar va Testlar</button>
+      <button class="side-btn duel-item" data-tab="duel" onclick="openTab('duel')"><span>⚔️</span> Bilimlar jangi</button>
+      <button class="side-btn" data-tab="rating" onclick="openTab('rating')"><span>🏆</span> Yetakchilar</button>
+      <button class="side-btn" data-tab="profile" onclick="openTab('profile')"><span>👤</span> Mening profilim</button>
+      <button class="side-btn" data-tab="pay" onclick="openTab('pay')"><span>🏪</span> Tangalar do‘koni</button>
+      <div class="side-divider"></div>
+      <button class="side-btn" onclick="openTelegramBot()"><span>✈️</span> Telegram Botimiz</button>
+    </aside>
+
+    <main class="main">
+      <div id="status" class="status-banner"></div>
+
+      <!-- BOSH SAHIFA -->
+      <section id="p-home" class="page active">
+        <div class="hero">
+          <div class="hero-top">
+            <span class="hero-badge">⚡ 1 KUN FAOL</span>
+            <span style="opacity:0.8;font-weight:700;">GeoTestUz v2.0</span>
+          </div>
+          <h1>Salom, <span id="hero-name">Geograf</span>!</h1>
+          <p>Attestatsiya, Olimpiada va maktab darsliklari bo‘yicha geografiyadan bilimlaringizni sinovdan o‘tkazing!</p>
+          <div class="hero-stats">
+            <div class="hero-stat-box">
+              <div class="hero-stat-label">Joriy balans</div>
+              <div class="hero-stat-val">🪙 <span id="hero-coins">0</span> tanga</div>
+            </div>
+            <div class="hero-stat-box">
+              <div class="hero-stat-label">Test limiti / To‘g‘ri</div>
+              <div class="hero-stat-val">🎫 <span id="hero-limit">0</span> • ✅ <span id="hero-correct">0</span></div>
+            </div>
+          </div>
+          <button class="btn-white" onclick="openTab('tests')">▶ Test topshirishni boshlash</button>
+        </div>
+
+        <div class="duel-banner">
+          <div class="tag-row">
+            <span class="mini-tag tag-pink">⚔️ JONLI DUEL</span>
+            <span class="mini-tag tag-gold">⭐ Reyting ballari</span>
+            <span class="mini-tag tag-green">⚡ Tezkor nazariy savollar</span>
+          </div>
+          <h2>Bilimlar Jangi (1 vs 1)</h2>
+          <p>Do‘stingiz yoki tasodifiy raqib bilan tezkor geografiya savollari orqali bilimingizni sinang va tangalar yutib oling!</p>
+          <div class="btn-row">
+            <button class="btn-grad-orange" onclick="openTab('duel'); startDuelSearch();">⚡ Raqib izlash</button>
+            <button class="btn-grad-purple" onclick="inviteFriend()">👥 Do‘st bilan</button>
+          </div>
+        </div>
+
+        <div class="promo-card promo-blue">
+          <div>
+            <div class="tag-row">
+              <span class="promo-pill">ATTESTATSIYAGA TAYYORGARLIK TESTLARI</span>
+              <span class="promo-pill pro">👑 PRO MOCK</span>
+            </div>
+            <h3>🏆 Davlat Spetsifikatsiyasi MOCK Testlari</h3>
+            <div class="promo-meta">
+              <span>❓ Namuna savollar</span>
+              <span>⏱️ Vaqt chegarali</span>
+              <span>📚 Rasmiy spetsifikatsiya</span>
+            </div>
+          </div>
+          <button class="btn-amber" onclick="openTab('mock')">🏆 MOCK BO‘LIMIGA KIRISH →</button>
+        </div>
+
+        <div class="promo-card promo-green">
+          <div>
+            <div class="tag-row">
+              <span class="promo-pill">ATTESTATSIYAGA TAYYORGARLIK</span>
+              <span class="promo-pill">🎁 Bepul</span>
+              <span class="live-badge"><span class="live-dot"></span> LIVE</span>
+            </div>
+            <h3>🎓 Rasmiy Attestatsiya MOCK (Namuna)</h3>
+            <div class="promo-meta">
+              <span>❓ 4 ta namuna savol</span>
+              <span>⏱️ 5 daqiqa</span>
+            </div>
+          </div>
+          <button class="btn-white" onclick="startTest('attestatsiya_namuna')">TESTNI BOSHLASH ▶</button>
+        </div>
+      </section>
+
+      <!-- MOCK IMTIHONLAR -->
+      <section id="p-mock" class="page">
+        <div class="toolbar">
+          <div class="page-title">🏆 MOCK Imtihonlar</div>
+        </div>
+        <div id="mock-list" class="grid-cards"></div>
+      </section>
+
+      <!-- FANLAR VA TESTLAR -->
+      <section id="p-tests" class="page">
+        <div class="toolbar">
+          <div class="page-title">🧩 Test Bo‘limlari va Mavzular</div>
+          <div class="search-box">
+            <span>🔍</span>
+            <input id="search-input" type="text" placeholder="Mavzuni qidirish..." oninput="renderTestsGrid()" />
+          </div>
+        </div>
+        <div class="chips" id="cat-chips">
+          <button class="chip active" onclick="setCategory('Barchasi', this)">Barchasi</button>
+          <button class="chip" onclick="setCategory('Attestatsiya', this)">Attestatsiya</button>
+          <button class="chip" onclick="setCategory('Darsliklar', this)">Darsliklar</button>
+          <button class="chip" onclick="setCategory('Olimpiada', this)">Olimpiada</button>
+          <button class="chip" onclick="setCategory('Mavzulashtirilgan', this)">Mavzulashtirilgan</button>
+          <button class="chip" onclick="setCategory('Aralash test', this)">Aralash test</button>
+          <button class="chip" onclick="setCategory('Xatolarim', this)">🔄 Xatolarim (<span id="err-cnt">0</span>)</button>
+        </div>
+        <div id="test-list" class="grid-cards"></div>
+      </section>
+
+      <!-- BILIMLAR JANGI (1 vs 1) -->
+      <section id="p-duel" class="page">
+        <div class="box" id="duel-lobby">
+          <h2 style="margin-bottom:8px;">⚔️ Bilimlar Jangi (1 vs 1)</h2>
+          <p class="topic-desc" style="margin-bottom:16px;">Tasodifiy raqib bilan 3 ta tezkor geografiya savolida kuch sinashing. G‘alabaga +15 tanga!</p>
+          <button class="btn" onclick="startDuelSearch()">⚡ Raqib izlashni boshlash</button>
+        </div>
+
+        <div class="box" id="duel-searching" style="display:none; text-align:center;">
+          <h3>Raqib qidirilmoqda...</h3>
+          <div class="spinner"></div>
+          <p class="topic-desc">Geografiya bo‘yicha munosib raqib tanlanmoqda</p>
+        </div>
+
+        <div class="box" id="duel-arena" style="display:none;">
+          <div class="duel-scorebar">
+            <div class="duel-player">
+              <strong id="duel-me-name">Siz</strong>
+              <span class="duel-pts" id="duel-me-pts">0</span>
+            </div>
+            <div class="duel-vs" id="duel-prog">1 / 3</div>
+            <div class="duel-player right">
+              <strong id="duel-opp-name">Raqib</strong>
+              <span class="duel-pts" id="duel-opp-pts">0</span>
+            </div>
+          </div>
+          <div id="duel-q-body" class="q-body">
+            <div class="q-text" id="duel-q-text"></div>
+            <div id="duel-q-opts"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TEST ISHLASH -->
+      <section id="p-quiz" class="page">
+        <div class="box" style="max-width:680px;margin:0 auto;">
+          <div class="progress-track"><div class="progress-fill" id="q-bar"></div></div>
+          <div class="q-head">
+            <span id="q-title">Geografiya</span>
+            <div style="display:flex;align-items:center;gap:8px;">
+              <span class="q-timer" id="q-timer" style="display:none;">05:00</span>
+              <span id="q-prog">1 / 3</span>
+            </div>
+          </div>
+          <div id="q-body" class="q-body">
+            <div class="q-text" id="q-text"></div>
+            <div id="q-opts"></div>
+          </div>
+          <button class="btn" id="q-next" style="display:none;margin-top:8px;" onclick="nextQuestion()">Keyingi</button>
+          <button class="btn ghost" onclick="exitQuiz()">Chiqish</button>
+        </div>
+      </section>
+
+      <!-- YETAKCHILAR -->
+      <section id="p-rating" class="page">
+        <div class="box">
+          <h3 style="margin-bottom:14px;">🏆 Yetakchilar jadvali (Top 20)</h3>
+          <div id="rating-list"></div>
+        </div>
+      </section>
+
+      <!-- MENING PROFILIM -->
+      <section id="p-profile" class="page">
+        <div class="box" style="max-width:560px;">
+          <h3 id="pr-name" style="margin-bottom:4px;">Foydalanuvchi</h3>
+          <p class="topic-desc" style="margin-bottom:16px;">ID: <span id="pr-id">-</span></p>
+          <div class="row" style="--i:0"><span>To‘g‘ri javoblar</span><strong id="pr-correct">0</strong></div>
+          <div class="row" style="--i:1"><span>Jami savollar</span><strong id="pr-total">0</strong></div>
+          <div class="row" style="--i:2"><span>Aniqlik</span><strong id="pr-acc">0%</strong></div>
+          <div class="row" style="--i:3"><span>Tanga</span><strong id="pr-coins">0</strong></div>
+          <div class="row" style="--i:4"><span>Limit</span><strong id="pr-limit">0</strong></div>
+        </div>
+      </section>
+
+      <!-- TANGALAR DO'KONI -->
+      <section id="p-pay" class="page">
+        <div class="toolbar"><div class="page-title">🏪 Tangalar do‘koni</div></div>
+        <div class="grid-cards">
+          <div class="box">
+            <h3>💎 Kichik paket</h3>
+            <p class="topic-desc" style="margin:8px 0 14px;">+100 tanga va +10 limit (MVP sinov to‘lovi)</p>
+            <button class="btn gold" onclick="buyPack('small', this)">15 000 so‘m (Sinov)</button>
+          </div>
+          <div class="box">
+            <h3>🔥 Katta paket</h3>
+            <p class="topic-desc" style="margin:8px 0 14px;">+300 tanga va +30 limit (MVP sinov to‘lovi)</p>
+            <button class="btn" onclick="buyPack('big', this)">35 000 so‘m (Sinov)</button>
+          </div>
+        </div>
+      </section>
+    </main>
   </div>
 
-  <div class="wrap">
-    <div id="status" class="status"></div>
+  <!-- Mobile Bottom Nav -->
+  <nav class="mobile-nav">
+    <button class="active" data-tab="home" onclick="openTab('home')"><span class="ico">🏠</span>Bosh</button>
+    <button data-tab="tests" onclick="openTab('tests')"><span class="ico">🧩</span>Testlar</button>
+    <button data-tab="duel" onclick="openTab('duel')"><span class="ico">⚔️</span>Jang</button>
+    <button data-tab="rating" onclick="openTab('rating')"><span class="ico">🏆</span>Reyting</button>
+    <button data-tab="profile" onclick="openTab('profile')"><span class="ico">👤</span>Profil</button>
+  </nav>
 
-    <!-- BOSH SAHIFA -->
-    <div id="p-home" class="page active">
-      <div class="section-head">
-        <span class="section-title">Testlar to‘plami</span>
-        <span class="section-sub" id="test-count">Yuklanmoqda...</span>
-      </div>
-      <div id="test-list">
-        <div class="skeleton"></div>
-        <div class="skeleton"></div>
-        <div class="skeleton"></div>
-      </div>
-    </div>
-
-    <!-- TEST -->
-    <div id="p-quiz" class="page">
-      <div class="box">
-        <div class="progress-track">
-          <div class="progress-fill" id="q-bar"></div>
-        </div>
-        <div class="q-head">
-          <span id="q-title">Geografiya</span>
-          <span id="q-prog">1 / 2</span>
-        </div>
-        <div id="q-body" class="q-body">
-          <div class="q-text" id="q-text"></div>
-          <div id="q-opts"></div>
-        </div>
-        <button class="btn appear" id="q-next" style="display:none; margin-top:6px;" onclick="nextQuestion()">Keyingi</button>
-        <button class="btn ghost" onclick="openTab('home')">Chiqish</button>
-      </div>
-    </div>
-
-    <!-- TO'LOV -->
-    <div id="p-pay" class="page">
-      <div class="box" style="animation: cardIn 0.3s ease;">
-        <h3>💎 Kichik paket</h3>
-        <p class="card-desc" style="margin:6px 0 12px;">+100 tanga va +10 limit (MVP sinov to‘lovi)</p>
-        <button class="btn gold" onclick="buyPack('small', this)">15 000 so‘m (Sinov)</button>
-      </div>
-      <div class="box" style="animation: cardIn 0.36s ease;">
-        <h3>🔥 Katta paket</h3>
-        <p class="card-desc" style="margin:6px 0 12px;">+300 tanga va +30 limit (MVP sinov to‘lovi)</p>
-        <button class="btn" onclick="buyPack('big', this)">35 000 so‘m (Sinov)</button>
-      </div>
-    </div>
-
-    <!-- REYTING -->
-    <div id="p-rating" class="page">
-      <div class="box">
-        <h3 style="margin-bottom:12px;">🏆 Reyting (Top 20)</h3>
-        <div id="rating-list"></div>
-      </div>
-    </div>
-
-    <!-- PROFIL -->
-    <div id="p-profile" class="page">
-      <div class="box">
-        <h3 id="pr-name">Foydalanuvchi</h3>
-        <p class="card-desc" style="margin:4px 0 14px;">ID: <span id="pr-id">-</span></p>
-        <div class="row" style="--i:0"><span>To‘g‘ri javoblar</span><strong id="pr-correct">0</strong></div>
-        <div class="row" style="--i:1"><span>Jami savollar</span><strong id="pr-total">0</strong></div>
-        <div class="row" style="--i:2"><span>Aniqlik</span><strong id="pr-acc">0%</strong></div>
-        <div class="row" style="--i:3"><span>Tanga</span><strong id="pr-coins">0</strong></div>
-        <div class="row" style="--i:4"><span>Limit</span><strong id="pr-limit">0</strong></div>
-      </div>
-    </div>
-  </div>
-
-  <!-- NATIJA MODALI -->
+  <!-- Result Modal -->
   <div id="result-modal" class="modal-backdrop">
     <div class="modal">
       <div class="score-ring">
@@ -630,33 +1079,25 @@
         <div class="pct" id="res-pct">0%</div>
       </div>
       <h3 id="res-title">Test yakunlandi!</h3>
-      <p id="res-desc">Natijangiz saqlandi.</p>
+      <p id="res-desc" class="topic-desc" style="margin-top:6px;">Natijangiz saqlandi.</p>
       <div class="reward-pill" id="res-reward">+0 tanga</div>
-      <button class="btn" onclick="closeResultModal()">Bosh sahifaga</button>
+      <button class="btn" onclick="closeResultModal()">Davom etish</button>
     </div>
   </div>
 
-  <div class="nav">
-    <button class="active" data-tab="home" onclick="openTab('home', this)"><span class="ico">🏠</span>Bosh</button>
-    <button data-tab="pay" onclick="openTab('pay', this)"><span class="ico">💳</span>To‘lov</button>
-    <button data-tab="rating" onclick="openTab('rating', this)"><span class="ico">📊</span>Reyting</button>
-    <button data-tab="profile" onclick="openTab('profile', this)"><span class="ico">👤</span>Profil</button>
-  </div>
-
   <script>
-    // O'ZINGIZNING PYTHONANYWHERE MANZILINI YOZING (oxirida / bo'lmasin)
     const API_BASE = "https://GaMer0331.pythonanywhere.com";
-
     const tg = window.Telegram?.WebApp;
-    if (tg) {
-      tg.ready();
-      tg.expand();
-      tg.setHeaderColor?.("#0b1220");
-      tg.setBackgroundColor?.("#0b1220");
-    }
+    if (tg) { tg.ready(); tg.expand(); }
 
-    const tgUser = tg?.initDataUnsafe?.user || { id: "demo_user", first_name: "Demo Foydalanuvchi" };
+    const urlParams = new URLSearchParams(window.location.search);
+    const tgUser = tg?.initDataUnsafe?.user || {
+      id: urlParams.get("user_id") || "demo_user",
+      first_name: urlParams.get("name") || "Demo Foydalanuvchi",
+    };
+
     let testsData = {};
+    let activeCategory = "Barchasi";
     let user = {
       user_id: String(tgUser.id),
       name: tgUser.first_name || "Foydalanuvchi",
@@ -665,13 +1106,19 @@
       correct_total: 0,
       answered_total: 0,
     };
+
     let activeTest = null;
     let qIdx = 0;
     let correctCnt = 0;
+    let timerInt = null;
+    let secondsLeft = 0;
     let toastTimer = null;
 
-    function escapeHtml(str) {
-      return String(str ?? "")
+    // Duel state
+    let duelState = { questions: [], idx: 0, myPts: 0, oppPts: 0, oppName: "Azizbek" };
+
+    function escapeHtml(s) {
+      return String(s ?? "")
         .replace(/&/g, "&amp;")
         .replace(/</g, "&lt;")
         .replace(/>/g, "&gt;")
@@ -681,12 +1128,21 @@
     function haptic(type) {
       try {
         if (!tg?.HapticFeedback) return;
-        if (type === "success" || type === "error" || type === "warning") {
-          tg.HapticFeedback.notificationOccurred(type);
-        } else {
-          tg.HapticFeedback.impactOccurred(type || "light");
-        }
+        if (["success", "error", "warning"].includes(type)) tg.HapticFeedback.notificationOccurred(type);
+        else tg.HapticFeedback.impactOccurred(type || "light");
       } catch (_) {}
+    }
+
+    function toggleTheme() {
+      const html = document.documentElement;
+      const next = html.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      html.setAttribute("data-theme", next);
+      document.getElementById("theme-btn").textContent = next === "dark" ? "☀️" : "🌙";
+      localStorage.setItem("geotest_theme", next);
+    }
+    if (localStorage.getItem("geotest_theme") === "dark") {
+      document.documentElement.setAttribute("data-theme", "dark");
+      document.getElementById("theme-btn").textContent = "☀️";
     }
 
     function showToast(msg) {
@@ -699,45 +1155,46 @@
 
     function setStatus(msg) {
       const el = document.getElementById("status");
-      if (!msg) {
-        el.classList.remove("show");
-        el.textContent = "";
-        return;
-      }
+      if (!msg) { el.classList.remove("show"); return; }
       el.textContent = msg;
       el.classList.add("show");
     }
 
-    function animateCounter(el, targetVal, badgeEl) {
-      const startVal = parseInt(el.textContent, 10) || 0;
-      if (startVal === targetVal) {
-        el.textContent = targetVal;
-        return;
+    function getMistakes() {
+      try { return JSON.parse(localStorage.getItem("geotest_mistakes") || "[]"); }
+      catch { return []; }
+    }
+    function saveMistake(qObj) {
+      const list = getMistakes();
+      if (!list.some((x) => x.q === qObj.q)) {
+        list.push(qObj);
+        localStorage.setItem("geotest_mistakes", JSON.stringify(list.slice(-30)));
       }
-      if (badgeEl) {
-        badgeEl.classList.remove("pop");
-        void badgeEl.offsetWidth;
-        badgeEl.classList.add("pop");
-      }
-      const duration = 380;
-      const startTime = performance.now();
+      document.getElementById("err-cnt").textContent = getMistakes().length;
+    }
+
+    function animateNum(el, target, badge) {
+      const start = parseInt(el.textContent, 10) || 0;
+      if (start === target) { el.textContent = target; return; }
+      if (badge) { badge.classList.remove("pop"); void badge.offsetWidth; badge.classList.add("pop"); }
+      const t0 = performance.now();
       function step(now) {
-        const p = Math.min(1, (now - startTime) / duration);
-        const eased = 1 - Math.pow(1 - p, 3);
-        el.textContent = Math.round(startVal + (targetVal - startVal) * eased);
+        const p = Math.min(1, (now - t0) / 360);
+        el.textContent = Math.round(start + (target - start) * (1 - Math.pow(1 - p, 3)));
         if (p < 1) requestAnimationFrame(step);
       }
       requestAnimationFrame(step);
     }
 
     function renderUser() {
-      animateCounter(document.getElementById("u-coins"), user.coins, document.getElementById("badge-coin"));
-      animateCounter(document.getElementById("u-limit"), user.limit, document.getElementById("badge-limit"));
+      animateNum(document.getElementById("u-coins"), user.coins, document.getElementById("badge-coin"));
+      animateNum(document.getElementById("u-limit"), user.limit, document.getElementById("badge-limit"));
+      document.getElementById("hero-name").textContent = user.name;
+      document.getElementById("hero-coins").textContent = user.coins;
+      document.getElementById("hero-limit").textContent = user.limit;
+      document.getElementById("hero-correct").textContent = user.correct_total;
 
-      const acc = user.answered_total > 0
-        ? Math.round((user.correct_total / user.answered_total) * 100) + "%"
-        : "0%";
-
+      const acc = user.answered_total > 0 ? Math.round((user.correct_total / user.answered_total) * 100) + "%" : "0%";
       document.getElementById("pr-name").textContent = user.name;
       document.getElementById("pr-id").textContent = user.user_id;
       document.getElementById("pr-correct").textContent = user.correct_total;
@@ -745,28 +1202,92 @@
       document.getElementById("pr-acc").textContent = acc;
       document.getElementById("pr-coins").textContent = user.coins;
       document.getElementById("pr-limit").textContent = user.limit;
+      document.getElementById("err-cnt").textContent = getMistakes().length;
     }
 
     async function loadQuestions() {
-      const list = document.getElementById("test-list");
       try {
         const res = await fetch("./questions.json", { cache: "no-store" });
         testsData = await res.json();
-        const entries = Object.entries(testsData);
-        document.getElementById("test-count").textContent = `${entries.length} ta bo‘lim`;
-        list.innerHTML = entries.map(([id, t], i) => `
-          <div class="card" style="--i:${i}" onclick="startTest('${escapeHtml(id)}')">
-            <div>
-              <div class="card-title">${escapeHtml(t.title)}</div>
-              <div class="card-desc">${escapeHtml(t.desc)} • ${t.questions.length} savol</div>
-            </div>
-            <span class="pill ${t.is_free ? "" : "paid"}">${t.is_free ? "Bepul" : t.cost + " tanga"}</span>
-          </div>
-        `).join("");
+        renderTestsGrid();
+        renderMockGrid();
       } catch (e) {
-        document.getElementById("test-count").textContent = "Xatolik";
-        list.innerHTML = `<div class="card-desc">Savollarni yuklab bo‘lmadi.</div>`;
+        document.getElementById("test-list").innerHTML = `<div class="topic-desc">Savollarni yuklab bo‘lmadi.</div>`;
       }
+    }
+
+    function setCategory(cat, btn) {
+      activeCategory = cat;
+      document.querySelectorAll("#cat-chips .chip").forEach((c) => c.classList.remove("active"));
+      btn.classList.add("active");
+      renderTestsGrid();
+    }
+
+    function renderTestsGrid() {
+      const list = document.getElementById("test-list");
+      const q = (document.getElementById("search-input")?.value || "").trim().toLowerCase();
+
+      if (activeCategory === "Xatolarim") {
+        const mistakes = getMistakes();
+        if (!mistakes.length) {
+          list.innerHTML = `<div class="box">Hozircha xato qilingan savollar yo‘q! 🎉</div>`;
+          return;
+        }
+        list.innerHTML = `
+          <div class="topic-card" style="--i:0" onclick="startMistakesTest()">
+            <div>
+              <div class="topic-head">
+                <div class="topic-ico">🔄</div>
+                <span class="topic-badge free">Bepul</span>
+              </div>
+              <div class="topic-title" style="margin-top:12px;">Xatolar ustida ishlash</div>
+              <div class="topic-desc">Avval xato qilgan ${mistakes.length} ta savolingizni qayta ishlang</div>
+            </div>
+            <div class="topic-foot"><span>Test topshirish</span><span>→</span></div>
+          </div>
+        `;
+        return;
+      }
+
+      const entries = Object.entries(testsData).filter(([_, t]) => {
+        const matchCat = activeCategory === "Barchasi" || t.category === activeCategory;
+        const matchSearch = !q || t.title.toLowerCase().includes(q) || t.desc.toLowerCase().includes(q);
+        return matchCat && matchSearch;
+      });
+
+      list.innerHTML = entries.length
+        ? entries.map(([id, t], i) => `
+          <div class="topic-card" style="--i:${i}" onclick="startTest('${escapeHtml(id)}')">
+            <div>
+              <div class="topic-head">
+                <div class="topic-ico">${t.icon || "🌍"}</div>
+                <span class="topic-badge ${t.is_free ? "free" : "paid"}">${t.is_free ? "Bepul" : t.cost + " tanga"}</span>
+              </div>
+              <div class="topic-title" style="margin-top:12px;">${escapeHtml(t.title)}</div>
+              <div class="topic-desc">${escapeHtml(t.desc)} • ${t.questions.length} savol</div>
+            </div>
+            <div class="topic-foot"><span>Test topshirish</span><span>→</span></div>
+          </div>
+        `).join("")
+        : `<div class="box">Mos test topilmadi.</div>`;
+    }
+
+    function renderMockGrid() {
+      const box = document.getElementById("mock-list");
+      const mocks = Object.entries(testsData).filter(([_, t]) => t.is_mock);
+      box.innerHTML = mocks.map(([id, t], i) => `
+        <div class="topic-card" style="--i:${i}" onclick="startTest('${escapeHtml(id)}')">
+          <div>
+            <div class="topic-head">
+              <div class="topic-ico">${t.icon || "🎓"}</div>
+              <span class="topic-badge ${t.is_free ? "free" : "paid"}">${t.is_free ? "Bepul" : t.cost + " tanga"}</span>
+            </div>
+            <div class="topic-title" style="margin-top:12px;">${escapeHtml(t.title)}</div>
+            <div class="topic-desc">${escapeHtml(t.desc)} • ⏱️ ${t.duration_min || 5} daqiqa</div>
+          </div>
+          <div class="topic-foot"><span>Imtihonni boshlash</span><span>→</span></div>
+        </div>
+      `).join("");
     }
 
     async function initBackendUser() {
@@ -774,18 +1295,14 @@
         const res = await fetch(`${API_BASE}/api/init`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            user_id: tgUser.id,
-            name: tgUser.first_name,
-            init_data: tg?.initData || "",
-          }),
+          body: JSON.stringify({ user_id: tgUser.id, name: tgUser.first_name, init_data: tg?.initData || "" }),
         });
-        if (!res.ok) throw new Error("API javob bermadi");
+        if (!res.ok) throw new Error();
         const data = await res.json();
         user = data.user;
         setStatus("");
-      } catch (e) {
-        setStatus("Serverga ulanib bo‘lmadi (API_BASE / CORS tekshiring). Vaqtincha lokal ko‘rinish.");
+      } catch {
+        setStatus("Serverga ulanib bo‘lmadi (lokal sinov rejimi faol).");
       }
       renderUser();
     }
@@ -796,31 +1313,65 @@
       haptic("light");
       if (!t.is_free && (user.coins < t.cost || user.limit <= 0)) {
         haptic("warning");
-        showToast("Tanga yoki limit yetarli emas! To‘lov bo‘limidan to‘ldiring.");
+        showToast("Tanga yoki limit yetarli emas! Do‘kondan to‘ldiring.");
         openTab("pay");
         return;
       }
       activeTest = { id, ...t };
+      launchQuiz();
+    }
+
+    function startMistakesTest() {
+      const m = getMistakes();
+      if (!m.length) return;
+      activeTest = { id: "mistakes", title: "Xatolar ustida ishlash", is_free: true, cost: 0, questions: m };
+      launchQuiz();
+    }
+
+    function launchQuiz() {
+      clearInterval(timerInt);
       qIdx = 0;
       correctCnt = 0;
       openTab("quiz");
+
+      const timerEl = document.getElementById("q-timer");
+      if (activeTest.duration_min) {
+        secondsLeft = activeTest.duration_min * 60;
+        timerEl.style.display = "inline-block";
+        updateTimerText();
+        timerInt = setInterval(() => {
+          secondsLeft--;
+          updateTimerText();
+          if (secondsLeft <= 0) { clearInterval(timerInt); finishQuiz(); }
+        }, 1000);
+      } else {
+        timerEl.style.display = "none";
+      }
       showQuestion();
+    }
+
+    function updateTimerText() {
+      const m = String(Math.floor(secondsLeft / 60)).padStart(2, "0");
+      const s = String(secondsLeft % 60).padStart(2, "0");
+      document.getElementById("q-timer").textContent = `${m}:${s}`;
+    }
+
+    function exitQuiz() {
+      clearInterval(timerInt);
+      openTab("home");
     }
 
     function showQuestion() {
       const total = activeTest.questions.length;
       const item = activeTest.questions[qIdx];
       const letters = ["A", "B", "C", "D", "E"];
-
       document.getElementById("q-title").textContent = activeTest.title;
       document.getElementById("q-prog").textContent = `${qIdx + 1} / ${total}`;
       document.getElementById("q-bar").style.width = `${((qIdx + 1) / total) * 100}%`;
       document.getElementById("q-next").style.display = "none";
 
       const qBody = document.getElementById("q-body");
-      qBody.classList.remove("q-body");
-      void qBody.offsetWidth;
-      qBody.classList.add("q-body");
+      qBody.classList.remove("q-body"); void qBody.offsetWidth; qBody.classList.add("q-body");
 
       document.getElementById("q-text").textContent = item.q;
       document.getElementById("q-opts").innerHTML = item.options.map((opt, i) => `
@@ -832,105 +1383,34 @@
     }
 
     function pickAnswer(btn, idx) {
-      const ans = activeTest.questions[qIdx].ans;
-      document.querySelectorAll(".opt").forEach((b, i) => {
+      const item = activeTest.questions[qIdx];
+      const ans = item.ans;
+      document.querySelectorAll("#q-opts .opt").forEach((b, i) => {
         b.disabled = true;
         if (i === ans) b.classList.add("ok");
       });
-
       if (idx === ans) {
         correctCnt++;
         haptic("success");
       } else {
         btn.classList.add("no");
         haptic("error");
+        saveMistake(item);
       }
-
       const nextBtn = document.getElementById("q-next");
       nextBtn.style.display = "block";
       nextBtn.textContent = (qIdx + 1 === activeTest.questions.length) ? "Yakunlash" : "Keyingi";
-    }
-
-    function launchConfetti() {
-      const canvas = document.getElementById("confetti-canvas");
-      const ctx = canvas.getContext("2d");
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
-
-      const colors = ["#3b82f6", "#10b981", "#fbbf24", "#f472b6", "#60a5fa"];
-      const particles = Array.from({ length: 55 }, () => ({
-        x: canvas.width / 2 + (Math.random() - 0.5) * 90,
-        y: canvas.height * 0.42,
-        vx: (Math.random() - 0.5) * 9,
-        vy: Math.random() * -10 - 3,
-        size: Math.random() * 6 + 4,
-        color: colors[Math.floor(Math.random() * colors.length)],
-        rot: Math.random() * Math.PI * 2,
-        vRot: (Math.random() - 0.5) * 0.25,
-        life: 1,
-      }));
-
-      function frame() {
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-        let alive = false;
-        for (const p of particles) {
-          p.x += p.vx;
-          p.y += p.vy;
-          p.vy += 0.32;
-          p.rot += p.vRot;
-          p.life -= 0.015;
-          if (p.life > 0) {
-            alive = true;
-            ctx.save();
-            ctx.globalAlpha = Math.max(0, p.life);
-            ctx.translate(p.x, p.y);
-            ctx.rotate(p.rot);
-            ctx.fillStyle = p.color;
-            ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
-            ctx.restore();
-          }
-        }
-        if (alive) requestAnimationFrame(frame);
-        else ctx.clearRect(0, 0, canvas.width, canvas.height);
-      }
-      requestAnimationFrame(frame);
-    }
-
-    function showResultModal(correct, total, reward, synced) {
-      const pct = total > 0 ? Math.round((correct / total) * 100) : 0;
-      const circumference = 238.76;
-      const ring = document.getElementById("res-ring");
-
-      document.getElementById("res-pct").textContent = `${pct}%`;
-      document.getElementById("res-title").textContent = pct >= 70 ? "Ajoyib natija! 🎉" : "Test yakunlandi!";
-      document.getElementById("res-desc").textContent = synced
-        ? `${total} ta savoldan ${correct} tasiga to‘g‘ri javob berdingiz.`
-        : `${total} ta savoldan ${correct} tasi to‘g‘ri (serverga ulanilmadi).`;
-      document.getElementById("res-reward").textContent = `+${reward} tanga mukofot`;
-
-      ring.style.strokeDashoffset = circumference;
-      document.getElementById("result-modal").classList.add("show");
-
-      requestAnimationFrame(() => {
-        setTimeout(() => {
-          ring.style.strokeDashoffset = circumference * (1 - pct / 100);
-        }, 40);
-      });
-
-      if (correct > 0) launchConfetti();
-    }
-
-    function closeResultModal() {
-      haptic("light");
-      document.getElementById("result-modal").classList.remove("show");
-      openTab("home");
     }
 
     async function nextQuestion() {
       haptic("light");
       qIdx++;
       if (qIdx < activeTest.questions.length) return showQuestion();
+      await finishQuiz();
+    }
 
+    async function finishQuiz() {
+      clearInterval(timerInt);
       const total = activeTest.questions.length;
       try {
         const res = await fetch(`${API_BASE}/api/submit`, {
@@ -947,36 +1427,197 @@
           }),
         });
         const data = await res.json();
-        if (!res.ok) throw new Error(data.error || "Xatolik");
+        if (!res.ok) throw new Error();
         if (data.user) user = data.user;
         renderUser();
-        showResultModal(correctCnt, total, data.reward ?? correctCnt * 5, true);
-      } catch (e) {
-        showResultModal(correctCnt, total, correctCnt * 5, false);
+        showResultModal(correctCnt, total, data.reward ?? correctCnt * 5, "Test yakunlandi!", true);
+      } catch {
+        showResultModal(correctCnt, total, correctCnt * 5, "Test yakunlandi!", false);
       }
     }
 
-    async function buyPack(pack, btn) {
-      haptic("medium");
-      btn.disabled = true;
+    // ==================== BILIMLAR JANGI (1 vs 1) ====================
+    function startDuelSearch() {
+      const pool = Object.values(testsData).flatMap((t) => t.questions || []);
+      if (pool.length < 3) { showToast("Savollar yuklanmoqda..."); return; }
+
+      document.getElementById("duel-lobby").style.display = "none";
+      document.getElementById("duel-arena").style.display = "none";
+      document.getElementById("duel-searching").style.display = "block";
+
+      const names = ["Azizbek (Toshkent)", "Madina (Samarqand)", "Sardor (Buxoro)", "Dilnoza (Farg‘ona)"];
+      const picked = [...pool].sort(() => Math.random() - 0.5).slice(0, 3);
+      duelState = {
+        questions: picked,
+        idx: 0,
+        myPts: 0,
+        oppPts: 0,
+        oppName: names[Math.floor(Math.random() * names.length)],
+      };
+
+      setTimeout(() => {
+        document.getElementById("duel-searching").style.display = "none";
+        document.getElementById("duel-arena").style.display = "block";
+        document.getElementById("duel-me-name").textContent = user.name;
+        document.getElementById("duel-opp-name").textContent = duelState.oppName;
+        renderDuelQuestion();
+      }, 1300);
+    }
+
+    function renderDuelQuestion() {
+      const item = duelState.questions[duelState.idx];
+      const letters = ["A", "B", "C", "D"];
+      document.getElementById("duel-me-pts").textContent = duelState.myPts;
+      document.getElementById("duel-opp-pts").textContent = duelState.oppPts;
+      document.getElementById("duel-prog").textContent = `${duelState.idx + 1} / ${duelState.questions.length}`;
+
+      const body = document.getElementById("duel-q-body");
+      body.classList.remove("q-body"); void body.offsetWidth; body.classList.add("q-body");
+      document.getElementById("duel-q-text").textContent = item.q;
+      document.getElementById("duel-q-opts").innerHTML = item.options.map((o, i) => `
+        <button class="opt" onclick="pickDuelAnswer(this, ${i})">
+          <span class="opt-key">${letters[i]}</span>
+          <span>${escapeHtml(o)}</span>
+        </button>
+      `).join("");
+    }
+
+    function pickDuelAnswer(btn, idx) {
+      const ans = duelState.questions[duelState.idx].ans;
+      document.querySelectorAll("#duel-q-opts .opt").forEach((b, i) => {
+        b.disabled = true;
+        if (i === ans) b.classList.add("ok");
+      });
+      if (idx === ans) { duelState.myPts++; haptic("success"); }
+      else { btn.classList.add("no"); haptic("error"); }
+
+      if (Math.random() < 0.55) duelState.oppPts++;
+      document.getElementById("duel-me-pts").textContent = duelState.myPts;
+      document.getElementById("duel-opp-pts").textContent = duelState.oppPts;
+
+      setTimeout(async () => {
+        duelState.idx++;
+        if (duelState.idx < duelState.questions.length) {
+          renderDuelQuestion();
+        } else {
+          await finishDuel();
+        }
+      }, 900);
+    }
+
+    async function finishDuel() {
+      document.getElementById("duel-arena").style.display = "none";
+      document.getElementById("duel-lobby").style.display = "block";
+      const total = duelState.questions.length;
+      const win = duelState.myPts > duelState.oppPts;
+      const draw = duelState.myPts === duelState.oppPts;
+      const title = win ? "Duelda g‘alaba! 🏆" : (draw ? "Durang! 🤝" : "Raqib ustun keldi ⚔️");
+
       try {
-        const res = await fetch(`${API_BASE}/api/pay`, {
+        const res = await fetch(`${API_BASE}/api/duel/finish`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
             user_id: user.user_id,
             name: user.name,
             init_data: tg?.initData || "",
-            pack,
+            my_score: duelState.myPts,
+            opp_score: duelState.oppPts,
+            opp_name: duelState.oppName,
+            total,
           }),
         });
         const data = await res.json();
-        if (!res.ok) throw new Error(data.error || "Xatolik");
+        if (data.user) user = data.user;
+        renderUser();
+        showResultModal(duelState.myPts, total, data.reward ?? (win ? 15 : 5), title, true);
+      } catch {
+        showResultModal(duelState.myPts, total, win ? 15 : 5, title, false);
+      }
+    }
+
+    function inviteFriend() {
+      const shareText = "🌍 GeoTestUz — Geografiya bo‘yicha Bilimlar jangiga qo‘shil!";
+      if (tg?.openTelegramLink) {
+        tg.openTelegramLink(`https://t.me/share/url?url=${encodeURIComponent(window.location.href)}&text=${encodeURIComponent(shareText)}`);
+      } else {
+        navigator.clipboard?.writeText(window.location.href);
+        showToast("Havola nusxalandi! Do‘stingizga yuboring.");
+      }
+    }
+
+    function openTelegramBot() {
+      if (tg?.close) tg.close();
+      else showToast("Telegram bot orqali /start buyrug‘ini yuboring.");
+    }
+
+    // ==================== CONFETTI & MODAL ====================
+    function launchConfetti() {
+      const c = document.getElementById("confetti-canvas");
+      const ctx = c.getContext("2d");
+      c.width = window.innerWidth; c.height = window.innerHeight;
+      const cols = ["#4f46e5", "#10b981", "#f59e0b", "#ec4899", "#06b6d4"];
+      const pts = Array.from({ length: 55 }, () => ({
+        x: c.width / 2 + (Math.random() - 0.5) * 90,
+        y: c.height * 0.42,
+        vx: (Math.random() - 0.5) * 9,
+        vy: Math.random() * -10 - 3,
+        s: Math.random() * 6 + 4,
+        col: cols[Math.floor(Math.random() * cols.length)],
+        life: 1,
+      }));
+      function frame() {
+        ctx.clearRect(0, 0, c.width, c.height);
+        let alive = false;
+        for (const p of pts) {
+          p.x += p.vx; p.y += p.vy; p.vy += 0.32; p.life -= 0.015;
+          if (p.life > 0) {
+            alive = true;
+            ctx.globalAlpha = p.life; ctx.fillStyle = p.col;
+            ctx.fillRect(p.x, p.y, p.s, p.s * 0.6);
+          }
+        }
+        if (alive) requestAnimationFrame(frame);
+        else ctx.clearRect(0, 0, c.width, c.height);
+      }
+      requestAnimationFrame(frame);
+    }
+
+    function showResultModal(correct, total, reward, title, synced) {
+      const pct = total > 0 ? Math.round((correct / total) * 100) : 0;
+      const circ = 238.76;
+      const ring = document.getElementById("res-ring");
+      document.getElementById("res-pct").textContent = `${pct}%`;
+      document.getElementById("res-title").textContent = title;
+      document.getElementById("res-desc").textContent = synced
+        ? `${total} ta savoldan ${correct} tasiga to‘g‘ri javob berdingiz.`
+        : `${total} ta savoldan ${correct} tasi to‘g‘ri (lokal natija).`;
+      document.getElementById("res-reward").textContent = `+${reward} tanga mukofot`;
+      ring.style.strokeDashoffset = circ;
+      document.getElementById("result-modal").classList.add("show");
+      requestAnimationFrame(() => setTimeout(() => { ring.style.strokeDashoffset = circ * (1 - pct / 100); }, 40));
+      if (correct > 0) launchConfetti();
+    }
+
+    function closeResultModal() {
+      document.getElementById("result-modal").classList.remove("show");
+      openTab("home");
+    }
+
+    async function buyPack(pack, btn) {
+      btn.disabled = true;
+      try {
+        const res = await fetch(`${API_BASE}/api/pay`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ user_id: user.user_id, name: user.name, init_data: tg?.initData || "", pack }),
+        });
+        const data = await res.json();
         if (data.user) user = data.user;
         renderUser();
         haptic("success");
         showToast(data.message || "Balans yangilandi!");
-      } catch (e) {
+      } catch {
         haptic("error");
         showToast("To‘lov so‘rovida xatolik!");
       } finally {
@@ -986,42 +1627,35 @@
 
     async function loadRating() {
       const box = document.getElementById("rating-list");
-      box.innerHTML = `<div class="skeleton"></div><div class="skeleton"></div>`;
       try {
         const res = await fetch(`${API_BASE}/api/leaderboard`);
         const data = await res.json();
         const rows = data.leaderboard || [];
         const medals = ["🥇", "🥈", "🥉"];
         box.innerHTML = rows.length
-          ? rows.map((u, i) => {
-              const badge = i < 3 ? medals[i] : `#${i + 1}`;
-              const isMe = String(u.user_id) === String(user.user_id);
-              return `
-                <div class="row ${isMe ? "me" : ""}" style="--i:${i}">
-                  <span>${badge} <strong>${escapeHtml(u.name)}</strong></span>
-                  <span>✅ ${u.correct_total} • 🪙 ${u.coins}</span>
-                </div>
-              `;
-            }).join("")
-          : `<div class="card-desc">Hali natijalar yo‘q.</div>`;
-      } catch (e) {
-        box.innerHTML = `<div class="card-desc">Reytingni yuklab bo‘lmadi.</div>`;
+          ? rows.map((u, i) => `
+            <div class="row ${String(u.user_id) === String(user.user_id) ? "me" : ""}" style="--i:${i}">
+              <span>${i < 3 ? medals[i] : "#" + (i + 1)} <strong>${escapeHtml(u.name)}</strong></span>
+              <span>✅ ${u.correct_total} • 🪙 ${u.coins}</span>
+            </div>
+          `).join("")
+          : `<div class="topic-desc">Hali natijalar yo‘q.</div>`;
+      } catch {
+        box.innerHTML = `<div class="topic-desc">Reytingni yuklab bo‘lmadi.</div>`;
       }
     }
 
-    function openTab(name, el) {
+    function openTab(name) {
       haptic("light");
       document.querySelectorAll(".page").forEach((p) => p.classList.remove("active"));
       document.getElementById(`p-${name}`).classList.add("active");
-
-      const navBtn = el || document.querySelector(`.nav button[data-tab="${name}"]`);
-      if (navBtn) {
-        document.querySelectorAll(".nav button").forEach((b) => b.classList.remove("active"));
-        navBtn.classList.add("active");
-      }
-
+      document.querySelectorAll(".side-btn, .mobile-nav button").forEach((b) => {
+        b.classList.toggle("active", b.dataset.tab === name);
+      });
       if (name === "rating") loadRating();
       if (name === "profile") renderUser();
+      if (name === "tests") renderTestsGrid();
+      if (name === "mock") renderMockGrid();
     }
 
     (async () => {

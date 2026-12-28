@@ -1,7 +1,7 @@
 {
   "materiklar": {
     "title": "Materiklar va okeanlar",
-    "desc": "Dunyodagi eng katta materiklar, okeanlar va botiqlar (namuna)",
+    "desc": "Dunyodagi eng katta materiklar, okeanlar, bo‘g‘ozlar va rekord obyektlar",
     "category": "Darsliklar",
     "icon": "🌍",
     "is_free": true,
@@ -14,20 +14,65 @@
         "ans": 1
       },
       {
-        "q": "Eng chuqur Mariana botig‘i qaysi okeanda joylashgan?",
-        "options": ["Atlantika", "Hind", "Tinch okeani", "Shimoliy Muz"],
+        "q": "Dunyodagi eng kichik materik qaysi?",
+        "options": ["Yevropa", "Antarktida", "Avstraliya", "Janubiy Amerika"],
         "ans": 2
       },
       {
-        "q": "Dunyodagi eng uzun daryolardan biri Nil qaysi materikda oqadi?",
+        "q": "Eng chuqur Mariana botig‘i qaysi okeanda joylashgan?",
+        "options": ["Atlantika okeani", "Hind okeani", "Tinch okeani", "Shimoliy Muz okeani"],
+        "ans": 2
+      },
+      {
+        "q": "Dunyodagi eng uzun daryo — Nil qaysi materikda oqadi?",
         "options": ["Janubiy Amerika", "Afrika", "Avstraliya", "Yevrosiyo"],
+        "ans": 1
+      },
+      {
+        "q": "Eng sersuv va havzasi eng katta daryo qaysi?",
+        "options": ["Nil", "Amazonka", "Missisipi", "Yanszi"],
+        "ans": 1
+      },
+      {
+        "q": "Ekvator chizig‘i qaysi materikni deyarli teng ikkiga bo‘ladi?",
+        "options": ["Yevrosiyo", "Avstraliya", "Afrika", "Shimoliy Amerika"],
+        "ans": 2
+      },
+      {
+        "q": "Dunyodagi eng baland sharshara — Anxel qaysi materikda joylashgan?",
+        "options": ["Afrika", "Janubiy Amerika", "Shimoliy Amerika", "Yevrosiyo"],
+        "ans": 1
+      },
+      {
+        "q": "Tinch va Atlantika okeanlarini janubda qaysi bo‘g‘oz tutashtirib turadi?",
+        "options": ["Bering bo‘g‘ozi", "Magellan bo‘g‘ozi", "Gibraltar bo‘g‘ozi", "Malakka bo‘g‘ozi"],
+        "ans": 1
+      },
+      {
+        "q": "Yevrosiyo va Shimoliy Amerika materiklarini qaysi bo‘g‘oz ajratib turadi?",
+        "options": ["Bering bo‘g‘ozi", "Dreyk bo‘g‘ozi", "Bosfor bo‘g‘ozi", "Ormuz bo‘g‘ozi"],
+        "ans": 0
+      },
+      {
+        "q": "Dunyodagi eng katta orol — Grenlandiya qaysi okeanlar tutashgan hududda joylashgan?",
+        "options": ["Tinch va Hind", "Atlantika va Shimoliy Muz", "Hind va Atlantika", "Tinch va Shimoliy Muz"],
+        "ans": 1
+      },
+      {
+        "q": "Eng baland tog‘ tizmasi — Himolay va Jomolungma cho‘qqisi qaysi materikda joylashgan?",
+        "options": ["Janubiy Amerika", "Afrika", "Yevrosiyo", "Shimoliy Amerika"],
+        "ans": 2
+      },
+      {
+        "q": "Qaysi materikda birorta ham doimiy daryo va davlat mavjud emas?",
+        "options": ["Avstraliya", "Antarktida", "Janubiy Amerika", "Afrika"],
         "ans": 1
       }
     ]
   },
   "ozbekiston": {
-    "title": "O‘zbekiston geografiyasi",
-    "desc": "Chegaradosh davlatlar, viloyat markazlari va tabiiy hududlar",
+    "title": "O‘zbekiston tabiiy geografiyasi",
+    "desc": "Chegaradosh davlatlar, cho‘qqilar, daryolar va tabiiy hududlar",
     "category": "Darsliklar",
     "icon": "🇺🇿",
     "is_free": true,
@@ -45,15 +90,263 @@
         "ans": 2
       },
       {
-        "q": "O‘zbekistonning eng baland cho‘qqisi qaysi?",
-        "options": ["Hazrati Sulton", "Chimyon", "Beshqir", "Bobotog‘"],
+        "q": "O‘zbekistonning eng baland nuqtasi — Hazrati Sulton cho‘qqisi qaysi tizmada joylashgan?",
+        "options": ["Chatqol tizmasi", "Hisor tizmasi", "Turkiston tizmasi", "Zarafshon tizmasi"],
+        "ans": 1
+      },
+      {
+        "q": "O‘zbekistondagi eng past nuqta — Mingbuloq botig‘i dengiz sathidan necha metr pastda joylashgan?",
+        "options": ["12 m", "24 m", "5 m", "30 m"],
         "ans": 0
+      },
+      {
+        "q": "O‘zbekistondagi eng yirik suv ombori qaysi?",
+        "options": ["Chorvoq", "Tuyamo‘yin", "Andijon", "Qayroqqum"],
+        "ans": 1
+      },
+      {
+        "q": "Farg‘ona vodiysini Toshkent vohasi bilan bog‘lovchi dovon qaysi?",
+        "options": ["Taxtaqoracha", "Qamchiq", "G‘uzor", "O‘sh"],
+        "ans": 1
+      },
+      {
+        "q": "Qizilqum cho‘li asosan qaysi ikki daryo oralig‘ida joylashgan?",
+        "options": ["Amudaryo va Sirdaryo", "Zarafshon va Qashqadaryo", "Chirchiq va Ohangaron", "Surxondaryo va Sherobod"],
+        "ans": 0
+      },
+      {
+        "q": "O‘zbekistonning eng uzun chegarasi qaysi davlat bilan?",
+        "options": ["Turkmaniston", "Tojikiston", "Qozog‘iston", "Qirg‘iziston"],
+        "ans": 2
+      },
+      {
+        "q": "O‘zbekistonning eng qisqa chegarasi qaysi davlat bilan?",
+        "options": ["Afg‘oniston", "Tojikiston", "Turkmaniston", "Qirg‘iziston"],
+        "ans": 0
+      },
+      {
+        "q": "Zarafshon daryosi qaysi davlat hududidan boshlanadi?",
+        "options": ["Qirg‘iziston", "Tojikiston", "O‘zbekiston", "Qozog‘iston"],
+        "ans": 1
+      },
+      {
+        "q": "O‘zbekistonning eng sharqiy nuqtasi qaysi viloyatda joylashgan?",
+        "options": ["Farg‘ona", "Namangan", "Andijon", "Toshkent"],
+        "ans": 2
+      },
+      {
+        "q": "Sirdaryo qaysi ikki daryoning qo‘shilishidan hosil bo‘ladi?",
+        "options": ["Norin va Qoradaryo", "Panj va Vaxsh", "Chirchiq va Ohangaron", "Vaxsh va Kofarnihon"],
+        "ans": 0
+      }
+    ]
+  },
+  "okruglar_qizilqum_zarafshon": {
+    "title": "Qizilqum va Quyi Zarafshon okruglari",
+    "desc": "O‘zbekiston tabiiy geografik okruglari: relyef, iqlim va gidrografiya",
+    "category": "Darsliklar",
+    "icon": "🏜️",
+    "is_free": true,
+    "cost": 0,
+    "is_mock": false,
+    "questions": [
+      {
+        "q": "Quyi Zarafshon okrugini sharqdan O‘rta Zarafshondan ajratib turuvchi Xazar yo‘lagining kengligi taxminan necha km?",
+        "options": ["2–4 km", "8–10 km", "15–20 km", "25–30 km"],
+        "ans": 1
+      },
+      {
+        "q": "Quyi Zarafshon okrugidagi Qiziltepa balandligining mutlaq balandligi necha metrga yetadi?",
+        "options": ["216 m", "250 m", "362 m", "420 m"],
+        "ans": 2
+      },
+      {
+        "q": "Amu–Buxoro kanalidan keladigan suv sug‘orishdan tashqari qaysi suv omborlarini to‘ldiradi?",
+        "options": ["Chorvoq va Tuyamo‘yin", "To‘dako‘l va Quyimozor", "Tolibon va Jiltirbos", "Kattaqo‘rg‘on va Chimqo‘rg‘on"],
+        "ans": 1
+      },
+      {
+        "q": "Quyi Zarafshon okrugidagi Gazli shahrida 1976-yilda necha ballik kuchli zilzilalar sodir bo‘lgan?",
+        "options": ["5–6 ball", "6–7 ball", "9–10 ball", "4–5 ball"],
+        "ans": 2
+      },
+      {
+        "q": "Qizilqum cho‘lidagi eng baland qoldiq tog‘ qaysi?",
+        "options": ["Quljuqtov", "Tomditov", "Bo‘kantov", "Yetimtov"],
+        "ans": 1
+      },
+      {
+        "q": "Tomditov tog‘ining eng baland nuqtasi (Oqtov cho‘qqisi) necha metr?",
+        "options": ["764 m", "785 m", "974 m", "695 m"],
+        "ans": 2
+      },
+      {
+        "q": "Qizilqum markazidagi Quljuqtov va Bo‘kantov tog‘larining balandligi mos ravishda qancha?",
+        "options": ["785 m va 764 m", "974 m va 511 m", "695 m va 473 m", "511 m va 362 m"],
+        "ans": 0
+      },
+      {
+        "q": "Qizilqum okrugining qaysi hududi yirik uran konlari bilan mashhur?",
+        "options": ["Gazli", "Uchquduq", "G‘ijduvon", "Qorako‘l"],
+        "ans": 1
+      },
+      {
+        "q": "Qizilqum joylashgan Turon plitasining zamini qaysi era qattiq jinslaridan tashkil topgan?",
+        "options": ["Kaynozoy", "Mezozoy", "Paleozoy", "Proterozoy"],
+        "ans": 2
+      },
+      {
+        "q": "Qizilqum okrugining shimoli-g‘arbida, Amudaryo etaklarida joylashgan qoldiq tog‘ qaysi?",
+        "options": ["Sulton Uvays", "Tomditov", "Quljuqtov", "Yetimtov"],
+        "ans": 0
+      },
+      {
+        "q": "Quyi Zarafshon okrugida Buxoro va Qorako‘l vohalarining chekka hududlarida qanday sho‘r tuproqlar keng tarqalgan?",
+        "options": ["Qora tuproq", "Sho‘rxok va taqir", "Qo‘ng‘ir o‘rmon", "Podzol"],
+        "ans": 1
+      },
+      {
+        "q": "Buxoro vohasi atrofidagi qaysi ko‘l zovur va tashlama suvlar hisobiga kengaygan?",
+        "options": ["Aydarko‘l", "Dengizko‘l", "Sudochye", "Sariqamish"],
+        "ans": 1
+      }
+    ]
+  },
+  "okruglar_ustyurt_orol": {
+    "title": "Ustyurt, Quyi Amudaryo va Orol",
+    "desc": "Ustyurt platosi, Amudaryo deltasi va Orolbo‘yi tabiiy geografik okruglari",
+    "category": "Darsliklar",
+    "icon": "🌊",
+    "is_free": true,
+    "cost": 0,
+    "is_mock": false,
+    "questions": [
+      {
+        "q": "Ustyurt platosining O‘zbekiston hududidagi eng baland nuqtasi — Qorabovur qiri necha metr?",
+        "options": ["219 m", "292 m", "150 m", "350 m"],
+        "ans": 1
+      },
+      {
+        "q": "Ustyurt platosidagi Kassarma ko‘tarilmasining balandligi necha metrga yetadi?",
+        "options": ["219 m", "292 m", "170 m", "110 m"],
+        "ans": 0
+      },
+      {
+        "q": "Ustyurt platosining o‘zbekiston qismidagi asosiy botiqlari qaysilar?",
+        "options": ["Mingbuloq va Qoraqir", "Borsakelmas va Asaka-Ovdan", "Dengizko‘l va Tuzkon", "Aydarko‘l va Arnasoy"],
+        "ans": 1
+      },
+      {
+        "q": "Ustyurt platosidagi asosiy tuproq turi qaysi?",
+        "options": ["Qora tuproq", "Sur-qo‘ng‘ir tuproq", "Bo‘z tuproq", "O‘tloq-botqoq tuproq"],
+        "ans": 1
+      },
+      {
+        "q": "Ustyurt platosida qanday muhim foydali qazilma konlari mavjud?",
+        "options": ["Neft va tabiiy gaz", "Oltin va mis", "Toshko‘mir va temir", "Uran va volfram"],
+        "ans": 0
+      },
+      {
+        "q": "Ustyurt platosida sayg‘oq va noyob hayvonlarni saqlash uchun qaysi buyurtmaxona tashkil etilgan?",
+        "options": ["Sudochye", "Saygachiy", "Qumsulton", "Xadicha"],
+        "ans": 1
+      },
+      {
+        "q": "Quyi Amudaryo okrugi janubi-sharqda qayerdan boshlanadi?",
+        "options": ["Tuyamo‘yin tangligi", "Xazar yo‘lagi", "Taxiatosh to‘g‘oni", "Mo‘ynoq yarimoroli"],
+        "ans": 0
+      },
+      {
+        "q": "Orol dengizini o‘z asarlarida «Xorazm ko‘li» deb atagan buyuk alloma kim?",
+        "options": ["Gerodot", "Abu Rayhon Beruniy", "Klavdiy Ptolemey", "Eratosfen"],
+        "ans": 1
+      },
+      {
+        "q": "Orol dengizi suv sathining keskin pasayishi qaysi yildan boshlab muntazam kuzatilgan?",
+        "options": ["1945-yil", "1961-yil", "1975-yil", "1991-yil"],
+        "ans": 1
+      },
+      {
+        "q": "Orol dengizidagi sobiq yirik orollar qaysilar?",
+        "options": ["Vozrojdeniye va Borsakelmas", "Mo‘ynoq va Qo‘ng‘irot", "Nukus va Taxiatosh", "Qorabovur va Kassarma"],
+        "ans": 0
+      },
+      {
+        "q": "Orolning qurigan tubida qum ko‘chishini to‘xtatish uchun asosan qaysi o‘simliklar ekilmoqda?",
+        "options": ["Saksovul va juzg‘un", "Chinor va tol", "Archa va qarag‘ay", "Beda va paxta"],
+        "ans": 0
+      },
+      {
+        "q": "Ustyurt platosi bilan Quyi Amudaryo va Orolbo‘yi chegarasidagi tik jarliklar nima deb ataladi?",
+        "options": ["Chinklar", "Barxanlar", "Selitalar", "Morenalar"],
+        "ans": 0
+      }
+    ]
+  },
+  "qoriqxonalar": {
+    "title": "O‘zbekiston qo‘riqxonalari",
+    "desc": "Davlat qo‘riqxonalari, biosfera rezervatlari va noyob tabiat yodgorliklari",
+    "category": "Mavzulashtirilgan",
+    "icon": "🦌",
+    "is_free": true,
+    "cost": 0,
+    "is_mock": false,
+    "questions": [
+      {
+        "q": "Markaziy Osiyodagi yagona davlat geologiya qo‘riqxonasi qaysi?",
+        "options": ["Zomin", "Hisor", "Kitob", "Surxon"],
+        "ans": 2
+      },
+      {
+        "q": "Kitob davlat geologiya qo‘riqxonasi qaysi viloyatda joylashgan?",
+        "options": ["Samarqand", "Qashqadaryo", "Surxondaryo", "Jizzax"],
+        "ans": 1
+      },
+      {
+        "q": "Zarafshon daryosi bo‘yidagi to‘qay o‘rmonlari va Buxoro bug‘usi (xongul) qaysi qo‘riqxonada muhofaza qilinadi?",
+        "options": ["Zarafshon", "Nurota", "Chotqol", "Zomin"],
+        "ans": 0
+      },
+      {
+        "q": "O‘zbekistondagi eng baland cho‘qqi — Hazrati Sulton qaysi qo‘riqxona hududida joylashgan?",
+        "options": ["Chotqol", "Zomin", "Hisor", "Nurota"],
+        "ans": 2
+      },
+      {
+        "q": "Jizzax viloyatida, Turkiston tizmasi yonbag‘rida archazorlarni muhofaza qiluvchi eng qadimgi qo‘riqxonalardan biri qaysi?",
+        "options": ["Zomin", "Kitob", "Badayto‘qay", "Qizilqum"],
+        "ans": 0
+      },
+      {
+        "q": "Toshkent viloyatida, G‘arbiy Tyan-Shan tog‘larida joylashgan xalqaro maqomga ega biosfera qo‘riqxonasi qaysi?",
+        "options": ["Nurota", "Chotqol", "Hisor", "Surxon"],
+        "ans": 1
+      },
+      {
+        "q": "Navoiy viloyatida Seversov tog‘ qo‘yi va noyob yong‘oqzorlarni muhofaza qilish uchun qaysi qo‘riqxona tashkil etilgan?",
+        "options": ["Nurota", "Zarafshon", "Zomin", "Kitob"],
+        "ans": 0
+      },
+      {
+        "q": "Amudaryo deltasidagi to‘qayzorlar va xongul bug‘usini muhofaza qiluvchi rezervat qaysi?",
+        "options": ["Quyi Amudaryo davlat biosfera rezervati", "Zomin qo‘riqxonasi", "Kitob qo‘riqxonasi", "Nurota qo‘riqxonasi"],
+        "ans": 0
+      },
+      {
+        "q": "Surxon davlat qo‘riqxonasi qaysi tog‘ tizmasida joylashgan?",
+        "options": ["Ko‘hitang", "Nurota", "Chotqol", "Qurama"],
+        "ans": 0
+      },
+      {
+        "q": "Qizilqum davlat qo‘riqxonasining asosiy muhofaza obyekti nima?",
+        "options": ["Tog‘ muzliklari", "Amudaryo bo‘yidagi to‘qay va cho‘l ekotizimi", "Paleozoy geologik kesmalari", "Baland tog‘ archazorlari"],
+        "ans": 1
       }
     ]
   },
   "atmosfera": {
     "title": "Atmosfera va Iqlim",
-    "desc": "Havo qatlamlari, bosim va iqlim mintaqalari (namuna)",
+    "desc": "Havo qatlamlari, bosim, namlik, shamollar va iqlim mintaqalari",
     "category": "Mavzulashtirilgan",
     "icon": "🌤️",
     "is_free": true,
@@ -67,14 +360,176 @@
       },
       {
         "q": "Ozon qatlami asosan atmosferaning qaysi qismida joylashgan?",
-        "options": ["Troposfera", "Stratosfera", "Ekzosfera", "Ionosfera"],
+        "options": ["Troposfera", "Stratosfera", "Ekzosfera", "Mezosfera"],
+        "ans": 1
+      },
+      {
+        "q": "Atmosferadagi quruq havo tarkibida eng ko‘p ulushni qaysi gaz tashkil qiladi?",
+        "options": ["Kislorod (21%)", "Azot (78%)", "Karbonat angidrid (0,03%)", "Argon (0,93%)"],
+        "ans": 1
+      },
+      {
+        "q": "Dengiz sathida me’yoriy atmosfera bosimi necha mm simob ustuniga teng?",
+        "options": ["740 mm", "750 mm", "760 mm", "780 mm"],
+        "ans": 2
+      },
+      {
+        "q": "Troposferada har 1000 metr balandlikka ko‘tarilganda havo harorati o‘rtacha necha °C ga pasayadi?",
+        "options": ["2°C", "6°C", "10°C", "12°C"],
+        "ans": 1
+      },
+      {
+        "q": "Yozda okeandan quruqlikka, qishda esa quruqlikdan okeanga esadigan mavsumiy shamollar nima deyiladi?",
+        "options": ["Passatlar", "Mussonlar", "Brizlar", "G‘arbiy shamollar"],
+        "ans": 1
+      },
+      {
+        "q": "Kunduzi dengizdan quruqlikka, tunda quruqlikdan dengizga esadigan sutkalik shamol nima?",
+        "options": ["Briz", "Musson", "Fyon", "Bora"],
+        "ans": 0
+      },
+      {
+        "q": "Havoning nisbiy namligini o‘lchaydigan asbob qaysi?",
+        "options": ["Barometr", "Anemometr", "Gigrometr", "Flyuger"],
+        "ans": 2
+      },
+      {
+        "q": "Bir xil haroratli nuqtalarni tutashtiruvchi chiziqlar xaritada nima deyiladi?",
+        "options": ["Izobaralar", "Izotermalar", "Izogiyetalar", "Gorizontallar"],
+        "ans": 1
+      },
+      {
+        "q": "Sovuq Bengela oqimi ta’sirida Afrika g‘arbida qaysi cho‘l vujudga kelgan?",
+        "options": ["Sahroi Kabir", "Namib cho‘li", "Kalahari", "Qizilqum"],
+        "ans": 1
+      }
+    ]
+  },
+  "gidrosfera_litosfera": {
+    "title": "Gidrosfera va Litosfera",
+    "desc": "Dunyo okeani, oqimlar, yer qobig‘i, zilzila va vulqonlar",
+    "category": "Mavzulashtirilgan",
+    "icon": "🌋",
+    "is_free": true,
+    "cost": 0,
+    "is_mock": false,
+    "questions": [
+      {
+        "q": "Dunyo okeanining o‘rtacha sho‘rligi necha promille (‰) ni tashkil etadi?",
+        "options": ["15‰", "25‰", "35‰", "45‰"],
+        "ans": 2
+      },
+      {
+        "q": "Yer sharining taxminan necha foizini suvlik (Dunyo okeani) egallaydi?",
+        "options": ["51%", "61%", "71%", "81%"],
+        "ans": 2
+      },
+      {
+        "q": "Eng sho‘r dengizlardan biri — Qizil dengizning sho‘rligi taxminan qancha?",
+        "options": ["18‰", "35‰", "41–42‰", "11‰"],
+        "ans": 2
+      },
+      {
+        "q": "Dunyodagi eng kuchli iliq okean oqimi — Golfstrim qaysi okeanda oqadi?",
+        "options": ["Tinch okeani", "Hind okeani", "Atlantika okeani", "Shimoliy Muz okeani"],
+        "ans": 2
+      },
+      {
+        "q": "Yerning eng ustki qattiq qobig‘i — yer po‘sti va mantiyaning yuqori qismi birgalikda nima deyiladi?",
+        "options": ["Atmosfera", "Litosfera", "Gidrosfera", "Yadro"],
+        "ans": 1
+      },
+      {
+        "q": "Zilzila o‘chog‘i yer ichida joylashgan nuqta nima deb ataladi?",
+        "options": ["Epitsentr", "Gipotsentr", "Krater", "Rift"],
+        "ans": 1
+      },
+      {
+        "q": "Okean tubidagi zilzilalar va vulqonlar natijasida yuzaga keladigan ulkan to‘lqinlar nima deyiladi?",
+        "options": ["Shtorm", "Sunami", "Qalqish", "Geyzer"],
+        "ans": 1
+      },
+      {
+        "q": "Muzliklardan chiqib turgan alohida tog‘ cho‘qqilari geografiyada nima deb ataladi?",
+        "options": ["Nunataklar", "Morenalar", "Barxanlar", "Dyunalari"],
+        "ans": 0
+      },
+      {
+        "q": "Quyidagi tog‘lardan qaysi biri eng yosh (Alp burmalanishi) tog‘lariga kiradi?",
+        "options": ["Ural va Appalachi", "Kavkaz va Karpat", "Skandinaviya", "Buyuk Suvayirg‘ich"],
+        "ans": 1
+      },
+      {
+        "q": "Daryo vodiysida o‘ng yoki chap qirg‘oqning ko‘proq yemirilishiga sabab bo‘luvchi Yer aylanish kuchi qaysi?",
+        "options": ["Koriolis kuchi", "Oy tortish kuchi", "Magnit kuchi", "Arximed kuchi"],
+        "ans": 0
+      }
+    ]
+  },
+  "jahon_iqtisodiyoti": {
+    "title": "Jahon iqtisodiy-ijtimoiy geografiyasi",
+    "desc": "Aholi, demografiya, sanoat, qishloq xo‘jaligi va jahon mamlakatlari",
+    "category": "Mavzulashtirilgan",
+    "icon": "🏭",
+    "is_free": true,
+    "cost": 0,
+    "is_mock": false,
+    "questions": [
+      {
+        "q": "Tug‘ilish va o‘lim ko‘rsatkichlari yuqori, tabiiy ko‘payish minimal bo‘lgan demografik o‘tishning 1-bosqichi qanday ataladi?",
+        "options": ["Demografik portlash", "An’anaviy turg‘unlik", "Zamonaviy barqarorlik", "Depopulyatsiya"],
+        "ans": 1
+      },
+      {
+        "q": "Demografik o‘tishning qaysi bosqichida o‘lim keskin kamayib, tug‘ilish yuqori qolishi natijasida «demografik portlash» yuz beradi?",
+        "options": ["1-bosqich", "2-bosqich", "3-bosqich", "4-bosqich"],
+        "ans": 1
+      },
+      {
+        "q": "1947-yilda Hindiston va Pokiston o‘rtasida yuzaga kelgan va hamon davom etayotgan hududiy nizo qaysi hududga tegishli?",
+        "options": ["Panjob", "Kashmir", "Bengal", "Sind"],
+        "ans": 1
+      },
+      {
+        "q": "1971-yilda Pokiston tarkibidan ajralib chiqib mustaqil bo‘lgan Janubiy Osiyo davlati qaysi?",
+        "options": ["Shri-Lanka", "Nepal", "Bangladesh", "Butan"],
+        "ans": 2
+      },
+      {
+        "q": "Dunyo bug‘doy eksportida yetakchilik qiluvchi asosiy mamlakatlar uchligi qaysi?",
+        "options": ["AQSh, Kanada, Avstraliya", "Yaponiya, Koreya, Singapur", "Misr, Liviya, Jazoir", "Norvegiya, Shvetsiya, Finlyandiya"],
+        "ans": 0
+      },
+      {
+        "q": "Aholisining asosiy qismini arablar va berberlar tashkil etadigan Afrika mintaqasi qaysi?",
+        "options": ["Janubiy Afrika", "Shimoliy Afrika", "Markaziy Afrika", "G‘arbiy Afrika"],
+        "ans": 1
+      },
+      {
+        "q": "Yevropadagi asosiy bank-moliya markazlaridan biri bo‘lgan Germaniya shahri qaysi?",
+        "options": ["Gamburg", "Frankfurt-Mayn", "Drezden", "Shtutgart"],
+        "ans": 1
+      },
+      {
+        "q": "Shahar aholisi ulushining ortib borishi va shahar turmush tarzining kengayishi jarayoni nima deyiladi?",
+        "options": ["Urbanizatsiya", "Migratsiya", "Aglomeratsiya", "Militarizatsiya"],
+        "ans": 0
+      },
+      {
+        "q": "Qaysi andaza (proyeksiya) usulida tuzilgan xaritalarda burchaklar va yo‘nalishlar buzilmasdan saqlanadi?",
+        "options": ["Teng maydonli", "Teng burchakli", "Teng masofali", "Ixtiyoriy"],
+        "ans": 1
+      },
+      {
+        "q": "Rivojlangan davlatlar iqtisodiyotida eng katta ulush qaysi sektorga to‘g‘ri keladi?",
+        "options": ["Qishloq xo‘jaligi", "Xizmat ko‘rsatish sohasi", "Tog‘-kon sanoati", "O‘rmon xo‘jaligi"],
         "ans": 1
       }
     ]
   },
   "olimpiada": {
-    "title": "Olimpiada savollari (Namuna)",
-    "desc": "Murakkabroq geografik masalalar va koordinatalar",
+    "title": "Olimpiada masalalari",
+    "desc": "Vaqt mintaqalari, bosim, harorat, masshtab va koordinata masalalari",
     "category": "Olimpiada",
     "icon": "🏆",
     "is_free": false,
@@ -87,20 +542,55 @@
         "ans": 1
       },
       {
-        "q": "Ekvator chizig‘i qaysi materikni deyarli teng ikkiga bo‘ladi?",
-        "options": ["Yevrosiyo", "Avstraliya", "Afrika", "Shimoliy Amerika"],
-        "ans": 2
-      },
-      {
         "q": "1 soatlik vaqt mintaqasi necha gradus uzunlikka teng?",
         "options": ["10°", "15°", "20°", "30°"],
         "ans": 1
+      },
+      {
+        "q": "Masshtabi 1:1 000 000 bo‘lgan xaritada 1 sm kesma yer yuzida necha kilometrga teng?",
+        "options": ["1 km", "10 km", "100 km", "1000 km"],
+        "ans": 1
+      },
+      {
+        "q": "Tog‘ etagida havo harorati +22°C bo‘lsa, undan 3000 m balandlikdagi tog‘ cho‘qqisida harorat taxminan necha °C bo‘ladi?",
+        "options": ["+4°C", "+10°C", "-4°C", "+16°C"],
+        "ans": 0
+      },
+      {
+        "q": "1° meridian yoyining uzunligi o‘rtacha necha kilometrga teng?",
+        "options": ["55 km", "111 km", "222 km", "90 km"],
+        "ans": 1
+      },
+      {
+        "q": "Dengiz sathida bosim 760 mm Hg bo‘lsa, har 10,5 m ko‘tarilganda bosim 1 mm pasaysa, 1050 m balandlikda bosim qancha bo‘ladi?",
+        "options": ["660 mm Hg", "700 mm Hg", "620 mm Hg", "740 mm Hg"],
+        "ans": 0
+      },
+      {
+        "q": "0° meridian (London) da soat 12:00 bo‘lganda, 75° sharqiy uzunlikda mahalliy vaqt necha bo‘ladi?",
+        "options": ["07:00", "15:00", "17:00", "19:00"],
+        "ans": 2
+      },
+      {
+        "q": "20°C haroratda 1 m³ havo maksimal 17 g suv bug‘i tuta oladi. Nisbiy namlik 50% bo‘lsa, mutlaq namlik qancha?",
+        "options": ["8,5 g/m³", "10 g/m³", "12,5 g/m³", "34 g/m³"],
+        "ans": 0
+      },
+      {
+        "q": "Agar 22-iyun kuni Quyosh shimoliy tropik (23,5° sh.k.) ustida zenitda bo‘lsa, 22-dekabrda qayerda zenitda bo‘ladi?",
+        "options": ["Ekvatorda", "Janubiy tropikda (23,5° j.k.)", "Shimoliy qutb doirasida", "Janubiy qutbda"],
+        "ans": 1
+      },
+      {
+        "q": "G‘arbiy yo‘nalishning azimuti necha gradusga teng?",
+        "options": ["90°", "180°", "270°", "360°"],
+        "ans": 2
       }
     ]
   },
   "aralash": {
-    "title": "Aralash test",
-    "desc": "Barcha geografiya mavzularidan aralash tezkor savollar",
+    "title": "Aralash tezkor test",
+    "desc": "Barcha geografiya bo‘limlaridan saralangan aralash savollar",
     "category": "Aralash test",
     "icon": "🎲",
     "is_free": false,
@@ -108,31 +598,66 @@
     "is_mock": false,
     "questions": [
       {
-        "q": "Dunyodagi eng kichik materik qaysi?",
-        "options": ["Yevropa", "Antarktida", "Avstraliya", "Janubiy Amerika"],
-        "ans": 2
-      },
-      {
         "q": "Orol dengizi qaysi ikki davlat hududida joylashgan?",
         "options": ["O‘zbekiston va Turkmaniston", "O‘zbekiston va Qozog‘iston", "Qozog‘iston va Qirg‘iziston", "O‘zbekiston va Tojikiston"],
         "ans": 1
       },
       {
-        "q": "Yer sharining necha foizini suvlik (Dunyo okeani) egallaydi?",
-        "options": ["Taxminan 51%", "Taxminan 61%", "Taxminan 71%", "Taxminan 81%"],
-        "ans": 2
+        "q": "Olamning markazida Yer turadi degan geotsentrik nazariyani ilgari surgan qadimgi yunon olimi kim?",
+        "options": ["Aristotel", "Gumboldt", "Merkator", "Kopernik"],
+        "ans": 0
+      },
+      {
+        "q": "O‘zbekiston hududi asosan qaysi iqlim mintaqalarining tutashgan qismida joylashgan?",
+        "options": ["Ekvatorial va subekvatorial", "Subtropik va mo‘tadil", "Arktika va subarktika", "Tropik va ekvatorial"],
+        "ans": 1
+      },
+      {
+        "q": "Dunyodagi eng chuqur chuchuk suvli ko‘l qaysi?",
+        "options": ["Kaspiy", "Baykal", "Viktoriya", "Tanganika"],
+        "ans": 1
+      },
+      {
+        "q": "Dunyodagi eng katta yarimorol qaysi?",
+        "options": ["Hindiston", "Arabiston", "Skandinaviya", "Labrador"],
+        "ans": 1
+      },
+      {
+        "q": "Qaysi davlat hududi ham Yevropada, ham Osiyoda joylashgan?",
+        "options": ["Germaniya", "Turkiya", "Italiya", "Fransiya"],
+        "ans": 1
+      },
+      {
+        "q": "O‘zbekistondagi eng yirik ko‘llardan biri — Aydarko‘l qaysi viloyatlar hududida joylashgan?",
+        "options": ["Navoiy va Jizzax", "Xorazm va Qoraqalpog‘iston", "Farg‘ona va Andijon", "Surxondaryo va Qashqadaryo"],
+        "ans": 0
+      },
+      {
+        "q": "Afrikaning eng baland cho‘qqisi — Kilimanjaro qaysi tog‘ turiga kiradi?",
+        "options": ["So‘ngan vulqon", "Burmalangan tog‘", "Suv osti tizmasi", "Qoldiq plato"],
+        "ans": 0
+      },
+      {
+        "q": "O‘zbekistonning qaysi viloyatida avtomobilsozlik (Asaka zavodi) rivojlangan?",
+        "options": ["Andijon", "Buxoro", "Sirdaryo", "Navoiy"],
+        "ans": 0
+      },
+      {
+        "q": "Xaritada bir xil balandlikdagi nuqtalarni tutashtiruvchi chiziqlar nima deyiladi?",
+        "options": ["Izobaralar", "Gorizontallar (izogipslar)", "Izotermalar", "Meridianlar"],
+        "ans": 1
       }
     ]
   },
   "attestatsiya_namuna": {
     "title": "Rasmiy Attestatsiya MOCK (Namuna)",
-    "desc": "Vaqt chegarali sinov imtihoni (4 ta namuna savol)",
+    "desc": "Vaqt chegarali bepul attestatsiya sinov imtihoni (12 savol)",
     "category": "Attestatsiya",
     "icon": "🎓",
     "is_free": true,
     "cost": 0,
     "is_mock": true,
-    "duration_min": 5,
+    "duration_min": 10,
     "questions": [
       {
         "q": "O‘zbekistondagi eng yirik suv ombori qaysi?",
@@ -153,23 +678,63 @@
         "q": "Qizilqum cho‘li asosan qaysi ikki daryo oralig‘ida joylashgan?",
         "options": ["Amudaryo va Sirdaryo", "Zarafshon va Qashqadaryo", "Chirchiq va Ohangaron", "Surxondaryo va Sherobod"],
         "ans": 0
+      },
+      {
+        "q": "Geografik qobiqning eng muhim xususiyati qaysi?",
+        "options": ["Faqat litosferadan iboratligi", "Bir butunligi va modda-energiya almashinuvi", "O‘zgarmasligi", "Faqat quruqlikda mavjudligi"],
+        "ans": 1
+      },
+      {
+        "q": "Qaysi o‘lka kichik hududda tabiat kenglik va uzoqlik bo‘yicha almashib kelgani uchun «kichik Afrika» deb ataladi?",
+        "options": ["Shimoliy Afrika", "Janubiy Afrika", "G‘arbiy Afrika", "Markaziy Afrika"],
+        "ans": 1
+      },
+      {
+        "q": "Markaziy Osiyodagi yagona davlat geologiya qo‘riqxonasi qaysi?",
+        "options": ["Hisor", "Kitob", "Zomin", "Chotqol"],
+        "ans": 1
+      },
+      {
+        "q": "Ustyurt tabiiy geografik okrugida O‘zbekiston qismidagi eng baland nuqta qaysi?",
+        "options": ["Kassarma", "Qorabovur", "Borsakelmas", "Asaka-Ovdan"],
+        "ans": 1
+      },
+      {
+        "q": "Qizilqumdagi eng baland qoldiq tog‘ — Tomditovning balandligi necha metr?",
+        "options": ["764 m", "785 m", "974 m", "511 m"],
+        "ans": 2
+      },
+      {
+        "q": "O‘zbekistonning eng past nuqtasi — Mingbuloq botig‘i dengiz sathidan necha metr pastda?",
+        "options": ["12 m", "20 m", "5 m", "35 m"],
+        "ans": 0
+      },
+      {
+        "q": "Sharqiy Yevropa tekisligining Shimoliy Muz okeani sohillari bo‘ylab qaysi tabiat zonasi cho‘zilgan?",
+        "options": ["Tundra", "Tayga", "Dasht", "Cho‘l"],
+        "ans": 0
+      },
+      {
+        "q": "Amu–Buxoro kanali Buxoro viloyatidagi qaysi suv omborlarini to‘ldiradi?",
+        "options": ["To‘dako‘l va Quyimozor", "Chorvoq va Tuyamo‘yin", "Pachkamar va Hisorak", "Tupalang va Janubiy Surxon"],
+        "ans": 0
       }
     ]
   },
   "pro_mock": {
     "title": "Davlat Spetsifikatsiyasi PRO MOCK",
-    "desc": "Attestatsiyaga tayyorgarlik — PRO sinov varianti (namuna)",
+    "desc": "Attestatsiya va Milliy Sertifikatga tayyorgarlik — PRO imtihon (15 savol)",
     "category": "Attestatsiya",
     "icon": "👑",
     "is_free": false,
     "cost": 15,
     "is_mock": true,
-    "duration_min": 10,
+    "duration_min": 15,
     "questions": [
       {
-        "q": "Geografik qobiqning eng muhim xususiyati qaysi?",
-        "options": ["Faqat litosferadan iboratligi", "Bir butunligi va modda-energiya almashinuvi", "O‘zgarmasligi", "Faqat quruqlikda mavjudligi"],
-        "ans": 1
+        "q": "Geografik qobiqning eng muhim qonuniyati bo‘lgan bir butunlik nimani anglatadi?",
+        "options": ["Bir komponent o‘zgarsa, boshqalari ham o‘zgaradi", "Barcha qobiqlar mustaqil rivojlanadi", "Faqat iqlim o‘zgaradi", "Faqat okeanlar o‘zgaradi"],
+        "ans": 0
       },
       {
         "q": "Masshtabi 1:1 000 000 bo‘lgan xaritada 1 sm necha kilometrga teng?",
@@ -177,7 +742,7 @@
         "ans": 1
       },
       {
-        "q": "O‘zbekiston hududi qaysi iqlim mintaqasining chekka qismida joylashgan?",
+        "q": "O‘zbekiston hududi qaysi iqlim mintaqalarining tutashgan qismida joylashgan?",
         "options": ["Ekvatorial", "Tropik", "Subtropik va mo‘tadil", "Subarktik"],
         "ans": 2
       },
@@ -185,6 +750,260 @@
         "q": "Farg‘ona vodiysini Toshkent vohasi bilan bog‘lovchi dovon qaysi?",
         "options": ["Taxtaqoracha", "Qamchiq", "Kamchik-ota", "G‘uzor"],
         "ans": 1
+      },
+      {
+        "q": "Paleozoy erasiga xos bo‘lgan asosiy jarayonlar qaysilar?",
+        "options": ["Quruqlikda hayotning rivojlanishi, toshko‘mir hosil bo‘lishi, qadimgi tog‘lar", "Faqat dinozavrlar davri", "Faqat muzlik davri", "Hozirgi yosh tog‘lar ko‘tarilishi"],
+        "ans": 0
+      },
+      {
+        "q": "Demografik o‘tishning 4-bosqichida tug‘ilish va o‘lim past bo‘lib, tabiiy ko‘payish minimal bo‘lishi qanday ataladi?",
+        "options": ["An’anaviy turg‘unlik", "Demografik portlash", "Zamonaviy barqarorlik", "Demografik qish"],
+        "ans": 2
+      },
+      {
+        "q": "Teng burchakli (konform) proyeksiya xaritalarida nimani aniqlash qulay?",
+        "options": ["Aniq maydonni", "Yo‘nalishlar va burchaklarni", "Faqat aholini", "Faqat balandlikni"],
+        "ans": 1
+      },
+      {
+        "q": "Quyi Zarafshon okrugini O‘rta Zarafshondan ajratib turuvchi Xazar yo‘lagining kengligi taxminan qancha?",
+        "options": ["8–10 km", "30–40 km", "1–2 km", "50–60 km"],
+        "ans": 0
+      },
+      {
+        "q": "Ustyurt platosidagi bukilma va ko‘tarilmalarning shimoldan janubga to‘g‘ri tartibi qaysi?",
+        "options": ["Shimoliy Ustyurt → Kassarma → Borsakelmas → Qorabovur → Asaka-Ovdan", "Asaka-Ovdan → Qorabovur → Kassarma → Borsakelmas", "Borsakelmas → Kassarma → Asaka-Ovdan", "Qorabovur → Shimoliy Ustyurt → Asaka-Ovdan"],
+        "ans": 0
+      },
+      {
+        "q": "Orol dengizini «Xorazm ko‘li» deb atagan buyuk alloma kim?",
+        "options": ["Abu Rayhon Beruniy", "Klavdiy Ptolemey", "Gerodot", "Al-Xorazmiy"],
+        "ans": 0
+      },
+      {
+        "q": "Sovuq oqimlar ta’sirida vujudga kelgan sohil cho‘li qaysi?",
+        "options": ["Namib cho‘li", "Qizilqum", "Qoraqum", "Gobi"],
+        "ans": 0
+      },
+      {
+        "q": "Bug‘doy yetishtirish uchun eng qulay tabiat zonasi va tuproq turi qaysi?",
+        "options": ["Dasht zonasi, qora tuproq", "Tundra zonasi, torf tuproq", "Ekvatorial o‘rmon, qizil-sariq ferrallit", "Cho‘l zonasi, sho‘rxok"],
+        "ans": 0
+      },
+      {
+        "q": "O‘zbekistondagi qaysi qo‘riqxona Zarafshon to‘qay ekotizimi va Buxoro bug‘usini muhofaza qiladi?",
+        "options": ["Zarafshon qo‘riqxonasi", "Kitob qo‘riqxonasi", "Zomin qo‘riqxonasi", "Nurota qo‘riqxonasi"],
+        "ans": 0
+      },
+      {
+        "q": "1971-yilda Pokiston tarkibidan ajralib chiqqan davlat qaysi?",
+        "options": ["Bangladesh", "Nepal", "Butan", "Shri-Lanka"],
+        "ans": 0
+      },
+      {
+        "q": "Daryo o‘zanlarining bir qirg‘og‘i ko‘proq yemirilishiga sabab bo‘luvchi kuch qaysi?",
+        "options": ["Koriolis kuchi", "Oy tortish kuchi", "Shamol kuchi", "Qaynash kuchi"],
+        "ans": 0
+      }
+    ]
+  },
+  "attestatsiya_geografiya_1": {
+    "title": "Attestatsiya: Geografiya (1-to‘plam)",
+    "desc": "Sattorov Dalerjon attestatsiya kitobchasidan saralangan geografiya savollari (20 savol)",
+    "category": "Attestatsiya",
+    "icon": "📘",
+    "is_free": true,
+    "cost": 0,
+    "is_mock": true,
+    "duration_min": 20,
+    "questions": [
+      {
+        "q": "Siyosiy xaritadagi miqdor o‘zgarishlariga misol qaysi?",
+        "options": ["Davlat boshqaruvining o‘zgarishi", "Xalqaro tashkilotlarning tuzilishi", "Xalqaro shartnomalar imzolanishi", "Mustaqil davlatlarning paydo bo‘lishi"],
+        "ans": 3
+      },
+      {
+        "q": "«Kateks» va «Elteks» majmualari qaysi iqtisodiy rayonda joylashgan?",
+        "options": ["Mirzacho‘l", "Quyi Amudaryo", "Janubiy", "Toshkent"],
+        "ans": 1
+      },
+      {
+        "q": "Okeanlardagi erkin suzib yuruvchi organizmlar nima deb ataladi?",
+        "options": ["Plankton", "Nekton", "Bentos", "Baliq"],
+        "ans": 1
+      },
+      {
+        "q": "Nurota tog‘ tizmasining shimoliy yonbag‘ridan ko‘tarilib Hayotboshi cho‘qqisini zabt etib, tog‘ning janubiy yonbag‘ridan tushib borgan turistlar qaysi tabiiy geografik okrug hududiga kelgan?",
+        "options": ["Mirzacho‘l", "Qizilqum", "O‘rta Zarafshon", "Quyi Zarafshon"],
+        "ans": 2
+      },
+      {
+        "q": "49° sharqiy uzunlikda joylashgan Boku shahridagi mahalliy vaqt 138° sharqiy uzunlikda joylashgan Adelaida shahridagi mahalliy vaqtdan qanchaga farq qiladi?",
+        "options": ["5 soat 56 daqiqa", "4 soat 32 daqiqa", "5 soat 11 daqiqa", "3 soat 48 daqiqa"],
+        "ans": 0
+      },
+      {
+        "q": "Dunyo okeanini tadqiq etish, foydalanish va muhofaza qilish maqsadida UNESCO qoshida qanday tashkilot tuzilgan?",
+        "options": ["Davlatlararo okeanografik komissiya", "Xalqaro dengiz komiteti", "Davlatlararo dengiz komissiyasi", "Dunyo okeani komissiyasi"],
+        "ans": 0
+      },
+      {
+        "q": "Hindiston (1) va Xitoy (2) davlatlari aholisiga tegishli ma’lumotlar to‘g‘ri moslashtirilgan javobni toping: a) jahondagi eng ko‘p millatli davlat; b) aholisining asosiy qismi hududining 10% ida yashaydi; c) aholi zichligi 1 km² maydonga ~145 kishini tashkil qiladi.",
+        "options": ["1-c, 2-a", "1-b, 2-c", "1-a, 2-c", "1-b, 2-a"],
+        "ans": 2
+      },
+      {
+        "q": "Yangi yilda Qorbobo Yer sayyorasiga sharf sovg‘a qilmoqchi bo‘ldi. Missisipi daryosi uzunligiga teng uzunlikda bog‘lash uchun ortiqcha to‘qiganini hisobga olsak, 70° parallelni to‘liq aylanib chiqadigan sharf uzunligi taxminan qancha? (70° paralelda 1° ≈ 38,2 km)",
+        "options": ["11 065 km", "8 075 km", "9 699 km", "8 693 km"],
+        "ans": 3
+      },
+      {
+        "q": "Qaysi davlatda aholining tabiiy ko‘payishi yillik 0,3% ga teng bo‘lib, aholi soni ko‘proq tashqi migratsiya (Janubiy Osiyo, Afrika, Karib dengizi orollaridan) hisobiga o‘smoqda?",
+        "options": ["Fransiya", "Germaniya", "Buyuk Britaniya", "Italiya"],
+        "ans": 2
+      },
+      {
+        "q": "Ilmiy fanlar va ularning o‘rganish sohalarini to‘g‘ri moslashtiring: 1) geokriologiya; 2) landshaftshunoslik; 3) glyatsiologiya; 4) geomorfologiya — a) yer yuzi relyefi; b) kichik hududlar tabiati; c) qor va muzliklar; d) ko‘p yillik muzloq yerlar.",
+        "options": ["1-a, 2-b, 3-c, 4-d", "1-b, 2-a, 3-c, 4-d", "1-d, 2-b, 3-c, 4-a", "1-a, 2-b, 3-d, 4-c"],
+        "ans": 2
+      },
+      {
+        "q": "Asunson shahri 25,2° janubiy kenglikda joylashgan. Ushbu shahardan Shimoliy qutbgacha bo‘lgan masofani gradus va kilometrlarda aniqlang.",
+        "options": ["151,2° va 17298,27 km", "112,5° va 19278,72 km", "115,2° va 12798,72 km", "115,2° va 19827,72 km"],
+        "ans": 2
+      },
+      {
+        "q": "Orol dengizining 50 ming km² qismi nechanchi yilga kelib quruqlikka aylanib qolgan?",
+        "options": ["2010", "1960", "2005", "2008"],
+        "ans": 2
+      },
+      {
+        "q": "Qaysi javobda faqat issiqlik elektr stansiyalari (IES) berilgan?",
+        "options": ["Chorvoq, Uchqo‘rg‘on", "G‘azalkent, Xo‘jakent", "Toshkent, Angren", "Andijon, To‘palang"],
+        "ans": 2
+      },
+      {
+        "q": "Qaysi yondashuv tarafdorlari «Dengiz bo‘yi davlatlarining tarixi uning geografik o‘rni, qirg‘oq chizig‘i va xalq xususiyatlari ta’sirida shakllanadi» deyishgan?",
+        "options": ["Sivilizatsion", "Geografik determinizm", "Sotsiologik", "Harbiy-strategik"],
+        "ans": 1
+      },
+      {
+        "q": "Vena geosiyosiy davrida yuz bergan tarixiy voqea qaysi?",
+        "options": ["O‘ttiz yillik urushning tugashi", "Fransiya, Angliya va Rossiyaning Antanta ittifoqi", "Angliyaning dengizda, Fransiyaning quruqlikda qudratli imperiyaga aylanishi", "Avstro-Vengriya imperiyasining inqirozi"],
+        "ans": 2
+      },
+      {
+        "q": "Sayohatchilar avval 180° azimut bo‘yicha 600 m, so‘ng 315° azimut bo‘yicha 1000 m yurishdi. Avvalgi va keyingi yo‘nalishlar ufqning qaysi tomonlariga to‘g‘ri keladi?",
+        "options": ["Janub va shimoli-g‘arb", "G‘arb va janubi-sharq", "G‘arb va janubi-g‘arb", "Sharq va janubi-g‘arb"],
+        "ans": 0
+      },
+      {
+        "q": "Dasht zonasiga O‘zbekiston va qo‘shni hududlardan qaysi yerlar kiradi?",
+        "options": ["To‘rg‘ay supasimon o‘lkasining janubi", "To‘rg‘ay platosining shimoliy qismi, Qozog‘iston past tog‘larining shimoliy va markaziy qismlari", "To‘rg‘ay platosining markazi", "To‘rg‘ay supasimon o‘lkasining shimoliy qismi"],
+        "ans": 1
+      },
+      {
+        "q": "Yerning markazidan Yer yuzasigacha bo‘lgan masofa ekvatorda necha kilometrni tashkil etadi?",
+        "options": ["6357 km", "6378 km", "6537 km", "6738 km"],
+        "ans": 1
+      },
+      {
+        "q": "Agar o‘quvchi uyidan maktabga ufqning shimoli-shimoli-sharq (sh.sh.shq) yo‘nalishida borsa, uyiga qaytishda qaysi yo‘nalishda qaytadi?",
+        "options": ["Janubi-janubi-sharq (j.j.shq)", "Shimoli-sharqi-sharq (sh.shq.shq)", "Janubi-janubi-g‘arb (j.j.g‘)", "Janubi-g‘arbi-g‘arb (j.g‘.g‘)"],
+        "ans": 2
+      },
+      {
+        "q": "Qaysi korxona va mahsulot juftligi to‘g‘ri moslashtirilgan? (1. Farg‘ona — Quvasoy chinni zavodi; 2. Jizzax — Zarafshon metallurgiya; 3. Qashqadaryo — Muborak gazni qayta ishlash; 4. Sirdaryo — Do‘stlik beton buyumlari)",
+        "options": ["2, 3", "1, 2", "1, 3", "2, 4"],
+        "ans": 2
+      }
+    ]
+  },
+  "attestatsiya_pedagogika": {
+    "title": "Attestatsiya: Pedagogika va Metodik mahorat",
+    "desc": "Attestatsiya imtihonlarining 41–50-savollar bloki (Ta’lim qonuni, pedagogik mahorat)",
+    "category": "Attestatsiya",
+    "icon": "👩‍🏫",
+    "is_free": true,
+    "cost": 0,
+    "is_mock": true,
+    "duration_min": 15,
+    "questions": [
+      {
+        "q": "Barkamol shaxsni rivojlantirish, ta’lim-tarbiya berish haqidagi fan nima?",
+        "options": ["Pedagogika", "Psixologiya", "Tarix", "Falsafa"],
+        "ans": 0
+      },
+      {
+        "q": "Pedagogik mahorat tizimiga quyidagilarning qaysilari kiradi?",
+        "options": ["Kasbga oid bilimlar, pedagogik qobiliyat, pedagogik texnika", "Tadbirni tanlash, tayyorlash va tahlil qilish", "Faqat his-hayajonni anglatuvchi so‘zlar ishlatish", "Faqat nafas olish va ovoz o‘zgarishi"],
+        "ans": 0
+      },
+      {
+        "q": "O‘zbekiston Respublikasining 2020-yil 23-sentabrda qabul qilingan «Ta’lim to‘g‘risida»gi qonuni nechta bob va moddadan iborat?",
+        "options": ["12 bob, 85 modda", "11 bob, 85 modda", "12 bob, 75 modda", "11 bob, 75 modda"],
+        "ans": 3
+      },
+      {
+        "q": "Nazar-nazar (notiqlik) san’atini Qadimgi Yunonistonda qanday nomlashgan?",
+        "options": ["«Yuksak iqtidorli ovoz sohibi»", "«Siyosiy tribuna»", "«Tinglovchiga halovat bag‘ishlovchi»", "«San’atlar shohi»"],
+        "ans": 3
+      },
+      {
+        "q": "Ta’limni tashkil etishning noan’anaviy shakllariga qaysilar kiradi?",
+        "options": ["Ma’ruza va takroriy darslar", "Konferensiya darslari, sahnalashtirilgan dars, binar, KVN", "Faqat yakka holda dars o‘tish", "Faqat nazariy bilimlarni mustahkamlash"],
+        "ans": 1
+      },
+      {
+        "q": "Pedagogik kasbni tanlagan kishi qanday shaxsiy fazilatlarga ega bo‘lishi kerak?",
+        "options": ["Faqat nutqning ravonligi", "Faqat yaxshi talaffuz qila olishi", "Iymon-e’tiqodi, dunyoqarashining kengligi, odob-axloqi, fuqarolik burchini his etishi, dilkashligi", "Faqat sog‘lom bo‘lishi"],
+        "ans": 2
+      },
+      {
+        "q": "Pedagogik qobiliyatning asosiy turlarini ko‘rsating.",
+        "options": ["Masofaviy ta’lim ola olish va kuzatuvchanlik", "Faqat faoliyat samaradorligini oshirish", "Faqat obro‘ orttirish va ishchanlik", "Tashkilotchilik, didaktik, akademik, empatik, pertseptiv"],
+        "ans": 3
+      },
+      {
+        "q": "O‘quvchiga «Pedagogik ta’sir ko‘rsatish» deganda tushuniladigan g‘oyani belgilang.",
+        "options": ["Tarbiyalanuvchiga ongli intizom, fikr yuritish ko‘nikmalarini hosil qilish", "Faqat tarbiyaviy va amaliy nazorat qilish", "Ta’lim-tarbiyachi va tarbiyalanuvchi o‘rtasidagi shaxsiy munosabatlar", "Faoliyatni doimiy nazorat qilish"],
+        "ans": 2
+      },
+      {
+        "q": "Didaktik qobiliyat turi nima?",
+        "options": ["Ta’lim bera olish, ta’lim usullarini to‘g‘ri tanlay olish", "Nutqning boyligi", "Ta’lim nazariyasini chuqur o‘zlashtirish", "O‘quvchilar olamiga nazar tashlay olish"],
+        "ans": 0
+      },
+      {
+        "q": "Pedagogik mahorat nima?",
+        "options": ["Faqat bilim bera olish mahorati", "Faqat pedagogik jarayonni boshqara olish", "Faqat muloqot o‘rnata olish san’ati", "Ta’lim va tarbiya berish san’ati"],
+        "ans": 3
+      },
+      {
+        "q": "Ta’limning an’anaviy metodlarini ko‘rsating.",
+        "options": ["Faqat og‘zaki va ko‘rgazmali", "Mantiqiy va o‘z-o‘zini nazorat qilish", "Og‘zaki, ko‘rgazmali, amaliy", "Ko‘rgazmali, mantiqiy, ommaviy"],
+        "ans": 2
+      },
+      {
+        "q": "Pedagogik faoliyatning asosiy obyekti kim?",
+        "options": ["Individ", "O‘quvchi", "Inson", "O‘qituvchi"],
+        "ans": 1
+      },
+      {
+        "q": "O‘qituvchining dilkashligi uchta tarkibiy qismni birlashtiruvchi jarayon bo‘lib, ular qaysilar?",
+        "options": ["O‘qituvchilik qobiliyati; perseptiv qobiliyat; doimiy nazorat", "Muloqot zaruriyatining mavjudligi; yaxshi kayfiyat; ko‘nikma va malakalarga ega bo‘lish", "O‘quvchini ishontira olish; muloqot madaniyati; pedagogik mahorat", "Sinf jamoasini boshqarish; ota-onalar bilan munosabat; nazorat"],
+        "ans": 1
+      },
+      {
+        "q": "Pedagogik jarayonning maqsadi nimalardan iborat?",
+        "options": ["Faqat bilish faoliyatini rivojlantirish", "Bilim berish, tarbiyalash, rivojlantirish", "Faqat o‘quv fanlari mazmunini o‘zlashtirish", "Faqat kompetensiyalarni hosil qilish"],
+        "ans": 1
+      },
+      {
+        "q": "O‘qituvchi pedagogik nazokatining asosiy mohiyati nimada?",
+        "options": ["Ixtisoslikka doir vijdon, adolatparvarlik, har qanday vaziyatda o‘zini tuta bilishi, pedagogik oriyat", "Faqat etnopedagogik tuyg‘ular", "Faqat demokratik talablar asosida dars o‘tish", "Faqat har qanday vaziyatda o‘zini tuta bilishi"],
+        "ans": 0
       }
     ]
   }

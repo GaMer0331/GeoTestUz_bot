@@ -894,6 +894,8 @@
           </div>
           <div class="btn-row">
             <button class="btn-white" onclick="openTab('tests')">▶ Test topshirishni boshlash</button>
+            <button class="btn-white" style="background:rgba(255,255,255,0.22);color:#fff;border:1px solid rgba(255,255,255,0.32);" onclick="startQuickRandomQuiz()">⚡ Tezkor 10 savol</button>
+            <button class="btn-white" style="background:rgba(245,158,11,0.92);color:#111827;" onclick="claimDailyBonus(this)">🎁 Kunlik bonus</button>
             <button class="btn-white" style="background:rgba(255,255,255,0.16);color:#fff;border:1px solid rgba(255,255,255,0.28);" onclick="openInBrowser()">🌐 Brauzerda davom etish</button>
           </div>
         </div>
@@ -1131,11 +1133,23 @@
     if (tg) { tg.ready(); tg.expand(); }
 
     const urlParams = new URLSearchParams(window.location.search);
-    const tgUser = tg?.initDataUnsafe?.user || {
-      id: urlParams.get("user_id") || "demo_user",
-      first_name: urlParams.get("name") || "Demo Foydalanuvchi",
-    };
+    let savedUser = null;
+    try {
+      const raw = JSON.parse(localStorage.getItem("geotest_user") || "null");
+      if (raw && raw.user_id && raw.user_id !== "demo_user") savedUser = raw;
+    } catch (_) {}
 
+    const paramUid = urlParams.get("user_id");
+    const paramName = urlParams.get("name");
+    const tgUser = tg?.initDataUnsafe?.user || (
+      paramUid && paramUid !== "demo_user"
+        ? { id: paramUid, first_name: paramName || "Foydalanuvchi" }
+        : savedUser
+          ? { id: savedUser.user_id, first_name: savedUser.name }
+          : { id: "demo_user", first_name: "Demo Foydalanuvchi" }
+    );
+
+    let botUsername = "";
     let testsData = {};
     let activeCategory = "Barchasi";
     let user = {
@@ -1198,6 +1212,32 @@
       if (!msg) { el.classList.remove("show"); return; }
       el.textContent = msg;
       el.classList.add("show");
+    }
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function shuffleQuestionOptions(qObj) {
+      const indexed = (qObj.options || []).map((text, i) => ({ text, isCorrect: i === qObj.ans }));
+      const mixed = shuffleArray(indexed);
+      return {
+        ...qObj,
+        options: mixed.map((x) => x.text),
+        ans: mixed.findIndex((x) => x.isCorrect),
+      };
+    }
+
+    function clearMistakes() {
+      localStorage.removeItem("geotest_mistakes");
+      document.getElementById("err-cnt").textContent = "0";
+      renderTestsGrid();
+      showToast("Xatolar ro‘yxati tozalandi.");
     }
 
     function getMistakes() {
@@ -1285,6 +1325,10 @@
             </div>
             <div class="topic-foot"><span>Test topshirish</span><span>→</span></div>
           </div>
+          <div class="box" style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
+            <span class="topic-desc">O‘rganib bo‘lgan xatolaringizni tozalashingiz mumkin.</span>
+            <button class="btn ghost" style="width:auto;margin-top:0;padding:10px 14px;" onclick="clearMistakes()">🗑️ Tozalash</button>
+          </div>
         `;
         return;
       }
@@ -1340,6 +1384,10 @@
         if (!res.ok) throw new Error();
         const data = await res.json();
         user = data.user;
+        if (data.bot_username) botUsername = data.bot_username;
+        if (user?.user_id && user.user_id !== "demo_user") {
+          localStorage.setItem("geotest_user", JSON.stringify({ user_id: user.user_id, name: user.name }));
+        }
         setStatus("");
       } catch {
         setStatus("Serverga ulanib bo‘lmadi (lokal sinov rejimi faol).");
@@ -1368,8 +1416,45 @@
       launchQuiz();
     }
 
+    function startQuickRandomQuiz() {
+      const pool = getAllPoolQuestions();
+      if (!pool.length) { showToast("Savollar yuklanmoqda..."); return; }
+      const picked = shuffleArray(pool).slice(0, Math.min(10, pool.length));
+      activeTest = { id: "quick_random", title: "Tezkor 10 ta savol", is_free: true, cost: 0, questions: picked };
+      launchQuiz();
+    }
+
+    async function claimDailyBonus(btn) {
+      if (btn) btn.disabled = true;
+      try {
+        const res = await fetch(`${API_BASE}/api/daily`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ user_id: user.user_id, name: user.name, init_data: tg?.initData || "" }),
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          haptic("warning");
+          showToast(data.error || "Bugungi bonus allaqachon olingan!");
+          return;
+        }
+        if (data.user) user = data.user;
+        renderUser();
+        haptic("success");
+        showToast(data.message || "Kunlik bonus olindi!");
+      } catch {
+        showToast("Serverga ulanib bo‘lmadi.");
+      } finally {
+        if (btn) btn.disabled = false;
+      }
+    }
+
     function launchQuiz() {
       clearInterval(timerInt);
+      activeTest = {
+        ...activeTest,
+        questions: shuffleArray(activeTest.questions || []).map(shuffleQuestionOptions),
+      };
       qIdx = 0;
       correctCnt = 0;
       openTab("quiz");
@@ -1552,7 +1637,7 @@
       activeRoomId = null;
       const names = ["Azizbek (Bot)", "Madina (Bot)", "Sardor (Bot)"];
       duelState = {
-        questions: [...pool].sort(() => Math.random() - 0.5).slice(0, 3),
+        questions: shuffleArray(pool).slice(0, 3).map(shuffleQuestionOptions),
         idx: 0,
         myPts: 0,
         oppPts: 0,
@@ -1565,6 +1650,9 @@
     }
 
     function getShortDuelUrl(rid) {
+      if (botUsername) {
+        return `https://t.me/${botUsername}?start=duel_${encodeURIComponent(rid)}`;
+      }
       return `https://gamer0331.github.io/GeoTestUz_bot/?duel=${encodeURIComponent(rid)}`;
     }
 
@@ -1622,7 +1710,9 @@
       duelIsBot = false;
       showDuelView("duel-room");
       document.getElementById("room-code-badge").textContent = `Xona: ${room.id}`;
-      document.getElementById("room-link-mask").textContent = `geotestuz/?duel=${room.id}`;
+      document.getElementById("room-link-mask").textContent = botUsername
+        ? `t.me/${botUsername}?start=duel_${room.id}`
+        : `geotestuz/?duel=${room.id}`;
       document.getElementById("duel-ready-btn").disabled = false;
       document.getElementById("duel-ready-btn").textContent = "✅ Tayyorman";
       updateRoomWaitUI(room);
@@ -1701,7 +1791,10 @@
 
     function startRealRoomDuel(room) {
       const pool = getAllPoolQuestions();
-      const qs = (room.q_indices || [0, 1, 2]).map((i) => pool[i % pool.length]).filter(Boolean);
+      const qs = (room.q_indices || [0, 1, 2])
+        .map((i) => pool[i % pool.length])
+        .filter(Boolean)
+        .map(shuffleQuestionOptions);
       const oppId = (room.order || []).find((id) => id !== String(user.user_id));
       const opp = oppId ? room.players[oppId] : null;
       activeRoomId = room.id;
@@ -1823,7 +1916,8 @@
 
     function openInBrowser() {
       const base = window.location.origin + window.location.pathname;
-      const url = `${base}?user_id=${encodeURIComponent(user.user_id)}&name=${encodeURIComponent(user.name)}&v=2.1`;
+      const duelQ = activeRoomId ? `&duel=${encodeURIComponent(activeRoomId)}` : "";
+      const url = `${base}?user_id=${encodeURIComponent(user.user_id)}&name=${encodeURIComponent(user.name)}${duelQ}&v=2.2`;
       if (tg?.openLink) {
         tg.openLink(url);
       } else {
@@ -1946,7 +2040,9 @@
     (async () => {
       await loadQuestions();
       await initBackendUser();
-      const duelParam = urlParams.get("duel");
+      const startParam = tg?.initDataUnsafe?.start_param || "";
+      const duelFromStart = startParam.toLowerCase().startsWith("duel_") ? startParam.slice(5) : "";
+      const duelParam = urlParams.get("duel") || duelFromStart;
       if (duelParam) {
         joinFriendDuel(duelParam);
       }

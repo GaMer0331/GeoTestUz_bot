@@ -533,7 +533,7 @@
     "category": "Olimpiada",
     "icon": "🏆",
     "is_free": false,
-    "cost": 10,
+    "cost": 15,
     "is_mock": false,
     "questions": [
       {
@@ -594,7 +594,7 @@
     "category": "Aralash test",
     "icon": "🎲",
     "is_free": false,
-    "cost": 5,
+    "cost": 10,
     "is_mock": false,
     "questions": [
       {
@@ -727,7 +727,7 @@
     "category": "Attestatsiya",
     "icon": "👑",
     "is_free": false,
-    "cost": 15,
+    "cost": 25,
     "is_mock": true,
     "duration_min": 15,
     "questions": [
@@ -1004,6 +1004,566 @@
         "q": "O‘qituvchi pedagogik nazokatining asosiy mohiyati nimada?",
         "options": ["Ixtisoslikka doir vijdon, adolatparvarlik, har qanday vaziyatda o‘zini tuta bilishi, pedagogik oriyat", "Faqat etnopedagogik tuyg‘ular", "Faqat demokratik talablar asosida dars o‘tish", "Faqat har qanday vaziyatda o‘zini tuta bilishi"],
         "ans": 0
+      }
+    ]
+  },
+  "attestatsiya_geografiya_2": {
+    "title": "Attestatsiya: Geografiya (2-to‘plam)",
+    "desc": "Sattorov Dalerjon attestatsiya kitobchasidan 2-bo‘lim geografiya savollari (20 savol)",
+    "category": "Attestatsiya",
+    "icon": "📗",
+    "is_free": true,
+    "cost": 0,
+    "is_mock": true,
+    "duration_min": 20,
+    "questions": [
+      {
+        "q": "Shahar aglomeratsiyalarida qancha aholi yashashiga mos to‘g‘ri javobni aniqlang: 1) Seul-Inchxon; 2) Dehli; 3) Manila; 4) Jakarta; 5) Tokio-Iokogama — a) 25 mln; b) 24,1 mln; c) 30,5 mln; d) 23,5 mln; e) 37,8 mln.",
+        "options": ["1-d; 2-a; 3-c; 4-b; 5-e", "1-d; 2-a; 3-b; 4-c; 5-e", "1-a; 2-d; 3-b; 4-c; 5-e", "1-d; 2-a; 3-b; 4-e; 5-c"],
+        "ans": 0
+      },
+      {
+        "q": "Lavrentiy qirlari qaysi materikda joylashgan?",
+        "options": ["Janubiy Amerika", "Yevrosiyo", "Avstraliya", "Shimoliy Amerika"],
+        "ans": 3
+      },
+      {
+        "q": "Xitoy, Rossiya, AQSh, Kanada va BAA qaysi mahsulotni ishlab chiqarish bo‘yicha jahonda yetakchilik qiladi?",
+        "options": ["Po‘lat eritish", "Boksit qazib olish", "Tozalangan alyuminiy eritish", "Avtomobil ishlab chiqarish"],
+        "ans": 2
+      },
+      {
+        "q": "Janubiy Yevropa subregioniga kirmaydigan davlatlar berilgan qatorni aniqlang.",
+        "options": ["Italiya, Ispaniya", "Gretsiya, Portugaliya", "Malta, San-Marino", "Ruminiya, Bolgariya"],
+        "ans": 3
+      },
+      {
+        "q": "Angren qo‘ng‘ir ko‘mir konida ko‘mirning qancha qismi ochiq usulda qazib olinadi?",
+        "options": ["1/2 qismi", "3/4 qismi", "2/3 qismi", "1/3 qismi"],
+        "ans": 1
+      },
+      {
+        "q": "Osiyo qit’asida ijtimoiy-iqtisodiy holatiga ko‘ra nechta subregion yaqqol ajralib turadi?",
+        "options": ["Sakkizta", "Beshta", "Yettita", "Oltita"],
+        "ans": 1
+      },
+      {
+        "q": "Quyidagilardan qaysi biri Shimoliy Amerikadagi mashhur milliy bog‘ hisoblanadi?",
+        "options": ["Yekren", "Jasper", "Simpson Dezert", "Gemsbok"],
+        "ans": 1
+      },
+      {
+        "q": "Yevropaning maydoni 50 ming km² dan kichik davlatlari qaysi javobda to‘g‘ri ko‘rsatilgan?",
+        "options": ["Chexiya, Litva", "Belgiya, Moldova", "Latviya, Vengriya", "Islandiya, Serbiya"],
+        "ans": 1
+      },
+      {
+        "q": "Buyuk geografik kashfiyotlar davri asosan qaysi asrlarga to‘g‘ri keladi?",
+        "options": ["XIII asrning birinchi yarmi", "XV asrning ikkinchi yarmi – XVII asr o‘rtalari", "XII asrning oxiri", "XIX asrning boshlari"],
+        "ans": 1
+      },
+      {
+        "q": "Yakka-yakka joylashgan tog‘lar berilgan qatorni toping.",
+        "options": ["Himolay, Pamir", "And, Kordilyera", "Ural, Kavkaz", "Torbog‘otoy, Jung‘oriya Olatovi"],
+        "ans": 3
+      },
+      {
+        "q": "Qaysi davlatlarda yalpi ichki mahsulot (YaIM) tarkibida qishloq xo‘jaligining ulushi mos ravishda 62% va 55% ga yetadi?",
+        "options": ["Fransiya, Germaniya", "Yaponiya, Koreya", "Rossiya, Kanada", "Somali, Markaziy Afrika Respublikasi"],
+        "ans": 3
+      },
+      {
+        "q": "Yerning atmosfera, gidrosfera va biosfera qobiqlarining dastlabki shakllanishi taxminan necha milliard yil avval boshlangan?",
+        "options": ["1,5–1 mlrd yil avval", "4,6–4 mlrd yil avval", "500 mln yil avval", "200 mln yil avval"],
+        "ans": 1
+      },
+      {
+        "q": "O‘zbekiston hududida cho‘l iqlimining shakllanishiga asosiy sabablar qaysilar? 1) janub tomondan tog‘lar bilan o‘ralganligi uchun iliq va nam havo massalari kirib kela olmasligi; 2) okeanlarga yaqinligi; 3) shimoliy qismi ochiq bo‘lganligi uchun sovuq havo massalari bemalol kirib kelishi; 4) musson shamollari ta’siri.",
+        "options": ["1, 2", "2, 4", "1, 3", "3, 4"],
+        "ans": 2
+      },
+      {
+        "q": "Dunyodagi eng sersuv daryoni belgilang.",
+        "options": ["Kongo", "Nil", "Yanszi", "Amazonka"],
+        "ans": 3
+      },
+      {
+        "q": "Janubiy Amerika materigining ekvatorial o‘rmonlar zonasida qanday tuproqlar tarqalgan?",
+        "options": ["Och va sur tusli qo‘ng‘ir tuproqlar", "Podzollashgan laterit tuproqlar", "Sur o‘rmon tuproqlari", "Qizil va qizil-qo‘ng‘ir tuproqlar"],
+        "ans": 1
+      },
+      {
+        "q": "Dengiz sathida havo bosimi 760 mm simob ustuniga teng va harorat 0°C bo‘lganda, dengiz sathidan 500 m balandlikda joylashgan Andijonda havo bosimi taxminan qancha bo‘ladi?",
+        "options": ["745,0 mm Hg", "728,5 mm Hg", "735,2 mm Hg", "710,4 mm Hg"],
+        "ans": 3
+      },
+      {
+        "q": "Chirchiq–Ohangaron botig‘ining janubi-sharqida qaysi botiq joylashgan?",
+        "options": ["Farg‘ona", "Sangzor–Nurota", "Zarafshon", "Qashqadaryo"],
+        "ans": 0
+      },
+      {
+        "q": "Eyler-Venn diagrammasi shartiga ko‘ra JAR (I), Avstraliya (II) va ularning umumiy xususiyatini (III) moslashtiring: a) iqtisodiy rivojlangan, qurg‘oqchil qismida suv taqchilligi seziladi; b) tabiatining eng katta kamchiligi suv resurslarining taqchilligi; c) ko‘mir, oltin va olmos qazib olishda yetakchi.",
+        "options": ["I-a, II-b, III-c", "I-c, II-a, III-b", "I-b, II-c, III-a", "I-c, II-b, III-a"],
+        "ans": 1
+      },
+      {
+        "q": "Qadimgi yunon olimi Aristotelning geografiya faniga qo‘shgan muhim hissasi nimadan iborat?",
+        "options": ["Birinchi globusni yaratgan", "Amerika qit’asini kashf etgan", "Xaritada birinchi marta meridian chizgan", "Issiqlik mintaqalari mavjudligini mantiqiy jihatdan isbotlagan"],
+        "ans": 3
+      },
+      {
+        "q": "Qizilqum tabiiy geografik okrugi hududi qaysi davrgacha Tetis dengizi ostida bo‘lgan?",
+        "options": ["Paleogen", "To‘rtlamchi davr", "Kembriy", "Yura"],
+        "ans": 0
+      }
+    ]
+  },
+  "attestatsiya_geografiya_3": {
+    "title": "Attestatsiya: Geografiya (3-to‘plam)",
+    "desc": "Sattorov Dalerjon attestatsiya kitobchasidan 3-bo‘lim geografiya savollari (20 savol)",
+    "category": "Attestatsiya",
+    "icon": "📙",
+    "is_free": true,
+    "cost": 0,
+    "is_mock": true,
+    "duration_min": 20,
+    "questions": [
+      {
+        "q": "Tinch okeaniga xos bo‘lgan asosiy xususiyatlardan birini belgilang.",
+        "options": ["Eng yirik oroli bor", "Orollari eng ko‘p", "Eng issiq ko‘rfazi bor", "Qirg‘oqsiz dengizi bor"],
+        "ans": 1
+      },
+      {
+        "q": "G‘arbiy Afrika subregioniga xos bo‘lgan iqtisodiy xususiyatni aniqlang.",
+        "options": ["Faqat og‘ir mashinasozlik rivojlangan", "Qishloq xo‘jaligida yeryong‘oq, kauchuk, kakao kabi monokultura ekinlari yetakchi", "Dengizga chiqish imkoniyati mutlaqo yo‘q", "Asosiy daromad manbai faqat turizm"],
+        "ans": 1
+      },
+      {
+        "q": "Atmosferaning hozirgi tarkibida eng ko‘p qaysi kimyoviy element uchraydi?",
+        "options": ["Kislorod", "Vodorod", "Azot", "Uglerod"],
+        "ans": 2
+      },
+      {
+        "q": "Surxondaryo tabiiy geografik okrugida qishda sovuq havo kirib kelganda harorat ayrim yillari necha gradusgacha pasayishi mumkin?",
+        "options": ["-10°C ... -12°C", "-26°C ... -30°C", "-5°C ... -8°C", "-40°C ... -45°C"],
+        "ans": 1
+      },
+      {
+        "q": "Tinch okeanining qaysi qismida daryo va to‘lqin yotqiziqlari hamda organik jinslar keng tarqalgan?",
+        "options": ["Okean novalarida", "Okean shelfida", "O‘rta okean tizmalarida", "Abissal tekisliklarda"],
+        "ans": 1
+      },
+      {
+        "q": "Afrika qit’asidagi qaysi davlatlar dengizga chiqish imkoniyatiga ega emas?",
+        "options": ["Misr, Marokash, Nigeriya", "Botsvana, Zambiya, Mali", "Keniya, Tanzaniya, Angola", "Jazoir, Tunis, Liviya"],
+        "ans": 1
+      },
+      {
+        "q": "Yaponiyaga yiliga taxminan qancha xorijiy sayyohlar tashrif buyuradi?",
+        "options": ["65 mln", "35 mln", "55 mln", "30 mln"],
+        "ans": 1
+      },
+      {
+        "q": "Tabiiy geografik okruglar va ularning relyef xususiyatlarini moslashtiring: 1) Qizilqum; 2) Ustyurt — a) okrug yer usti tuzilishi geologik strukturalarga mos kelib, balandliklar ko‘tarilmalarga, botiqlar bukilmalarga to‘g‘ri keladi; b) yer yuzasi janubi-sharqdan shimoli-g‘arbga tomon pasayib boradi; c) tog‘ oralig‘i tektonik botiqlaridan iborat.",
+        "options": ["1-b, 2-a", "1-a, 2-c", "1-c, 2-b", "1-b, 2-c"],
+        "ans": 0
+      },
+      {
+        "q": "Agar shahar aholisi quyoshni Toshkent (69° sh.u.) dagidan 3 soat oldin kutib olsa, ushbu shahar qaysi meridianda joylashgan?",
+        "options": ["99° sh.u.", "114° sh.u.", "24° sh.u.", "129° sh.u."],
+        "ans": 1
+      },
+      {
+        "q": "Subekvatorial iqlim mintaqasining ekvatorial mintaqadan asosiy farqi nimada?",
+        "options": ["Yil bo‘yi quruq bo‘lishida", "Qishda qor ko‘p yog‘ishida", "Faqat qutb kecha-kunduzida", "Yog‘inlar miqdorining nisbatan kamligi va ularning fasllar bo‘yicha notekis taqsimlanganligida"],
+        "ans": 3
+      },
+      {
+        "q": "Balandlik iqlim mintaqalari qaysi tog‘larda ayniqsa yaqqol ko‘zga tashlanadi?",
+        "options": ["Ural, Skandinaviya", "Appalachi, Drakon", "Pomir, Himolay", "Buyuk Suvayirg‘ich, Xibin"],
+        "ans": 2
+      },
+      {
+        "q": "Koreya Respublikasi (I), Yaponiya (II) va ularning umumiy xususiyati (III) berilgan. To‘g‘ri moslikni toping: a) Osiyoning yangi industrial mamlakatlari guruhiga kiradi; b) elektronika, elektrotexnika, avtomobilsozlik rivojlangan; c) asbobsozlik, kimyo, neft-kimyo tarmoqlari yetakchi.",
+        "options": ["I-b, II-a, III-c", "I-c, II-b, III-a", "I-a, II-c, III-b", "I-a, II-b, III-c"],
+        "ans": 2
+      },
+      {
+        "q": "Qaysi geografik qonuniyat relyef va tektonik harakatlarga bog‘liq bo‘lib, tog‘larda va tekisliklarda turlicha namoyon bo‘ladi?",
+        "options": ["Kenglik zonalligi", "Ritmiklik", "Azonallik", "Bir butunlik"],
+        "ans": 2
+      },
+      {
+        "q": "Karpat tog‘larining O‘rta Yevropa tabiiy geografik o‘lkasi hududida JOYLASHMAGAN qismini toping.",
+        "options": ["Markaziy Karpat", "Shimoliy Karpat", "Sharqiy Karpat", "Janubiy Karpat"],
+        "ans": 3
+      },
+      {
+        "q": "Quyidagi viloyatlardan qaysi birida avtomobilsozlik zavodi (Pitnak) mavjud?",
+        "options": ["Qashqadaryo", "Xorazm", "Toshkent", "Navoiy"],
+        "ans": 1
+      },
+      {
+        "q": "Qashqadaryo tabiiy geografik okrugi haqidagi to‘g‘ri fikrni toping.",
+        "options": ["Okrug butunlay tekislikdan iborat", "Faqat cho‘l zonasini o‘z ichiga oladi", "Tog‘lari gersin burmalanishida ko‘tarilgan, keyingi tektonik harakatlarda qayta shakllangan", "Dengiz bo‘yida joylashgan"],
+        "ans": 2
+      },
+      {
+        "q": "Olimlar va ularning asarlarini to‘g‘ri moslashtiring: 1) M.Valdzemyuller; 2) S.Myunster; 3) B.Varenius — a) «Kosmografiyaga kirish»; b) «Umumiy geografiya»; c) «Kosmografiya».",
+        "options": ["1-b, 2-a, 3-c", "1-c, 2-b, 3-a", "1-a, 2-b, 3-c", "1-a, 2-c, 3-b"],
+        "ans": 3
+      },
+      {
+        "q": "O‘zbekiston hududidagi yosh va baland tog‘ tizmalarining hozirgi baland ko‘tarilishi qaysi burmalanish davrida yuz bergan?",
+        "options": ["Kaledon", "Baykal", "Kimmeriy", "Alp (yangi tektonik harakatlar)"],
+        "ans": 3
+      },
+      {
+        "q": "Qaysi tabiat zonasida daraxtlar doimo ko‘m-ko‘k bo‘lib, bir daraxt gullayotgan bo‘lsa, boshqasida mevasi pishib turadi?",
+        "options": ["Sernam ekvatorial o‘rmonlar", "Subtropik qattiq bargli doimiy yashil o‘rmonlar", "Sernam fasliy-musson o‘rmonlar", "Aralash va keng bargli o‘rmonlar"],
+        "ans": 0
+      },
+      {
+        "q": "Gavayi orollari va Florida yarimoroli qaysi iqlim mintaqasida joylashgan?",
+        "options": ["Subekvatorial", "Mo‘tadil", "Tropik", "Subtropik"],
+        "ans": 2
+      }
+    ]
+  },
+  "attestatsiya_geografiya_4": {
+    "title": "Attestatsiya: Geografiya (4-to‘plam)",
+    "desc": "Sattorov Dalerjon attestatsiya kitobchasidan 4-bo‘lim geografiya savollari (20 savol)",
+    "category": "Attestatsiya",
+    "icon": "📕",
+    "is_free": false,
+    "cost": 10,
+    "is_mock": true,
+    "duration_min": 20,
+    "questions": [
+      {
+        "q": "Jahon davlatlarining sanoat tarmoqlari to‘g‘ri berilgan qatorlarni aniqlang: 1) Germaniya — farmatsevtika, ko‘mir, rangli metallurgiya; 2) Koreya Resp. — kimyo va neft-kimyo, oziq-ovqat; 3) Kanada — rangli va qora metallurgiya, kimyo; 4) Singapur — maishiy texnika, elektrotexnika, kemasozlik; 5) Pokiston — metallurgiya, mashinasozlik, kimyo; 6) Nigeriya — o‘rmon, to‘qimachilik, oziq-ovqat.",
+        "options": ["3, 4, 5", "1, 2, 4", "4, 5, 6", "3, 5, 6"],
+        "ans": 1
+      },
+      {
+        "q": "Kavkazorti davlatlari hududi qaysi iqlim mintaqasida joylashgan?",
+        "options": ["Subekvatorial", "Subtropik", "Mo‘tadil", "Ekvatorial"],
+        "ans": 1
+      },
+      {
+        "q": "Chirchiq daryosi tekislikka oqib chiqqach, unga o‘ng tomondan qaysi soylar quyiladi?",
+        "options": ["Qoraqiyasoy, Qizilsuvsoy", "Qorankulsoy, Glavasoy", "Parkentsoy, Oqtoshsoy", "Oqsoqotasoy, Qizilsuvsoy"],
+        "ans": 3
+      },
+      {
+        "q": "Orol muammosini hal qilishning eng maqbul va samarali yo‘li qaysi?",
+        "options": ["Suv omborlarida yig‘ilgan barcha suvlarni Orolga oqizish", "Suvdan tejamkor va oqilona foydalanish", "Sug‘orib dehqonchilik qilishni butunlay qisqartirish", "Faqat yer osti suvlaridan foydalanish"],
+        "ans": 1
+      },
+      {
+        "q": "O‘zbekistonda qadimiy kulolchilik markazi sifatida mashhur hudud qaysi?",
+        "options": ["Rishton", "Samarqand", "Farg‘ona", "Urgut"],
+        "ans": 0
+      },
+      {
+        "q": "Indoneziya (I), Malayziya (II) va ularning umumiy xususiyatini (III) moslashtiring: a) sanoati ko‘p tarmoqli mashinasozlikka ixtisoslashgan; b) Osiyoning yirik industrial-agrar davlatlari guruhiga kiradi; c) asosiy qishloq xo‘jalik ekinlari sholi, tabiiy kauchuk, kokos palmasi, tamaki.",
+        "options": ["I-c, II-a, III-b", "I-b, II-a, III-c", "I-a, II-b, III-c", "I-a, II-c, III-b"],
+        "ans": 3
+      },
+      {
+        "q": "O‘rta Osiyoda tarqalgan qaysi tuproq turida sho‘rlanish bo‘lmaydi va eng unumdor tuproqlar hisoblanadi?",
+        "options": ["Sur tusli qo‘ng‘ir tuproqlar", "Och va to‘q bo‘z tuproqlar", "O‘tloq-alluvial tuproqlar", "Tog‘-o‘rmon-dasht tuproqlari"],
+        "ans": 2
+      },
+      {
+        "q": "Rossiya davlatining geografik o‘rniga oid to‘g‘ri ma’lumotlarni belgilang: a) AQSh bilan suv orqali chegaraga ega; b) mamlakatning eng katta maydonini Oltoy tog‘lari egallagan; c) baland tog‘lar mamlakat hududining sharqiy va chekka janubiy qismlarida joylashgan; d) eng uzun chegarasi Ukraina davlati bilan o‘tgan.",
+        "options": ["a, c", "b, d", "c, d", "a, b"],
+        "ans": 0
+      },
+      {
+        "q": "«Umumiy geografiya» nomli asar muallifini toping.",
+        "options": ["B.Varenius", "A.Vernadskiy", "M.Lazarev", "M.Valdzemyuller"],
+        "ans": 0
+      },
+      {
+        "q": "Quyidagi tillardan qaysilari BMT faoliyatida qo‘llaniladigan rasmiy tillar hisoblanadi?",
+        "options": ["Shved, norveg", "Slovak, island", "Ispan, xitoy", "Rumin, italyan"],
+        "ans": 2
+      },
+      {
+        "q": "Materiklar va ularga oid ma’lumotlarni to‘g‘ri moslashtiring: 1) Shimoliy Amerika; 2) Janubiy Amerika; 3) Yevrosiyo — a) materikning sharqiy qismi tekislik va yassi tog‘liklardan iborat; b) Ajal vodiysi shu materikda joylashgan; c) Katta Zond orollaridagi daryolar yomg‘ir suvlaridan to‘yinadi.",
+        "options": ["1-b, 2-a, 3-c", "1-b, 2-c, 3-a", "1-c, 2-b, 3-a", "1-c, 2-a, 3-b"],
+        "ans": 0
+      },
+      {
+        "q": "Agar havo harorati +30°C, havoning nisbiy namligi 60% bo‘lsa, 1 m³ havoning to‘yinishi uchun yana qancha suv bug‘i kerak bo‘ladi? (+30°C da 1 m³ havo 30 g suv bug‘i tuta oladi)",
+        "options": ["12 g", "11 g", "14 g", "13 g"],
+        "ans": 0
+      },
+      {
+        "q": "Tabiiy geografik okruglar va ularga oid ma’lumotlarni to‘g‘ri moslashtiring: 1) Chirchiq-Ohangaron; 2) Mirzacho‘l — a) okrug yer usti tuzilishi markaz tomon hamda g‘arbdan sharqqa pasayib boradi; b) yer yuzasi bir xil emas, janubi-sharqdan shimoli-g‘arbga tomon pasayib boradi; c) yer yuzasi ancha murakkab bo‘lib, shimoli-sharqdan janubi-g‘arbga asta-sekin pasayib boradi.",
+        "options": ["1-a, 2-c", "1-c, 2-b", "1-b, 2-c", "1-b, 2-a"],
+        "ans": 1
+      },
+      {
+        "q": "Janubiy Afrika Respublikasining dehqonchiligida eng muhim tarmoqlar qaysilar?",
+        "options": ["Bog‘dorchilik va pillachilik", "Kartoshkachilik va uzumchilik", "Bug‘doychilik va texnik ekinlar", "Bog‘dorchilik va uzumchilik"],
+        "ans": 2
+      },
+      {
+        "q": "Qirg‘iziston Respublikasiga yiliga qancha xorijiy sayyohlar tashrif buyuradi?",
+        "options": ["3 mln dan ortiq", "2 mln ga yaqin", "1 mln ga yaqin", "4 mln dan ortiq"],
+        "ans": 1
+      },
+      {
+        "q": "Sharqiy Sibir tabiiy geografik o‘lkasida quyidagilardan qaysi o‘simliklar o‘sadi?",
+        "options": ["Eman, qora va oq qayin, buk", "Mox va lishayniklar, oq va qora qarag‘ay", "Zarang, kiparis, zaytun", "Chirmovuq va paporotniklar, bambuk"],
+        "ans": 1
+      },
+      {
+        "q": "Qaysi shaharda oyna va marmar ishlab chiqaruvchi zavod mavjud?",
+        "options": ["Quvasoy", "Angren", "G‘azalkent", "Chirchiq"],
+        "ans": 0
+      },
+      {
+        "q": "Havo harorati +10°C (to‘yinish chegarasi ~8 g/m³), nisbiy namlik esa 75% bo‘lganda 1 m³ havoda necha gramm suv bug‘i bo‘ladi?",
+        "options": ["6,75 g", "7 g", "6,8 g", "6 g"],
+        "ans": 3
+      },
+      {
+        "q": "Davlatlar va ularning urbanizatsiya darajasi to‘g‘ri moslashtirilgan javobni toping: 1) Niger; 2) JAR — a) 80%; b) 65%; c) 20%.",
+        "options": ["1-b, 2-a", "1-a, 2-b", "1-c, 2-b", "1-b, 2-c"],
+        "ans": 2
+      },
+      {
+        "q": "O‘zbekistonda hozirgi vaqtda yiliga taxminan qancha neft qazib olinadi?",
+        "options": ["7–8 mln tonna", "3–4 mln tonna", "4–5 mln tonna", "5 mln tonna"],
+        "ans": 0
+      }
+    ]
+  },
+  "attestatsiya_geografiya_5": {
+    "title": "Attestatsiya: Geografiya (5-to‘plam)",
+    "desc": "Sattorov Dalerjon attestatsiya kitobchasidan 5-bo‘lim geografiya savollari (20 savol)",
+    "category": "Attestatsiya",
+    "icon": "📓",
+    "is_free": false,
+    "cost": 10,
+    "is_mock": true,
+    "duration_min": 20,
+    "questions": [
+      {
+        "q": "Qo‘qon shahrida havo bosimi 760 mm simob ustuniga teng bo‘lsa, 5218 m balandlikda atmosfera bosimini hisoblang.",
+        "options": ["446,2 mm Hg", "378,2 mm Hg", "238,2 mm Hg", "228,2 mm Hg"],
+        "ans": 2
+      },
+      {
+        "q": "Nelson daryosi qaysi qo‘ltiqqa quyiladi?",
+        "options": ["Meksika", "Kaliforniya", "Gudzon", "Alyaska"],
+        "ans": 2
+      },
+      {
+        "q": "Quyidagi qaysi mamlakat shimolda Fransiya, Avstriya va Shveysariya bilan chegaradosh?",
+        "options": ["Italiya", "Sloveniya", "Ispaniya", "San-Marino"],
+        "ans": 0
+      },
+      {
+        "q": "Okeanlar va ularning dengizlari mos ravishda berilgan javobni aniqlang: 1) Tinch okean; 2) Atlantika okeani; 3) Hind okeani; 4) Shimoliy Muz okeani — a) Skosh, Ueddell, Lazarev; b) Chukotka, Bofort, Baffin; c) Ross, Amundsen, Bellinsgauzen; d) Kosmonavtlar, Riser-Larsen.",
+        "options": ["1-a, 2-c, 3-b, 4-d", "1-a, 2-b, 3-c, 4-d", "1-c, 2-a, 3-d, 4-b", "1-c, 2-d, 3-a, 4-b"],
+        "ans": 2
+      },
+      {
+        "q": "500 kVt/soat elektr energiya olish uchun necha kg toshko‘mir kerak bo‘ladi?",
+        "options": ["1000 kg", "500 kg", "250 kg", "100 kg"],
+        "ans": 2
+      },
+      {
+        "q": "Turon tabiiy geografik kichik o‘lkasi iqlimiga xos BO‘LMAGAN xususiyatni toping.",
+        "options": ["Yog‘in miqdori, umuman, kam, lekin fasllar bo‘yicha deyarli bir tekis taqsimlangan", "Ayrim yillari qish yumshoq kelib, ba’zi o‘simliklar ko‘karib turaveradi", "Yozda yog‘in deyarli yog‘maydi, jazirama issiq bo‘ladi", "Subtropik iqlimga xos xususiyatlar mavjud"],
+        "ans": 0
+      },
+      {
+        "q": "Elik qanday hayvon turi hisoblanadi?",
+        "options": ["Kiyik", "Silovsin", "Ayiq", "Bug‘u"],
+        "ans": 0
+      },
+      {
+        "q": "Tabiiy geografik kichik o‘lkalar nimalarga bo‘linadi?",
+        "options": ["Tabiiy geografik rayonlar guruhi", "Tabiiy geografik zonalar", "Tabiiy geografik zonalar guruhi", "Tabiiy geografik rayonlar"],
+        "ans": 3
+      },
+      {
+        "q": "Toshkentdan sharqda joylashgan shahardagi birinchi kuzatuvchi tongni Toshkentdagi ikkinchi kuzatuvchidan 3 soat oldin kutib olgan bo‘lsa, I kuzatuvchi turgan shahar nechanchi meridianda joylashgan?",
+        "options": ["90° sharqiy uzunlik", "140° sharqiy uzunlik", "114° sharqiy uzunlik", "71° sharqiy uzunlik"],
+        "ans": 2
+      },
+      {
+        "q": "Sharqdan O‘rta Zarafshon okrugi qaysi hudud bilan chegaralanib turadi?",
+        "options": ["Mirzacho‘l", "Qashqadaryo", "Tojikiston", "Quyi Zarafshon"],
+        "ans": 2
+      },
+      {
+        "q": "Qanday masshtabdan masofani aniqlashda sirkulning ikki uchini xaritadagi nuqtalarga qo‘yib, so‘ng uni masshtabga qo‘yiladi?",
+        "options": ["Nomli", "Sonli", "Chiziqli", "Azimutli"],
+        "ans": 2
+      },
+      {
+        "q": "Qaysi sektor tarmoqlari asosan sanoat tarmoqlari uchun zaruriy xomashyoni tayyorlab berishga ixtisoslashgan?",
+        "options": ["Birlamchi sektor", "Ikkilamchi sektor", "Uchlamchi sektor", "To‘rtlamchi sektor"],
+        "ans": 0
+      },
+      {
+        "q": "Afrika materigi botiqlar, cho‘kmalar, pasttekislik va tekisliklari cho‘kindi jinslar bilan qoplanganmi?",
+        "options": ["Ha", "Yo‘q"],
+        "ans": 0
+      },
+      {
+        "q": "Gvineya qo‘ltig‘ida joylashgan qaysi shahar nafaqat Nigeriya, balki butun Afrikadagi eng yirik shahar hisoblanadi?",
+        "options": ["Abuja", "Iskandariya", "Lagos", "Giza"],
+        "ans": 2
+      },
+      {
+        "q": "Sirdaryo IESi qaysi shaharda qurilgan?",
+        "options": ["Xovos", "Baxt", "Shirin", "Guliston"],
+        "ans": 2
+      },
+      {
+        "q": "Hind okeanining qaysi mintaqasida yog‘in miqdori 3000 mm gacha tushadi?",
+        "options": ["Subantarktika", "Antarktika", "Ekvatorial", "Mo‘tadil"],
+        "ans": 2
+      },
+      {
+        "q": "Quyidagi qaysi iqlim mintaqasida samarali haroratlar yig‘indisi 400°C ga yetmaydi?",
+        "options": ["Mo‘tadil", "Subtropik", "Subekvatorial", "Subarktika"],
+        "ans": 3
+      },
+      {
+        "q": "Quyidagi qaysi tarmoq agrosanoat majmuasi tarkibiga kiradi?",
+        "options": ["Kimyo sanoati", "Metallurgiya sanoati", "Yengil sanoat", "Elektroenergetika sanoati"],
+        "ans": 2
+      },
+      {
+        "q": "A nuqta 56° sharqiy uzunlikda, B nuqta esa 167° sharqiy uzunlikda joylashgan. A nuqtada mahalliy vaqt 10:30 bo‘lganda B nuqtadagi mahalliy vaqtni toping.",
+        "options": ["18:32", "21:30", "17:54", "03:06"],
+        "ans": 2
+      },
+      {
+        "q": "Belgrad (20°28' sh.u.), Detroyt (83°03' g‘.u.), Vashington (78°00' g‘.u.) va Bishkek (74°46' sh.u.) shaharlaridan qaysi biriga yangi sana birinchi kirib keladi?",
+        "options": ["Belgrad", "Detroyt", "Bishkek", "Vashington"],
+        "ans": 2
+      }
+    ]
+  },
+  "attestatsiya_pedagogika_2": {
+    "title": "Attestatsiya: Pedagogika (2-to‘plam)",
+    "desc": "Sattorov Dalerjon attestatsiya kitobchasidan pedagogika, metodologiya va tadqiqot metodlari (20 savol)",
+    "category": "Attestatsiya",
+    "icon": "🎓",
+    "is_free": true,
+    "cost": 0,
+    "is_mock": true,
+    "duration_min": 20,
+    "questions": [
+      {
+        "q": "Pedagogikaning birinchi metodologik darajasi qanday ataladi?",
+        "options": ["Gnoseologik", "Dunyoqarash", "Ilmiy-mazmuniy", "Mantiqiy-gnoseologik"],
+        "ans": 3
+      },
+      {
+        "q": "Pedagogikaning ikkinchi metodologik darajasi qanday ataladi?",
+        "options": ["Dunyoqarash", "Gnoseologik", "Ilmiy-mazmuniy", "Mantiqiy-gnoseologik"],
+        "ans": 0
+      },
+      {
+        "q": "Pedagogikaning uchinchi metodologik darajasi qanday ataladi?",
+        "options": ["Ilmiy-mazmuniy", "Gnoseologik", "Dunyoqarash", "Mantiqiy-gnoseologik"],
+        "ans": 1
+      },
+      {
+        "q": "Pedagogikaning to‘rtinchi metodologik darajasi qanday ataladi?",
+        "options": ["Mantiqiy-gnoseologik", "Gnoseologik", "Dunyoqarash", "Ilmiy-mazmuniy"],
+        "ans": 3
+      },
+      {
+        "q": "Quyidagi qaysi ta’rif pedagogikaning gnoseologik metodologik darajasini ifodalaydi?",
+        "options": ["Kishilarni tarbiyalash va o‘qitish metodikasi va nazariyasini asoslash", "Pedagogikaning predmet va obyektini to‘g‘ri tushunish, pedagogik kategoriyalar rivojini, nazariya va amaliyot aloqasini ochib berish", "Ijtimoiy hodisa sifatida ta’lim, tarbiya va bola shaxsining rivojlanish omillarini ochib berish", "Pedagogik hodisalarni tahlil qilishdagi umumiy ilmiy yondashishlarni shakllantirish"],
+        "ans": 1
+      },
+      {
+        "q": "Quyidagi qaysi ta’rif pedagogikaning dunyoqarash metodologik darajasini ifodalaydi?",
+        "options": ["Kishilarni tarbiyalash va o‘qitish nazariyasining qonuniyatlarini asoslash", "Ijtimoiy hodisa sifatida ta’lim, tarbiya va pedagogik faoliyat, bola shaxsining rivojlanish omillari haqidagi qoidalarni ochib berish", "Pedagogika nazariyasi va amaliyotining boshqa fanlar bilan aloqalarini ta’minlash", "Pedagogik hodisalarni tahlil qilishdagi umumiy ilmiy yondashishlarni shakllantirish"],
+        "ans": 1
+      },
+      {
+        "q": "Nazariy va amaliy faoliyatni yaratish va tashkil etish tamoyillari tizimi nima deb ataladi?",
+        "options": ["Metodika", "Amaliy faoliyat", "Metodologiya", "Metodologiya va metodika"],
+        "ans": 2
+      },
+      {
+        "q": "«To‘g‘ri qo‘yilgan va aniq tushunarli katta nazariy masalalar, shu bilan birga katta ahamiyatga ega bo‘lgan amaliy masalalardir». Ushbu fikr muallifini aniqlang.",
+        "options": ["B.T. Lixachev", "S.L. Rubinshteyn", "S.I. Gessen", "B. Saymon"],
+        "ans": 1
+      },
+      {
+        "q": "Dunyoni anglash va ilmiy bilish metodlari haqidagi ta’limot nima deb ataladi?",
+        "options": ["Metodologiya", "Texnologiya", "Madaniyatshunoslik", "Metodika"],
+        "ans": 0
+      },
+      {
+        "q": "Quyidagilardan qaysilari ilmiy-tadqiqotning tarkibiy qismlarini xarakterlaydi? 1) tadqiqotning maqsadi; 2) boshqarish; 3) tahlil predmeti; 4) xarajatlar; 5) tadqiqot vositalari yig‘indisi; 6) o‘quv qo‘llanmalari.",
+        "options": ["1, 3, 4, 5", "2, 3, 6", "1, 3, 4, 6", "1, 3, 5"],
+        "ans": 3
+      },
+      {
+        "q": "Nazariy tadqiqot usulini aniqlang.",
+        "options": ["Mavhumlikdan aniqlikka chiqish", "Kuzatish", "Eksperiment qilish", "Solishtirish"],
+        "ans": 3
+      },
+      {
+        "q": "So‘rov metodi turlarini belgilang.",
+        "options": ["Suhbat, anketa to‘ldirish, intervyu olish", "Suhbat, savol-javob", "So‘rovnoma, suhbat", "Savol-javob"],
+        "ans": 0
+      },
+      {
+        "q": "Kuzatish metodining turlarini aniqlang.",
+        "options": ["Bevosita va bilvosita kuzatish", "Biror bir hodisani kuzatish", "O‘z-o‘zini kuzatish", "O‘z-o‘zini kuzatishni tashkil etish"],
+        "ans": 0
+      },
+      {
+        "q": "Abstraksiyalash so‘zining ma’nosini belgilang.",
+        "options": ["Abstraksiya bu — alohida ajratishdir", "Abstraksiyalash (lotincha — alohida ajratish) predmetning muhim xossalarini fikran ajratishdir", "Abstraksiya predmetning xususiyatini tahlil qilishdir", "Abstraksiya — mavhumlikdir"],
+        "ans": 1
+      },
+      {
+        "q": "Tadqiqot gipotezasining mazmunini belgilang.",
+        "options": ["Tadqiqot gipotezasi — biror bir narsani izohlashdir", "Tadqiqot gipotezasi asl, haqiqiy ma’nosini anglab yetilmagan biror hodisani tushuntirish, izohlash uchun ilgari surilgan taxmin, farazni anglatadi", "Tadqiqot gipotezasi — bu muammoni tadqiq etish yo‘lidir", "Tadqiqot gipotezasi — bu yangilikdir"],
+        "ans": 1
+      },
+      {
+        "q": "Himoyaga olib chiqiladigan holatlar nimalardan iboratdir?",
+        "options": ["Himoyaga olib chiqiladigan holatlar — bu tezislardir", "Himoyaga olib chiqiladigan holatlar — bu yakuniy natijalardir", "Himoyaga olib chiqiladigan holatlar — bu tadqiqotchi tomonidan olingan yakuniy qoidalardir", "Himoyaga olib chiqiladigan holatlar — bu uning tajriba-sinovidir"],
+        "ans": 0
+      },
+      {
+        "q": "O‘quvchilarni dastur talab etgan geografik obyekt va ayrim tabiat hodisalari, shuningdek, aholining xo‘jalik faoliyati bilan tanishtirish maqsadida o‘tkaziladigan ekskursiya turini aniqlang.",
+        "options": ["O‘quv ekskursiyalari", "Sayohatlar", "O‘lkashunoslik ekskursiyalari", "Tabiatga ekskursiya"],
+        "ans": 0
+      },
+      {
+        "q": "O‘quvchilar bilim, ko‘nikma va malakalarini tekshirishda eng ko‘p qo‘llaniladigan an’anaviy usulni aniqlang.",
+        "options": ["Test", "Yozma ish", "Individual so‘rash", "Kollokvium"],
+        "ans": 2
+      },
+      {
+        "q": "O‘quvchilarga geografik obyekt va hodisalar haqidagi sistemali bilimni nima beradi?",
+        "options": ["Geografik karta", "Darslik", "Geografik globus", "Geografik atlas"],
+        "ans": 1
+      },
+      {
+        "q": "O‘zbekistonda birinchi «Ta’lim to‘g‘risida»gi qonun qachon qabul qilindi?",
+        "options": ["1991-yilda", "1983-yilda", "1992-yilda", "1994-yilda"],
+        "ans": 2
       }
     ]
   }

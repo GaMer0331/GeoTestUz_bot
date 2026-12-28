@@ -166,7 +166,11 @@
       background: var(--bg-subtle);
       border: 1px solid var(--border);
       color: var(--text);
+      cursor: pointer;
+      transition: transform 0.15s ease, filter 0.15s ease;
     }
+    .stat-pill:hover { filter: brightness(0.95); }
+    .stat-pill:active { transform: scale(0.93); }
     .stat-pill.coin { color: #d97706; background: rgba(245, 158, 11, 0.12); border-color: rgba(245, 158, 11, 0.3); }
     .stat-pill.limit { color: var(--primary); background: var(--primary-light); border-color: rgba(79, 70, 229, 0.25); }
     .stat-pill.pop { animation: popBadge 0.4s cubic-bezier(0.22, 1, 0.36, 1); }
@@ -744,14 +748,111 @@
       flex-direction: column;
       align-items: center;
       gap: 2px;
-      font-size: 10px;
+      font-size: 9.5px;
       font-weight: 700;
       cursor: pointer;
-      padding: 6px 10px;
+      padding: 6px 4px;
+      flex: 1;
+      min-width: 0;
       border-radius: 10px;
     }
-    .mobile-nav button .ico { font-size: 18px; }
+    .mobile-nav button .ico { font-size: 17px; }
     .mobile-nav button.active { color: var(--primary); background: var(--primary-light); }
+
+    /* Store & Confirm Modal */
+    .pack-card {
+      background: var(--bg-card);
+      border: 2px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      cursor: pointer;
+      transition: transform 0.16s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .pack-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+    .pack-card.selected {
+      border-color: var(--primary);
+      background: linear-gradient(180deg, var(--primary-light), var(--bg-card));
+      box-shadow: 0 8px 22px rgba(79, 70, 229, 0.16);
+    }
+    .pack-price { font-size: 20px; font-weight: 800; color: var(--primary); }
+    .requisites-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    .card-num-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      margin: 8px 0;
+    }
+    .card-num-text {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      word-break: break-all;
+    }
+    .upload-dropzone {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: 2px dashed var(--border);
+      border-radius: 14px;
+      padding: 18px 14px;
+      text-align: center;
+      cursor: pointer;
+      background: var(--bg-subtle);
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+    .upload-dropzone:hover, .upload-dropzone.has-file {
+      border-color: var(--primary);
+      background: var(--primary-light);
+    }
+    .pay-status {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 9px;
+      border-radius: 999px;
+    }
+    .pay-status.pending { background: rgba(245, 158, 11, 0.16); color: #d97706; }
+    .pay-status.approved { background: var(--success-light); color: #059669; }
+    .pay-status.rejected { background: var(--danger-light); color: #dc2626; }
+    .confirm-summary {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin: 14px 0;
+      text-align: left;
+      font-size: 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .confirm-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .confirm-warn {
+      background: var(--danger-light);
+      color: #dc2626;
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 12.5px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
 
     /* Toast & Modal */
     .toast {
@@ -848,8 +949,8 @@
       <div>Geo<span>TestUz</span></div>
     </div>
     <div class="nav-actions">
-      <div class="stat-pill coin" id="badge-coin">🪙 <span id="u-coins">0</span></div>
-      <div class="stat-pill limit" id="badge-limit">🎫 <span id="u-limit">0</span></div>
+      <div class="stat-pill coin" id="badge-coin" onclick="openTab('pay')" title="Tangalar do‘koniga o‘tish">🪙 <span id="u-coins">0</span></div>
+      <div class="stat-pill limit" id="badge-limit" onclick="openTab('pay')" title="Limit olish (Do‘kon)">🎫 <span id="u-limit">0</span></div>
       <button class="icon-btn" onclick="openInBrowser()" title="Brauzerda davom etish">🌐</button>
       <button class="icon-btn" id="theme-btn" onclick="toggleTheme()" title="Mavzuni almashtirish">🌙</button>
     </div>
@@ -1084,18 +1185,54 @@
 
       <!-- TANGALAR DO'KONI -->
       <section id="p-pay" class="page">
-        <div class="toolbar"><div class="page-title">🏪 Tangalar do‘koni</div></div>
-        <div class="grid-cards">
-          <div class="box">
-            <h3>💎 Kichik paket</h3>
-            <p class="topic-desc" style="margin:8px 0 14px;">+100 tanga va +10 limit (MVP sinov to‘lovi)</p>
-            <button class="btn gold" onclick="buyPack('small', this)">15 000 so‘m (Sinov)</button>
+        <div class="toolbar">
+          <div class="page-title">🏪 Tangalar do‘koni</div>
+          <div class="stat-pill coin" style="cursor:default;">Balans: 🪙 <span id="store-coins">0</span> • 🎫 <span id="store-limit">0</span></div>
+        </div>
+
+        <div class="box" style="margin-bottom:16px;">
+          <h3 style="margin-bottom:6px;">📦 Paketlar (So‘mda to‘lov)</h3>
+          <p class="topic-desc" style="margin-bottom:14px;">Kerakli paketni tanlang, pastdagi karta rekvizitlariga to‘lov qiling va chekni yuklang.</p>
+          <div id="store-packs-grid" class="grid-cards"></div>
+        </div>
+
+        <div class="box" style="margin-bottom:16px;">
+          <h3 style="margin-bottom:6px;">🔄 Tangaga limit sotib olish</h3>
+          <p class="topic-desc" style="margin-bottom:12px;">Testlardan yiqqan tangalaringiz evaziga darhol limit qo‘shing.</p>
+          <div id="store-exchange-grid" class="grid-cards"></div>
+        </div>
+
+        <div class="box" style="margin-bottom:16px;">
+          <h3 style="margin-bottom:10px;">💳 To‘lov rekvizitlari va Chek yuborish</h3>
+          <div class="requisites-box">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
+              <span class="topic-desc">Tanlangan paket: <strong id="selected-pack-summary" style="color:var(--text);">💎 PRO paket — 35 000 so‘m</strong></span>
+              <span class="topic-badge free" id="store-bank-name">Uzcard / Humo</span>
+            </div>
+            <div class="card-num-row">
+              <span class="card-num-text" id="store-card-number">9860 0803 1185 0376</span>
+              <button class="btn" type="button" style="width:auto;margin:0;padding:8px 12px;font-size:12px;" onclick="copyCardNumber()">📋 Nusxalash</button>
+            </div>
+            <div class="topic-desc" style="margin-bottom:4px;">👤 Karta egasi: <strong id="store-card-holder" style="color:var(--text);">Ubayev Yorqin (04/27)</strong></div>
+            <div class="topic-desc" id="store-instruction">To‘lov qilgach chekni (JPG, JPEG yoki PDF) yuklang.</div>
           </div>
-          <div class="box">
-            <h3>🔥 Katta paket</h3>
-            <p class="topic-desc" style="margin:8px 0 14px;">+300 tanga va +30 limit (MVP sinov to‘lovi)</p>
-            <button class="btn" onclick="buyPack('big', this)">35 000 so‘m (Sinov)</button>
-          </div>
+
+          <input type="file" id="receipt-file" accept=".jpg,.jpeg,.pdf,image/jpeg,application/pdf" style="display:none;" onchange="handleReceiptSelect(this)" />
+          <label for="receipt-file" class="upload-dropzone" id="receipt-dropzone">
+            <span style="font-size:26px;">🧾</span>
+            <strong id="receipt-label">Chekni tanlash (JPG, JPEG, PDF)</strong>
+            <span class="topic-desc" id="receipt-sub">Maksimal hajm: 10 MB</span>
+          </label>
+
+          <input id="receipt-note" type="text" placeholder="Izoh (ixtiyoriy, masalan: o‘tkazma vaqti yoki karta egasi)" maxlength="180"
+            style="width:100%;margin-top:12px;padding:11px 14px;border-radius:12px;border:1px solid var(--border);background:var(--bg-subtle);color:var(--text);font-size:13px;outline:none;" />
+
+          <button class="btn" id="submit-receipt-btn" style="margin-top:12px;" onclick="submitReceipt(this)">📤 Chekni yuborish</button>
+        </div>
+
+        <div class="box">
+          <h3 style="margin-bottom:12px;">📋 Mening to‘lovlarim</h3>
+          <div id="my-payments-list"><div class="topic-desc">Hali chek yuborilmagan.</div></div>
         </div>
       </section>
     </main>
@@ -1106,9 +1243,29 @@
     <button class="active" data-tab="home" onclick="openTab('home')"><span class="ico">🏠</span>Bosh</button>
     <button data-tab="tests" onclick="openTab('tests')"><span class="ico">🧩</span>Testlar</button>
     <button data-tab="duel" onclick="openTab('duel')"><span class="ico">⚔️</span>Jang</button>
+    <button data-tab="pay" onclick="openTab('pay')"><span class="ico">🏪</span>Do‘kon</button>
     <button data-tab="rating" onclick="openTab('rating')"><span class="ico">🏆</span>Reyting</button>
     <button data-tab="profile" onclick="openTab('profile')"><span class="ico">👤</span>Profil</button>
   </nav>
+
+  <!-- Paid Test Confirmation Modal -->
+  <div id="confirm-test-modal" class="modal-backdrop">
+    <div class="modal">
+      <div style="font-size:34px;margin-bottom:8px;" id="ct-icon">🏆</div>
+      <h3 id="ct-title">Pullik test</h3>
+      <p class="topic-desc" id="ct-desc" style="margin-top:4px;">Ushbu testni boshlashni tasdiqlang.</p>
+      <div class="confirm-summary">
+        <div class="confirm-row"><span>Test narxi:</span><strong id="ct-cost">🪙 0 • 🎫 1 limit</strong></div>
+        <div class="confirm-row"><span>Sizning balansingiz:</span><strong id="ct-balance">🪙 0 • 🎫 0 limit</strong></div>
+        <div class="confirm-row"><span>Boshlagandan keyin:</span><strong id="ct-after">🪙 0 • 🎫 0 limit</strong></div>
+        <div class="confirm-row"><span>Mukofot:</span><strong style="color:var(--success);">Har to‘g‘ri javob +5 🪙</strong></div>
+      </div>
+      <div id="ct-warn" class="confirm-warn" style="display:none;"></div>
+      <button class="btn" id="ct-confirm-btn" onclick="confirmStartPaidTest(this)">✅ Tasdiqlash va boshlash</button>
+      <button class="btn gold" id="ct-shop-btn" style="display:none;" onclick="closeConfirmModal(); openTab('pay');">🏪 Do‘konga o‘tish</button>
+      <button class="btn ghost" onclick="closeConfirmModal()">Bekor qilish</button>
+    </div>
+  </div>
 
   <!-- Result Modal -->
   <div id="result-modal" class="modal-backdrop">
@@ -1162,6 +1319,27 @@
     };
 
     let activeTest = null;
+    let pendingPaidTest = null;
+    let activeAttemptId = "";
+    let storeData = {
+      payment_details: {
+        card_number: "9860 0803 1185 0376",
+        card_holder: "Ubayev Yorqin (Amal qilish muddati: 04/27)",
+        bank_name: "Humo / Uzcard (Click, Payme)",
+        instruction: "Tanlangan paket summasini kartaga o‘tkazing va chekni (JPG, JPEG yoki PDF) yuklang.",
+      },
+      packs: [
+        { id: "starter", label: "⚡ Start paket", coins: 150, limit: 15, price_uzs: 15000, badge: "Boshlang‘ich" },
+        { id: "pro", label: "💎 PRO paket", coins: 400, limit: 40, price_uzs: 35000, badge: "Ommabop" },
+        { id: "vip", label: "👑 VIP paket", coins: 1000, limit: 100, price_uzs: 75000, badge: "Eng foydali" },
+      ],
+      exchanges: [
+        { id: "limit_1", label: "🎫 +1 ta limit", cost_coins: 25, limit: 1 },
+        { id: "limit_5", label: "🎫 +5 ta limit", cost_coins: 100, limit: 5, badge: "-20%" },
+      ],
+      my_payments: [],
+    };
+    let selectedPackId = "pro";
     let qIdx = 0;
     let correctCnt = 0;
     let timerInt = null;
@@ -1283,6 +1461,10 @@
       document.getElementById("pr-coins").textContent = user.coins;
       document.getElementById("pr-limit").textContent = user.limit;
       document.getElementById("err-cnt").textContent = getMistakes().length;
+      const sc = document.getElementById("store-coins");
+      const sl = document.getElementById("store-limit");
+      if (sc) sc.textContent = user.coins;
+      if (sl) sl.textContent = user.limit;
     }
 
     async function loadQuestions() {
@@ -1399,14 +1581,87 @@
       const t = testsData[id];
       if (!t) return;
       haptic("light");
-      if (!t.is_free && (user.coins < t.cost || user.limit <= 0)) {
-        haptic("warning");
-        showToast("Tanga yoki limit yetarli emas! Do‘kondan to‘ldiring.");
-        openTab("pay");
+      if (!t.is_free && t.cost > 0) {
+        openConfirmModal({ id, ...t });
         return;
       }
+      activeAttemptId = "";
       activeTest = { id, ...t };
       launchQuiz();
+    }
+
+    function openConfirmModal(t) {
+      pendingPaidTest = t;
+      document.getElementById("ct-icon").textContent = t.icon || "🏆";
+      document.getElementById("ct-title").textContent = t.title;
+      document.getElementById("ct-desc").textContent = `${t.questions?.length || 0} ta savol • Pullik test`;
+      document.getElementById("ct-cost").textContent = `🪙 ${t.cost} tanga • 🎫 1 limit`;
+      document.getElementById("ct-balance").textContent = `🪙 ${user.coins} tanga • 🎫 ${user.limit} limit`;
+
+      const warn = document.getElementById("ct-warn");
+      const confirmBtn = document.getElementById("ct-confirm-btn");
+      const shopBtn = document.getElementById("ct-shop-btn");
+      const missingCoins = user.coins < t.cost;
+      const missingLimit = user.limit < 1;
+
+      if (missingCoins || missingLimit) {
+        const parts = [];
+        if (missingCoins) parts.push(`tanga yetarli emas (kerak: ${t.cost}, sizda: ${user.coins})`);
+        if (missingLimit) parts.push("test limiti tugagan");
+        warn.textContent = "⚠️ " + parts.join(" va ") + ". Do‘kondan to‘ldiring.";
+        warn.style.display = "block";
+        document.getElementById("ct-after").textContent = "Yetarli emas";
+        confirmBtn.style.display = "none";
+        shopBtn.style.display = "block";
+        haptic("warning");
+      } else {
+        warn.style.display = "none";
+        document.getElementById("ct-after").textContent = `🪙 ${user.coins - t.cost} tanga • 🎫 ${user.limit - 1} limit`;
+        confirmBtn.style.display = "block";
+        confirmBtn.disabled = false;
+        shopBtn.style.display = "none";
+      }
+      document.getElementById("confirm-test-modal").classList.add("show");
+    }
+
+    function closeConfirmModal() {
+      document.getElementById("confirm-test-modal").classList.remove("show");
+      pendingPaidTest = null;
+    }
+
+    async function confirmStartPaidTest(btn) {
+      if (!pendingPaidTest) return;
+      const t = pendingPaidTest;
+      btn.disabled = true;
+      try {
+        const res = await fetch(`${API_BASE}/api/test/start`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            user_id: user.user_id,
+            name: user.name,
+            init_data: tg?.initData || "",
+            test_id: t.id,
+          }),
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          haptic("error");
+          showToast(data.error || "Testni boshlashda xatolik!");
+          btn.disabled = false;
+          return;
+        }
+        if (data.user) user = data.user;
+        activeAttemptId = data.attempt_id || "";
+        renderUser();
+        closeConfirmModal();
+        activeTest = t;
+        launchQuiz();
+      } catch {
+        haptic("error");
+        showToast("Server bilan aloqa yo‘q! Qayta urinib ko‘ring.");
+        btn.disabled = false;
+      }
     }
 
     function startMistakesTest() {
@@ -1537,6 +1792,9 @@
     async function finishQuiz() {
       clearInterval(timerInt);
       const total = activeTest.questions.length;
+      const fallbackPerQ = (!activeTest.is_free && activeTest.cost > 0) ? 5 : 3;
+      const attemptId = activeAttemptId || "";
+      activeAttemptId = "";
       try {
         const res = await fetch(`${API_BASE}/api/submit`, {
           method: "POST",
@@ -1545,19 +1803,20 @@
             user_id: user.user_id,
             name: user.name,
             init_data: tg?.initData || "",
+            test_id: activeTest.id,
+            attempt_id: attemptId,
             test_title: activeTest.title,
             correct: correctCnt,
             total,
-            cost: activeTest.is_free ? 0 : activeTest.cost,
           }),
         });
         const data = await res.json();
         if (!res.ok) throw new Error();
         if (data.user) user = data.user;
         renderUser();
-        showResultModal(correctCnt, total, data.reward ?? correctCnt * 5, "Test yakunlandi!", true);
+        showResultModal(correctCnt, total, data.reward ?? correctCnt * fallbackPerQ, "Test yakunlandi!", true);
       } catch {
-        showResultModal(correctCnt, total, correctCnt * 5, "Test yakunlandi!", false);
+        showResultModal(correctCnt, total, correctCnt * fallbackPerQ, "Test yakunlandi!", false);
       }
     }
 
@@ -1983,24 +2242,203 @@
       openTab("home");
     }
 
-    async function buyPack(pack, btn) {
+    function formatPriceUzs(num) {
+      return Number(num || 0).toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " so‘m";
+    }
+
+    function renderStore() {
+      const packsGrid = document.getElementById("store-packs-grid");
+      const exGrid = document.getElementById("store-exchange-grid");
+      const packs = storeData.packs || [];
+      if (!packs.some((p) => p.id === selectedPackId) && packs.length) {
+        selectedPackId = packs[0].id;
+      }
+
+      packsGrid.innerHTML = packs.map((p) => {
+        const sel = p.id === selectedPackId ? "selected" : "";
+        return `
+          <div class="pack-card ${sel}" onclick="selectPack('${escapeHtml(p.id)}')">
+            <div>
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:8px;">
+                <strong>${escapeHtml(p.label)}</strong>
+                ${p.badge ? `<span class="topic-badge free">${escapeHtml(p.badge)}</span>` : ""}
+              </div>
+              <div class="topic-desc" style="margin-bottom:10px;">🪙 +${p.coins} tanga • 🎫 +${p.limit} limit</div>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span class="pack-price">${formatPriceUzs(p.price_uzs)}</span>
+              <span class="topic-badge ${sel ? "paid" : "free"}">${sel ? "✓ Tanlandi" : "Tanlash"}</span>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      const exchanges = storeData.exchanges || [];
+      exGrid.innerHTML = exchanges.map((ex) => `
+        <div class="box" style="padding:14px 16px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+            <strong>${escapeHtml(ex.label)}</strong>
+            ${ex.badge ? `<span class="topic-badge free">${escapeHtml(ex.badge)}</span>` : ""}
+          </div>
+          <p class="topic-desc" style="margin-bottom:12px;">Narxi: <strong>${ex.cost_coins} tanga</strong></p>
+          <button class="btn gold" style="padding:10px;" onclick="exchangeLimit('${escapeHtml(ex.id)}', this)">🪙 ${ex.cost_coins} tangaga olish</button>
+        </div>
+      `).join("");
+
+      const curPack = packs.find((p) => p.id === selectedPackId) || packs[0];
+      if (curPack) {
+        document.getElementById("selected-pack-summary").textContent =
+          `${curPack.label} — ${formatPriceUzs(curPack.price_uzs)}`;
+      }
+      const pd = storeData.payment_details || {};
+      document.getElementById("store-card-number").textContent = pd.card_number || "9860 0803 1185 0376";
+      document.getElementById("store-card-holder").textContent = pd.card_holder || "-";
+      document.getElementById("store-bank-name").textContent = pd.bank_name || "Uzcard / Humo";
+      document.getElementById("store-instruction").textContent = pd.instruction || "";
+
+      const listEl = document.getElementById("my-payments-list");
+      const mine = storeData.my_payments || [];
+      const statusLabels = {
+        pending: { cls: "pending", text: "⏳ Kutilmoqda" },
+        approved: { cls: "approved", text: "✅ Tasdiqlandi" },
+        rejected: { cls: "rejected", text: "❌ Rad etildi" },
+      };
+      listEl.innerHTML = mine.length
+        ? mine.map((p) => {
+            const st = statusLabels[p.status] || statusLabels.pending;
+            return `
+              <div class="row">
+                <div>
+                  <strong>${escapeHtml(p.pack_label)}</strong>
+                  <div class="topic-desc">#${escapeHtml(p.id)} • ${formatPriceUzs(p.price_uzs)} • ${escapeHtml(p.created_at || "")}</div>
+                </div>
+                <span class="pay-status ${st.cls}">${st.text}</span>
+              </div>
+            `;
+          }).join("")
+        : `<div class="topic-desc">Hali to‘lov cheki yuborilmagan.</div>`;
+    }
+
+    function selectPack(packId) {
+      selectedPackId = packId;
+      haptic("light");
+      renderStore();
+    }
+
+    function copyCardNumber() {
+      const card = (storeData.payment_details?.card_number || "").trim();
+      if (!card) return;
+      navigator.clipboard?.writeText(card.replace(/\s+/g, ""));
+      showToast("Karta raqami nusxalandi!");
+    }
+
+    async function loadStoreInfo() {
+      renderStore();
+      try {
+        const res = await fetch(`${API_BASE}/api/store/info?user_id=${encodeURIComponent(user.user_id)}`);
+        if (!res.ok) return;
+        const data = await res.json();
+        storeData = { ...storeData, ...data };
+        renderStore();
+      } catch (_) {}
+    }
+
+    async function exchangeLimit(exchangeId, btn) {
       btn.disabled = true;
       try {
-        const res = await fetch(`${API_BASE}/api/pay`, {
+        const res = await fetch(`${API_BASE}/api/store/exchange`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ user_id: user.user_id, name: user.name, init_data: tg?.initData || "", pack }),
+          body: JSON.stringify({ user_id: user.user_id, name: user.name, init_data: tg?.initData || "", exchange_id: exchangeId }),
         });
         const data = await res.json();
+        if (!res.ok) {
+          haptic("warning");
+          showToast(data.error || "Tanga yetarli emas!");
+          return;
+        }
         if (data.user) user = data.user;
         renderUser();
         haptic("success");
-        showToast(data.message || "Balans yangilandi!");
+        showToast(data.message || "Limit qo‘shildi!");
       } catch {
         haptic("error");
-        showToast("To‘lov so‘rovida xatolik!");
+        showToast("Server bilan aloqada xatolik!");
       } finally {
         btn.disabled = false;
+      }
+    }
+
+    function handleReceiptSelect(input) {
+      const file = input.files?.[0];
+      const dz = document.getElementById("receipt-dropzone");
+      const lbl = document.getElementById("receipt-label");
+      const sub = document.getElementById("receipt-sub");
+      if (!file) {
+        dz.classList.remove("has-file");
+        lbl.textContent = "Chekni tanlash (JPG, JPEG, PDF)";
+        sub.textContent = "Maksimal hajm: 10 MB";
+        return;
+      }
+      const ext = file.name.split(".").pop().toLowerCase();
+      if (!["jpg", "jpeg", "pdf"].includes(ext)) {
+        input.value = "";
+        dz.classList.remove("has-file");
+        showToast("Faqat JPG, JPEG yoki PDF formatdagi chek yuklang!");
+        return;
+      }
+      if (file.size > 10 * 1024 * 1024) {
+        input.value = "";
+        dz.classList.remove("has-file");
+        showToast("Fayl hajmi 10 MB dan oshmasligi kerak!");
+        return;
+      }
+      dz.classList.add("has-file");
+      lbl.textContent = `📎 ${file.name}`;
+      sub.textContent = `${(file.size / 1024).toFixed(1)} KB • Yuborishga tayyor`;
+    }
+
+    async function submitReceipt(btn) {
+      const fileInput = document.getElementById("receipt-file");
+      const file = fileInput.files?.[0];
+      if (!file) {
+        haptic("warning");
+        showToast("Avval to‘lov chekini (JPG, JPEG yoki PDF) tanlang!");
+        return;
+      }
+      const fd = new FormData();
+      fd.append("user_id", user.user_id);
+      fd.append("name", user.name);
+      fd.append("init_data", tg?.initData || "");
+      fd.append("pack_id", selectedPackId);
+      fd.append("note", document.getElementById("receipt-note")?.value || "");
+      fd.append("receipt", file);
+
+      btn.disabled = true;
+      btn.textContent = "⏳ Yuborilmoqda...";
+      try {
+        const res = await fetch(`${API_BASE}/api/payment/submit`, {
+          method: "POST",
+          body: fd,
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          haptic("error");
+          showToast(data.error || "Chek yuborishda xatolik!");
+          return;
+        }
+        haptic("success");
+        showToast(data.message || "Chek adminga yuborildi!");
+        fileInput.value = "";
+        document.getElementById("receipt-note").value = "";
+        handleReceiptSelect(fileInput);
+        await loadStoreInfo();
+      } catch {
+        haptic("error");
+        showToast("Chekni yuborib bo‘lmadi. Serverni tekshiring!");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "📤 Chekni yuborish";
       }
     }
 
@@ -2035,11 +2473,13 @@
       if (name === "profile") renderUser();
       if (name === "tests") renderTestsGrid();
       if (name === "mock") renderMockGrid();
+      if (name === "pay") loadStoreInfo();
     }
 
     (async () => {
       await loadQuestions();
       await initBackendUser();
+      loadStoreInfo();
       const startParam = tg?.initDataUnsafe?.start_param || "";
       const duelFromStart = startParam.toLowerCase().startsWith("duel_") ? startParam.slice(5) : "";
       const duelParam = urlParams.get("duel") || duelFromStart;
